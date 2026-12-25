@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { withExterior, buildWalls, isBlocked, findPath } from '../src/world.js';
-import { beginJail, restoreJail, releaseJail, jailRemaining, formatJailTime, isPrisonPosition } from '../src/jail.js';
+import { beginJail, restoreJail, releaseJail, jailRemaining, formatJailTime, isPrisonPosition, playersInSameArea, choosePrisonSpawn } from '../src/jail.js';
 import { OfficeLeisure } from '../src/leisure.js';
 
 const read=async p=>JSON.parse(await readFile(new URL('../config/'+p+'.json',import.meta.url),'utf8'));
@@ -27,6 +27,16 @@ test('prison is walkable inside and disconnected from the office',()=>{
   assert.equal(findPath(world.spawn,exterior.prisonSpawn,world,walls,furniture).length,0);
   assert.equal(findPath(exterior.prisonSpawn,world.spawn,world,walls,furniture).length,0);
   for(const p of [{x:79,y:8},{x:89,y:17},{x:80.5,y:8}])assert.equal(valid(p),false);
+});
+
+test('players are shown in their current area and prison spawns avoid occupied positions',()=>{
+  const office={id:'office',x:35.5,y:9.5},prison={id:'prison',...exterior.prisonSpawn};
+  assert.deepEqual(playersInSameArea([office,prison],false,exterior),[office]);
+  assert.deepEqual(playersInSameArea([office,prison],true,exterior),[prison]);
+  const chosen=choosePrisonSpawn(exterior,[prison],p=>valid(p) &&
+    (Math.hypot(p.x-prison.x,p.y-prison.y)<.01 || findPath(exterior.prisonSpawn,p,world,walls,furniture).length>0),'player-1');
+  assert.ok(isPrisonPosition(chosen,exterior));assert.ok(valid(chosen));
+  assert.ok(Math.hypot(chosen.x-prison.x,chosen.y-prison.y)>=1.15);
 });
 
 test('five-minute sentence survives reload and returns to the original location',()=>{

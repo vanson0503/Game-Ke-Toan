@@ -82,7 +82,7 @@ Game văn phòng 2.5D dành cho nhiều người chơi, kết hợp giải trí 
 - Tham khảo hình ảnh ngày Tết từ [Vietnam Tourism](https://www.vietnamtourism.org.vn/attractions/culture/vietnamese-arts/vietnamese-tet39%3Bs-flowers.html) và [VOV](https://english.vov.vn/en/culture/inside-vietnams-lunar-new-year-celebrations-post1151254.vov). Các sprite trong game là hình tự vẽ.
 - Sân văn phòng và công viên nối với hành lang. Mở Bản đồ để tự đi đến khu vực hoặc dùng WASD để di chuyển.
 - Đồng nghiệp có thể ra sân và công viên trong giờ nghỉ. Các điểm nghỉ nằm trong `config/leisure.json`.
-- Án mức 3 chuyển nhân vật đến nhà tù riêng trong 5 phút. Đồng hồ dùng thời gian thực và tiếp tục tính khi đóng game. Hết giờ, nhân vật trở lại vị trí trước khi bị chuyển đi.
+- Án mức 3 chuyển nhân vật đến nhà tù riêng trong 5 phút. Những người chơi đang ở tù có thể nhìn thấy nhau và trò chuyện. Đồng hồ dùng thời gian thực và tiếp tục tính khi đóng game. Hết giờ, nhân vật trở lại vị trí trước khi bị chuyển đi.
 - Thời lượng và bố cục nằm trong `config/exterior.json`. Sprite ngoài trời nằm trong `assets/outdoors`, với ánh xạ ở `config/outdoor-assets.json`.
 - Sân vườn và đường phố dùng [Town Environments của PtDesigns](https://ptdesigns.itch.io/town-environments-pixel-art-tiles) theo CC0. Cây dùng [Isometric Forest của KipperFalcon](https://kipperfalcon.itch.io/2d-isometric-forest-pixel-art) theo điều khoản đi kèm. Giấy phép và hướng dẫn được lưu trong thư mục asset.
 

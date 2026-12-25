@@ -1,6 +1,6 @@
 import { spriteFrame } from './character-sprites.js';
 import { buildDoorways, distanceToDoor } from './world.js';
-import { isPrisonPosition } from './jail.js';
+import { isPrisonPosition, playersInSameArea } from './jail.js';
 import { foregroundOpacity, proximityOpacity } from './visibility.js';
 
 export class OfficeRenderer {
@@ -465,12 +465,13 @@ export class OfficeRenderer {
     }
     if(!jailed)for (const p of state.npcs) if (visible(this.project(p.x,p.y)))
       draws.push({depth:p.x+p.y,draw:()=>this.drawCharacter(p,false,p.moving,time,true)});
-    if(!jailed)for(const p of state.remotePlayers || [])if(visible(this.project(p.x,p.y)))
+    const nearbyPlayers=playersInSameArea(state.remotePlayers,jailed,exterior);
+    for(const p of nearbyPlayers)if(visible(this.project(p.x,p.y)))
       draws.push({depth:p.x+p.y,draw:()=>this.drawCharacter(p,false,p.moving,time)});
     draws.push({depth:state.player.x+state.player.y,draw:()=>this.drawCharacter(state.player,true,state.moving,time)});
     draws.sort((a,b)=>a.depth-b.depth).forEach(d=>d.draw());
     if(state.getChatBubble) {
-      const people=[{...state.player,id:state.localPlayerId},...(!jailed ? state.remotePlayers || [] : [])];
+      const people=[{...state.player,id:state.localPlayerId},...nearbyPlayers];
       for(const person of people) {
         const text=state.getChatBubble(person.id),p=this.project(person.x,person.y);
         if(text && visible(p))this.chatBubble(text,p.x,p.y-105);

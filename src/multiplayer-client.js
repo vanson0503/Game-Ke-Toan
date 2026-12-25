@@ -69,8 +69,8 @@
         if(m.message.playerId)chatBubbles.set(m.message.playerId,{text:m.message.text,until:performance.now()+bubbleDuration});
       }
       if(m.type==='presence') {
-        window.remotePlayers=m.players.filter(p=>p.id!==joined && config.sprites[p.avatar] &&
-          !isPrisonPosition(p,config.exterior)).map(p=>({...p,asset:p.avatar}));
+        window.remotePlayers=m.players.filter(p=>p.id!==joined && config.sprites[p.avatar])
+          .map(p=>({...p,asset:p.avatar}));
       }
     };
     socket.onclose=()=>{

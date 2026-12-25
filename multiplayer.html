@@ -553,6 +553,28 @@ function isPrisonPosition(p,exterior) {
   return !!p && Number.isFinite(p.x) && Number.isFinite(p.y) && insideRect(p.x,p.y,exterior.prisonBounds);
 }
 
+function playersInSameArea(players,jailed,exterior) {
+  return (players || []).filter(p=>isPrisonPosition(p,exterior)===!!jailed);
+}
+
+function choosePrisonSpawn(exterior,players,valid,seed='') {
+  const origin=exterior.prisonSpawn;
+  let hash=0;for(const c of String(seed))hash=(Math.imul(hash,31)+c.charCodeAt(0))>>>0;
+  const rings=[];
+  for(let radius=1;radius<=5;radius++) {
+    const ring=[];
+    for(let x=-radius;x<=radius;x++)for(let y=-radius;y<=radius;y++)
+      if(Math.max(Math.abs(x),Math.abs(y))===radius)ring.push([x*1.4,y*1.4]);
+    rings.push(...ring.map((_,i)=>ring[(i+hash)%ring.length]));
+    if(radius===1)rings.push([0,0]);
+  }
+  const candidates=rings.map(([dx,dy])=>({x:origin.x+dx,y:origin.y+dy}))
+    .filter(p=>isPrisonPosition(p,exterior));
+  const prisoners=playersInSameArea(players,true,exterior);
+  return candidates.find(p=>prisoners.every(other=>Math.hypot(p.x-other.x,p.y-other.y)>=1.15) && valid(p)) ||
+    candidates.find(valid) || {...origin};
+}
+
 function beginJail(profile,exterior,position,now=Date.now()) {
   const from=isPrisonPosition(position,exterior) ? {x:7.5,y:7.8} : {x:position.x,y:position.y};
   profile.jail={until:now+exterior.jailSeconds*1000,returnPosition:from};
@@ -1092,12 +1114,13 @@ class OfficeRenderer {
     }
     if(!jailed)for (const p of state.npcs) if (visible(this.project(p.x,p.y)))
       draws.push({depth:p.x+p.y,draw:()=>this.drawCharacter(p,false,p.moving,time,true)});
-    if(!jailed)for(const p of state.remotePlayers || [])if(visible(this.project(p.x,p.y)))
+    const nearbyPlayers=playersInSameArea(state.remotePlayers,jailed,exterior);
+    for(const p of nearbyPlayers)if(visible(this.project(p.x,p.y)))
       draws.push({depth:p.x+p.y,draw:()=>this.drawCharacter(p,false,p.moving,time)});
     draws.push({depth:state.player.x+state.player.y,draw:()=>this.drawCharacter(state.player,true,state.moving,time)});
     draws.sort((a,b)=>a.depth-b.depth).forEach(d=>d.draw());
     if(state.getChatBubble) {
-      const people=[{...state.player,id:state.localPlayerId},...(!jailed ? state.remotePlayers || [] : [])];
+      const people=[{...state.player,id:state.localPlayerId},...nearbyPlayers];
       for(const person of people) {
         const text=state.getChatBubble(person.id),p=this.project(person.x,person.y);
         if(text && visible(p))this.chatBubble(text,p.x,p.y-105);
@@ -2105,6 +2128,10 @@ function finish(result) {
   const level=recordResult(profile,config,result);
   if(profile.penalty?.level===3) {
     beginJail(profile,config.exterior,{x:player.x,y:player.y});
+    const spawn=config.exterior.prisonSpawn;
+    profile.position=choosePrisonSpawn(config.exterior,window.remotePlayers || [],
+      p=>validPosition(p) && (Math.hypot(p.x-spawn.x,p.y-spawn.y)<.01 || findPath(spawn,p,config.world,walls,config.furniture).length>0),
+      window.getLocalPlayerId?.());
     clearMovement();Object.assign(player,profile.position);
   }
   const surprise=result.correct && result.kind!=='survival' && Math.random()<.22;
@@ -2467,6 +2494,9 @@ function drawMini() {
     mc.fillStyle='#b34f32';mc.fill();
   }
   if(!profile.jail)for(const p of npcs){mc.beginPath();mc.arc(mx(p.x),my(p.y),3,0,Math.PI*2);mc.fillStyle=p.trip ? '#267f72' : '#9b653d';mc.fill();}
+  for(const p of playersInSameArea(window.remotePlayers,!!profile.jail,config.exterior)) {
+    mc.beginPath();mc.arc(mx(p.x),my(p.y),4,0,Math.PI*2);mc.fillStyle='#315db4';mc.fill();
+  }
   if(path.length){const p=path.at(-1);mc.strokeStyle='#1a6b5d';mc.strokeRect(mx(p.x)-4,my(p.y)-4,8,8);}
   mc.beginPath();mc.arc(mx(player.x),my(player.y),6,0,Math.PI*2);mc.fillStyle='#117968';mc.fill();
   mc.strokeStyle='white';mc.lineWidth=2;mc.stroke();
@@ -2707,8 +2737,8 @@ boot().catch(error=>{console.error(error);const text='Không tải được hìn
         if(m.message.playerId)chatBubbles.set(m.message.playerId,{text:m.message.text,until:performance.now()+bubbleDuration});
       }
       if(m.type==='presence') {
-        window.remotePlayers=m.players.filter(p=>p.id!==joined && config.sprites[p.avatar] &&
-          !isPrisonPosition(p,config.exterior)).map(p=>({...p,asset:p.avatar}));
+        window.remotePlayers=m.players.filter(p=>p.id!==joined && config.sprites[p.avatar])
+          .map(p=>({...p,asset:p.avatar}));
       }
     };
     socket.onclose=()=>{

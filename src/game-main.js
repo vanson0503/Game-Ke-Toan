@@ -1,5 +1,5 @@
 import { buildWalls, distanceToRect, isBlocked, findPath, routeToPoint, roomAt, withExterior, insideRect } from './world.js';
-import { beginJail, restoreJail, releaseJail, jailRemaining, formatJailTime, isPrisonPosition } from './jail.js';
+import { beginJail, restoreJail, releaseJail, jailRemaining, formatJailTime, isPrisonPosition, playersInSameArea, choosePrisonSpawn } from './jail.js';
 import { OfficeRenderer } from './renderer.js';
 import { newProfile, rankFor, recordResult, unlockedBadges, claimQuest, rewardSnapshot, describeRewards, calendarDate } from './gameplay.js';
 import { OfficeChallenges } from './challenges.js';
@@ -229,6 +229,10 @@ function finish(result) {
   const level=recordResult(profile,config,result);
   if(profile.penalty?.level===3) {
     beginJail(profile,config.exterior,{x:player.x,y:player.y});
+    const spawn=config.exterior.prisonSpawn;
+    profile.position=choosePrisonSpawn(config.exterior,window.remotePlayers || [],
+      p=>validPosition(p) && (Math.hypot(p.x-spawn.x,p.y-spawn.y)<.01 || findPath(spawn,p,config.world,walls,config.furniture).length>0),
+      window.getLocalPlayerId?.());
     clearMovement();Object.assign(player,profile.position);
   }
   const surprise=result.correct && result.kind!=='survival' && Math.random()<.22;
@@ -591,6 +595,9 @@ function drawMini() {
     mc.fillStyle='#b34f32';mc.fill();
   }
   if(!profile.jail)for(const p of npcs){mc.beginPath();mc.arc(mx(p.x),my(p.y),3,0,Math.PI*2);mc.fillStyle=p.trip ? '#267f72' : '#9b653d';mc.fill();}
+  for(const p of playersInSameArea(window.remotePlayers,!!profile.jail,config.exterior)) {
+    mc.beginPath();mc.arc(mx(p.x),my(p.y),4,0,Math.PI*2);mc.fillStyle='#315db4';mc.fill();
+  }
   if(path.length){const p=path.at(-1);mc.strokeStyle='#1a6b5d';mc.strokeRect(mx(p.x)-4,my(p.y)-4,8,8);}
   mc.beginPath();mc.arc(mx(player.x),my(player.y),6,0,Math.PI*2);mc.fillStyle='#117968';mc.fill();
   mc.strokeStyle='white';mc.lineWidth=2;mc.stroke();
