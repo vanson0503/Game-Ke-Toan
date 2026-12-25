@@ -159,6 +159,16 @@ test('multiplayer output contains the game assets and scripts',async()=>{
   assert.ok(script);
   assert.doesNotThrow(()=>new Function(script));
 });
+test('game, login and source data use the current game name',async()=>{
+  assert.equal(config.game.title,'Kế toán chill');
+  const html=await readFile(new URL('multiplayer.html',root),'utf8');
+  const login=await readFile(new URL('src/auth.html',root),'utf8');
+  const meta=JSON.parse(await readFile(new URL('data/legacy/meta.json',root),'utf8'));
+  assert.equal(meta.title,'Kế toán chill');
+  assert.ok(html.includes('<strong>Kế toán chill</strong>'));
+  assert.ok(login.includes('Tài khoản · Kế toán chill'));
+  assert.ok(!html.includes('Kế Toán Trưởng Đại Chiến'));
+});
 test('scenario and review data are usable',()=>{
   assert.ok(config.events.length>=18);
   for(const e of [...config.events,...data.survivalEvents]) {

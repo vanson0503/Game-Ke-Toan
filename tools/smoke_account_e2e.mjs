@@ -37,6 +37,10 @@ try {
   await wait("!document.querySelector('#creator-submit').disabled",'chuẩn bị tài nguyên');
   await evaluate("document.querySelector('#creator-submit').click()");
   await wait("document.querySelector('#multi-status')?.textContent.includes('Đang chơi')",'vào phòng');
+  const brand=await evaluate("({title:document.title,visible:document.querySelector('.brand strong')?.textContent})");
+  if(!brand.title.includes('Kế toán chill') || brand.visible!=='Kế toán chill')throw Error('Tên game không đúng '+JSON.stringify(brand));
+  await evaluate("window.renderedNames=[];window.originalLabel=renderer.label.bind(renderer);renderer.label=(...args)=>{if(window.renderedNames.length<2000)window.renderedNames.push(args[0]);window.originalLabel(...args)}");
+  await wait("window.renderedNames?.some(name=>name.startsWith('NPC · '))",'nhãn NPC trên bản đồ');
   const logoutUi=await evaluate("({top:!!document.querySelector('.top-actions #logout-player'),label:document.querySelector('#logout-player')?.textContent.trim(),sidebarLogout:!!document.querySelector('.multiplayer-panel #logout-player'),sidebarAccount:!!document.querySelector('#account-name'),statusHidden:document.querySelector('#multi-status')?.hidden})");
   if(!logoutUi.top || logoutUi.label!=='Đăng xuất' || logoutUi.sidebarLogout || logoutUi.sidebarAccount || !logoutUi.statusHidden)throw Error('Giao diện đăng xuất không đúng '+JSON.stringify(logoutUi));
   const chosen=await evaluate("({name:profile.displayName,avatar:profile.avatar,reception:npcs.some(p=>p.id==='minh')})");

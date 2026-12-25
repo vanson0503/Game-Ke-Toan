@@ -345,7 +345,7 @@ export class OfficeRenderer {
     }
     this.ctx=original; this.floor={canvas:floor,x:minX-pad,y:-pad};
   }
-  drawCharacter(p,player,moving,time) {
+  drawCharacter(p,player,moving,time,isNpc=false) {
     const c=this.ctx, q=this.project(p.x,p.y);
     if (player) {
       c.beginPath(); c.ellipse(q.x,q.y,22,10,0,0,Math.PI*2);
@@ -366,8 +366,9 @@ export class OfficeRenderer {
       const sprite=p.facing==='north' ? (this.images.characters[p.asset+'_north'] || this.images.characters[p.asset]) : this.images.characters[p.asset];
       c.drawImage(sprite,q.x-34,q.y-84,68,92);
     }
-    this.label(player ? p.name+' · Bạn' : p.name,q.x,q.y-(player ? 91 : 87),
-      player ? '#176c66' : '#f7f1df',player ? '#fff' : '#34474d',player ? 12 : 11);
+    const label=player ? p.name+' · Bạn' : isNpc ? 'NPC · '+p.name : p.name;
+    this.label(label,q.x,q.y-(player ? 91 : 87),
+      player ? '#176c66' : isNpc ? '#82623b' : '#f7f1df',player || isNpc ? '#fff' : '#34474d',player ? 12 : 11);
     if(p.bubble && !player)this.label(p.bubble,q.x,q.y-111,'#fff8e4','#51452e',11);
   }
   draw(state,time) {
@@ -462,7 +463,7 @@ export class OfficeRenderer {
       }});
     }
     if(!jailed)for (const p of state.npcs) if (visible(this.project(p.x,p.y)))
-      draws.push({depth:p.x+p.y,draw:()=>this.drawCharacter(p,false,p.moving,time)});
+      draws.push({depth:p.x+p.y,draw:()=>this.drawCharacter(p,false,p.moving,time,true)});
     if(!jailed)for(const p of state.remotePlayers || [])if(visible(this.project(p.x,p.y)))
       draws.push({depth:p.x+p.y,draw:()=>this.drawCharacter(p,false,p.moving,time)});
     draws.push({depth:state.player.x+state.player.y,draw:()=>this.drawCharacter(state.player,true,state.moving,time)});

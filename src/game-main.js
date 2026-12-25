@@ -287,11 +287,11 @@ function interact() {
     const p=nearest.person;
     if(p.trip?.phase==='rest') {
       const activity=config.leisure.activities[p.trip.spot.activity];
-      return show(p.name,activity.label,'<div class="box">'+escapeText(p.bubble || activity.bubbles[0])+
+      return show('NPC · '+p.name,activity.label,'<div class="box">'+escapeText(p.bubble || activity.bubbles[0])+
         '</div><p>Đồng nghiệp đang nghỉ. Bạn có thể quay lại trò chuyện sau.</p>');
     }
-    if(p.trip)return show(p.name,'ĐANG ĐI NGHỈ','<div class="box">Mình đi nghỉ một chút nhé!</div>');
-    return show(p.name,p.role,'<div class="box">'+escapeText(p.dialogue)+'</div><div class="actions"><button class="primary" data-work>'+
+    if(p.trip)return show('NPC · '+p.name,'ĐANG ĐI NGHỈ','<div class="box">Mình đi nghỉ một chút nhé!</div>');
+    return show('NPC · '+p.name,p.role,'<div class="box">'+escapeText(p.dialogue)+'</div><div class="actions"><button class="primary" data-work>'+
       escapeText(labels[p.activity])+'</button></div>',e=>{if(e.target.closest('[data-work]')) action(p.activity);});
   }
   action(nearest.kind);
@@ -586,9 +586,9 @@ let nearKey='',miniAt=0,leisureAt=0;
 function updateLeisurePanel() {
   const visitors=leisure.visitors(npcs),resting=visitors.filter(v=>v.phase==='rest');
   const arriving=visitors.filter(v=>v.phase==='out');
-  $('pantry-status').textContent=resting.length ? resting.map(v=>v.name+' · '+v.activity).join(' / ')+
+  $('pantry-status').textContent=resting.length ? resting.map(v=>'NPC · '+v.name+' · '+v.activity).join(' / ')+
     (arriving.length ? ' · '+arriving.length+' đang đến' : '') :
-    arriving.length ? arriving.map(v=>v.name).join(', ')+' đang đến giờ nghỉ.' : 'Hiện chưa có khách nghỉ.';
+    arriving.length ? arriving.map(v=>'NPC · '+v.name).join(', ')+' đang đến giờ nghỉ.' : 'Hiện chưa có khách nghỉ.';
 }
 function updateNear() {
   if(profile.jail) {
@@ -600,7 +600,7 @@ function updateNear() {
   const key=nearest ? (nearest.person ? nearest.person.id : nearest.station ? 'play-'+nearest.station.id : nearest.kind) : (area?.id || 'hall');
   if(key===nearKey)return;
   nearKey=key;
-    $('near-title').textContent=nearest ? (nearest.person ? nearest.person.name : nearest.station ? nearest.station.title : labels[nearest.kind]) : (area?.name || 'Hành lang');
+    $('near-title').textContent=nearest ? (nearest.person ? 'NPC · '+nearest.person.name : nearest.station ? nearest.station.title : labels[nearest.kind]) : (area?.name || 'Hành lang');
   $('near-text').textContent=nearest ? (nearest.person ? nearest.person.role+' · Nhấn E để trò chuyện.' : 'Nhấn E để mở hoạt động.') :
     (area ? 'Bạn có thể dạo quanh và gặp đồng nghiệp tại đây.' : 'Di chuyển đến gần đồng nghiệp hoặc bàn làm việc.');
   $('interact').disabled=!nearest && !profile.penalty;
