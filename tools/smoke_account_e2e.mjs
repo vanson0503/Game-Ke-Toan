@@ -24,6 +24,11 @@ try {
   const evaluate=async expression=>{const r=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.text);return r.result.value;};
   const wait=async (expr,label)=>{for(let i=0;i<200;i++){try{if(await evaluate(expr))return;}catch{}await sleep(100);}throw Error('Hết thời gian: '+label);};
   await call('Page.enable');
+  if(process.env.SMOKE_MOBILE) {
+    const [width,height]=process.env.SMOKE_MOBILE.split('x').map(Number);
+    await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:true});
+    await call('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:5});
+  }
   if(process.env.SMOKE_CPU_MULTIPLIER)await call('Emulation.setCPUThrottlingRate',{rate:Number(process.env.SMOKE_CPU_MULTIPLIER)});
   await call('Page.navigate',{url:origin+'/auth'});
   await wait("!!document.querySelector('#register-tab')",'trang tài khoản');
@@ -39,12 +44,49 @@ try {
   await wait("!document.querySelector('#creator-submit').disabled",'chuẩn bị tài nguyên');
   await evaluate("document.querySelector('#creator-submit').click()");
   await wait("document.querySelector('#multi-status')?.textContent.includes('Đang chơi')",'vào phòng');
+  if(process.env.SMOKE_GAME_SCREENSHOT) {
+    await wait("typeof renderer!=='undefined' && !!renderer?.floor",'vẽ game');
+    const shot=await call('Page.captureScreenshot',{format:'png'});
+    await writeFile(process.env.SMOKE_GAME_SCREENSHOT,Buffer.from(shot.data,'base64'));
+  }
   const brand=await evaluate("({title:document.title,visible:document.querySelector('.brand strong')?.textContent})");
   if(!brand.title.includes('Kế toán chill') || brand.visible!=='Kế toán chill')throw Error('Tên game không đúng '+JSON.stringify(brand));
   await evaluate("window.renderedNames=[];window.originalLabel=renderer.label.bind(renderer);renderer.label=(...args)=>{if(window.renderedNames.length<2000)window.renderedNames.push(args[0]);window.originalLabel(...args)}");
   await wait("window.renderedNames?.some(name=>name.startsWith('NPC · '))",'nhãn NPC trên bản đồ');
-  const logoutUi=await evaluate("({top:!!document.querySelector('.top-actions #logout-player'),label:document.querySelector('#logout-player')?.textContent.trim(),sidebarLogout:!!document.querySelector('.multiplayer-panel #logout-player'),sidebarAccount:!!document.querySelector('#account-name'),statusHidden:document.querySelector('#multi-status')?.hidden})");
+  const logoutUi=await evaluate("({top:!!document.querySelector('.top #logout-player'),label:document.querySelector('#logout-player')?.textContent.trim(),sidebarLogout:!!document.querySelector('.multiplayer-panel #logout-player'),sidebarAccount:!!document.querySelector('#account-name'),statusHidden:document.querySelector('#multi-status')?.hidden})");
   if(!logoutUi.top || logoutUi.label!=='Đăng xuất' || logoutUi.sidebarLogout || logoutUi.sidebarAccount || !logoutUi.statusHidden)throw Error('Giao diện đăng xuất không đúng '+JSON.stringify(logoutUi));
+  if(process.env.SMOKE_MOBILE) {
+    const tap=async selector=>{
+      const point=await evaluate(`(()=>{const r=document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()`);
+      await call('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point]});
+      await call('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+    };
+    const layout=await evaluate("(()=>{const r=document.querySelector('#office').getBoundingClientRect();return {w:r.width,h:r.height,hint:document.querySelector('#movement-hint').textContent}})()");
+    if(layout.w<250 || layout.h<120 || !layout.hint.includes('Chạm'))throw Error('Khung chơi mobile không phù hợp '+JSON.stringify(layout));
+    await tap('#mobile-hud-open');
+    await wait("getComputedStyle(document.querySelector('#game-sidebar')).display!=='none' && document.querySelector('#mobile-hud-open').getAttribute('aria-expanded')==='true'",'mở chat mobile');
+    if(process.env.SMOKE_CHAT_SCREENSHOT) {
+      const shot=await call('Page.captureScreenshot',{format:'png'});
+      await writeFile(process.env.SMOKE_CHAT_SCREENSHOT,Buffer.from(shot.data,'base64'));
+    }
+    await evaluate("document.querySelector('#multi-text').value='Xin chào mobile';document.querySelector('#multi-form').requestSubmit()");
+    await wait("document.querySelector('#multi-chat').textContent.includes('Xin chào mobile')",'gửi chat mobile');
+    await tap('#hud-close');
+    await wait("getComputedStyle(document.querySelector('#game-sidebar')).display==='none' && document.querySelector('#mobile-hud-open').getAttribute('aria-expanded')==='false'",'đóng chat mobile');
+    const target=await evaluate(`(()=>{
+      const r=canvas.getBoundingClientRect();
+      for(const [dx,dy] of [[0,1],[1,0],[0,-1],[-1,0],[1,1]]) {
+        const dest={x:player.x+dx,y:player.y+dy};
+        if(!routeToPoint(player,dest,config.world,walls,config.furniture).length)continue;
+        const p=renderer.project(dest.x,dest.y),x=r.left+p.x*renderer.scale+renderer.offset.x,y=r.top+p.y*renderer.scale+renderer.offset.y;
+        if(document.elementFromPoint(x,y)===canvas){window.mobileStart={x:player.x,y:player.y};return {x,y};}
+      }
+      throw Error('Không tìm thấy ô sàn có thể chạm');
+    })()`);
+    await call('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[target]});
+    await call('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+    await wait("Math.hypot(player.x-window.mobileStart.x,player.y-window.mobileStart.y)>.08",'chạm sàn để di chuyển');
+  }
   const chosen=await evaluate("({name:profile.displayName,avatar:profile.avatar,reception:npcs.some(p=>p.id==='minh')})");
   if(chosen.name!=='Người thử' || chosen.avatar!=='minh' || !chosen.reception)throw Error('Tên hoặc nhân vật không đúng '+JSON.stringify(chosen));
   await evaluate('profile.xp=42;save()');await sleep(700);

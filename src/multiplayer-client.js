@@ -7,7 +7,8 @@
     '<h3>Trò chuyện</h3><div id="multi-chat" role="log" aria-live="polite"></div>'+
     '<form id="multi-form"><input id="multi-text" maxlength="300" placeholder="Nhập tin nhắn" aria-label="Tin nhắn" required>'+
     '<button class="primary" type="submit">Gửi</button></form>';
-  document.querySelector('.layout aside').prepend(panel);
+  const sidebar=document.querySelector('.layout aside');
+  sidebar.insertBefore(panel,sidebar.querySelector('.sidebar-header')?.nextSibling || sidebar.firstChild);
   document.getElementById('logout-player').onclick=async()=>{await fetch('/api/auth/logout',{method:'POST'});location.assign('/auth');};
   const status=$('multi-status'),rank=$('multi-rank'),log=$('multi-chat'),form=$('multi-form'),input=$('multi-text');
   const setStatus=(message,visible=false)=>{status.textContent=message;status.hidden=!visible;};

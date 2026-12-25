@@ -47,6 +47,7 @@ Game văn phòng 2.5D dành cho nhiều người chơi, kết hợp giải trí 
 
 - Khi mở lần đầu, chọn một trong 12 ngoại hình. Tên nhân vật lấy từ tên hiển thị lúc đăng ký. Có thể đổi ngoại hình trong Cài đặt.
 - WASD hoặc phím mũi tên đi theo trục ô bản đồ. W/S đi theo trục Y, A/D đi theo trục X. Trên màn hình, mỗi trục hiện theo đường chéo của sàn 2.5D. Nhấp vào sàn để tự đi đến điểm đã chọn. Có thể tắt trên thanh camera.
+- Trên điện thoại, chạm vào sàn để di chuyển và dùng nút **Chat & thông tin** để mở bảng chat. Vuốt ngang thanh công cụ hoặc chỉ số để xem các mục còn lại.
 - Khi đang tự đi từ bản đồ, nhấn **Dừng tự đi** hoặc một phím di chuyển để hủy đường đi.
 - Mở Bản đồ bằng M hoặc nhấp sơ đồ tầng. Chọn khu vực để tự đi đến phòng.
 - Đến gần đồng nghiệp hoặc bàn làm việc rồi nhấn E để nhận hoạt động.

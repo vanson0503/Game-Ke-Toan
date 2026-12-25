@@ -193,7 +193,7 @@ dialog::backdrop{background:#09171c9c;backdrop-filter:blur(3px)}
 .account-picker button{font-size:12px;padding:6px 8px}
 select,input{border:1px solid #57716b;border-radius:8px;padding:8px;background:#183139;color:var(--ink);max-width:100%}
 input[type=checkbox]{accent-color:var(--green)}
-#toast{position:fixed;bottom:19px;left:50%;transform:translateX(-50%);background:#224b42;color:#fff;border:1px solid #5c8b75;padding:9px 15px;border-radius:9px;box-shadow:0 4px 20px #08151b80;display:none;z-index:15;max-width:90vw;font-size:13px}
+#toast{position:fixed;bottom:19px;left:50%;transform:translateX(-50%);background:#224b42;color:#fff;border:1px solid #5c8b75;padding:9px 15px;border-radius:9px;box-shadow:0 4px 20px #08151b80;display:none;z-index:15;max-width:90vw;font-size:13px;pointer-events:none}
 #sheet-view{position:fixed;inset:0;z-index:10;background:#fff;color:#252525;display:flex;flex-direction:column;font:13px "Segoe UI",sans-serif}
 .sheet-title,.sheet-ribbon,.sheet-formula,.sheet-tabs{padding:10px 18px;border-bottom:1px solid #d5d5d5}
 .sheet-title{background:#107c41;color:#fff;display:flex;justify-content:space-between;align-items:center}
@@ -274,6 +274,55 @@ input[type=checkbox]{accent-color:var(--green)}
 .play-meter {position:relative;height:30px;margin:20px 8px;background:#d7dfd2;border:2px solid #617d72;border-radius:8px;overflow:hidden}
 .play-target {position:absolute;top:0;bottom:0;width:24%;background:#65ad87}
 .play-head {position:absolute;top:0;bottom:0;width:4px;background:#8c3e2c;transform:translateX(-50%)}
+
+/* Compact controls and a dedicated information sheet for touch-sized screens. */
+#mobile-hud-open,.sidebar-header{display:none}
+#logout-player{flex:none;white-space:nowrap;font-size:12px}
+@media (max-width:760px), (max-width:950px) and (max-height:500px){
+  body{padding:max(4px,env(safe-area-inset-top)) max(4px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left))}
+  .game-shell{border-radius:12px}
+  .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 8px;padding:7px 8px;min-height:0}
+  .brand{grid-column:1;min-width:0}.brand strong{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand small{display:none}.mark{width:30px;height:30px;border-radius:8px}.mark svg{width:27px;height:27px}
+  #logout-player{grid-column:2;grid-row:1;min-height:36px;padding:5px 10px}
+  .top-actions{grid-column:1 / -1;grid-row:2;display:flex;min-width:0;max-width:100%;gap:5px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#64877c transparent;padding-bottom:3px;justify-content:flex-start}
+  .top-actions button{flex:0 0 auto;min-width:62px;min-height:44px;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:4px 8px;font-size:10px;line-height:1.1}
+  .top-actions svg{width:17px;height:17px}.top-actions .nav-label{display:inline;font-size:10px}
+  #hud-toggle{display:flex}
+  main{padding:5px;gap:5px}
+  .dashboard{display:flex;min-height:54px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#64877c transparent}
+  .profile,.metric{flex:0 0 auto;min-height:50px;padding:5px 9px;border-bottom:0}
+  .profile{width:166px;gap:6px}.profile>div{min-width:0}.profile img{width:30px;height:36px}
+  .profile small{display:block;overflow:hidden;text-overflow:ellipsis;max-width:115px;white-space:nowrap}
+  .profile strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:115px;font-size:13px}
+  .profile span{font-size:10px}.metric{min-width:104px;border-left:1px solid var(--line)}
+  .metric small{font-size:8px;letter-spacing:.2px}.metric strong{font-size:15px}.metric i{margin-top:3px}
+  .layout{grid-template-columns:1fr;gap:0}
+  .scene-head{left:6px;top:6px;padding:6px 9px;max-width:65%}.scene-head h1{font-size:14px}.scene-head .pill{display:none}
+  .camera{bottom:7px;right:7px;max-width:calc(100% - 14px);gap:2px}
+  .camera button{min-height:36px;min-width:36px;padding:5px 7px;font-size:10px}
+  .scene-foot{display:flex;gap:5px;padding:6px;flex-wrap:wrap}
+  .scene-foot #movement-hint{flex:1 1 100%;font-size:10px;line-height:1.2}
+  .scene-foot button{min-height:40px;padding:7px 10px;font-size:12px}
+  #mobile-hud-open{display:block;flex:1}
+  #interact{flex:1}.scene-foot kbd{display:none}
+  aside{display:none;position:absolute;top:auto;left:4px;right:4px;bottom:4px;width:auto;height:min(76%,560px);z-index:6;overflow:auto;padding:7px;background:#152a32;border:1px solid #638578;border-radius:15px;box-shadow:0 8px 35px #071418b8}
+  .layout.hud-open aside{display:flex}
+  .sidebar-header{display:flex;position:sticky;top:-7px;z-index:2;align-items:center;justify-content:space-between;min-height:46px;padding:2px 4px 6px;background:#152a32;color:#eef2df}
+  #hud-close{min-width:40px;min-height:40px;font-size:17px;padding:5px}
+  .panel{padding:12px}.panel h3{font-size:14px}
+  #multi-form input,#multi-form button{min-height:44px;font-size:16px}
+  #multi-chat{height:clamp(110px,22vh,190px)}
+  #toast{bottom:90px;text-align:center}
+  footer{display:none}
+}
+@media (max-height:500px) and (max-width:950px){
+  .top{grid-template-columns:minmax(120px,1fr) auto;gap:3px;padding:4px 7px}
+  .top-actions button{min-height:36px;flex-direction:row;padding:3px 7px}
+  .top-actions .nav-label{font-size:9px}.dashboard{min-height:43px}.profile,.metric{min-height:40px}
+  .scene-foot #movement-hint{flex:1 1 auto}.scene-foot button{min-height:36px}
+  aside{height:min(92%,340px)}
+}
 </style>
 <style>.multiplayer-panel h3 {margin:12px 0 5px;font-size:14px}
 .multiplayer-panel ol {margin:4px 0;padding-left:24px;max-height:140px;overflow:auto;font-size:13px}
@@ -304,9 +353,9 @@ input[type=checkbox]{accent-color:var(--green)}
     <button data-menu="quiz" title="Luyện 1.000 câu"><svg><use href="#i-book"/></svg><span class="nav-label">Luyện tập</span></button>
     <button data-menu="settings" title="Cài đặt"><svg><use href="#i-settings"/></svg><span class="nav-label">Cài đặt</span></button>
     <button id="sheet-open" title="Bảng tính (Esc)"><svg><use href="#i-sheet"/></svg><span class="nav-label">Bảng tính</span></button>
-    <button id="hud-toggle" title="Bảng thông tin"><svg><use href="#i-hud"/></svg></button>
-    <button id="logout-player" type="button" title="Đăng xuất khỏi tài khoản">Đăng xuất</button>
+    <button id="hud-toggle" type="button" title="Chat và thông tin" aria-label="Chat và thông tin" aria-controls="game-sidebar" aria-expanded="false"><svg><use href="#i-hud"/></svg><span class="nav-label">Cộng đồng</span></button>
   </div>
+  <button id="logout-player" type="button" title="Đăng xuất khỏi tài khoản">Đăng xuất</button>
 </header>
 <main>
   <section class="dashboard" aria-label="Chỉ số nhân vật">
@@ -326,9 +375,10 @@ input[type=checkbox]{accent-color:var(--green)}
         <canvas id="office" tabindex="0" aria-label="Bản đồ văn phòng. Di chuyển bằng WASD hoặc nhấp sàn."></canvas>
         <div class="camera"><button id="click-move" aria-pressed="true" title="Bật hoặc tắt nhấp sàn để đi">Nhấp để đi: Bật</button><button id="zoom-out" title="Thu nhỏ">−</button><button id="zoom-fit">Toàn cảnh</button><button id="zoom-in" title="Phóng to">+</button><button id="zoom-follow">Theo bạn</button></div>
       </div>
-      <div class="scene-foot"><span id="movement-hint">WASD / ↑↓←→ di chuyển · E tương tác</span><button id="stop-route" hidden>Dừng tự đi</button><button id="interact" class="primary">Tương tác <kbd>E</kbd></button></div>
+      <div class="scene-foot"><span id="movement-hint">WASD / ↑↓←→ di chuyển · E tương tác</span><button id="stop-route" hidden>Dừng tự đi</button><button id="mobile-hud-open" type="button" aria-controls="game-sidebar" aria-expanded="false">Chat &amp; thông tin</button><button id="interact" class="primary">Tương tác <kbd>E</kbd></button></div>
     </section>
-    <aside>
+    <aside id="game-sidebar" aria-label="Chat và thông tin">
+      <div class="sidebar-header"><strong>Chat &amp; thông tin</strong><button id="hud-close" type="button" aria-label="Đóng bảng thông tin">✕</button></div>
       <section class="panel"><div class="panel-title"><small>SƠ ĐỒ TẦNG</small><button class="text-btn" data-menu="map">Mở bản đồ ↗</button></div>
         <canvas id="minimap" width="440" height="320" aria-label="Sơ đồ tầng"></canvas><p class="muted">Chọn phòng trên bản đồ để tự di chuyển đến đó.</p>
       </section>
@@ -2294,8 +2344,15 @@ function menu(name) {
 }
 document.querySelectorAll('[data-menu]').forEach(b=>b.onclick=()=>menu(b.dataset.menu));
 document.querySelectorAll('.top-actions button').forEach(b=>b.setAttribute('aria-label',b.title));
-$('hud-toggle').onclick=()=>$('hud-toggle').setAttribute('aria-expanded',
-  String(document.querySelector('.layout').classList.toggle('hud-open')));
+function setSidebarOpen(open) {
+  const sidebar=$('game-sidebar');
+  if(!open && sidebar.contains(document.activeElement))document.activeElement.blur();
+  document.querySelector('.layout').classList.toggle('hud-open',open);
+  for(const id of ['hud-toggle','mobile-hud-open'])$(id).setAttribute('aria-expanded',String(open));
+}
+$('hud-toggle').onclick=()=>setSidebarOpen(!document.querySelector('.layout').classList.contains('hud-open'));
+$('mobile-hud-open').onclick=()=>setSidebarOpen(true);
+$('hud-close').onclick=()=>setSidebarOpen(false);
 function openSheet() {
   if(profile.jail)return toast('Bảng tính tạm dừng trong nhà tù KPI.');
   keys.clear();path=[];
@@ -2432,6 +2489,10 @@ function findNearest() {
   return best;
 }
 let nearKey='',miniAt=0,leisureAt=0;
+const touchLayout=()=>matchMedia('(max-width: 760px), (max-width: 950px) and (max-height: 500px)').matches;
+function defaultMovementHint(){return touchLayout() ? 'Chạm vào sàn để di chuyển' : 'WASD / ↑↓←→ di chuyển · E tương tác';}
+$('movement-hint').textContent=defaultMovementHint();
+window.addEventListener('resize',()=>{if(!path.length)$('movement-hint').textContent=defaultMovementHint();});
 function updateLeisurePanel() {
   const visitors=leisure.visitors(npcs),resting=visitors.filter(v=>v.phase==='rest');
   const arriving=visitors.filter(v=>v.phase==='out');
@@ -2538,7 +2599,7 @@ function tick(time) {
   const navigating=path.length>0;
   if($('stop-route').hidden===navigating) {
     $('stop-route').hidden=!navigating;
-    $('movement-hint').textContent=navigating ? 'Đang tự đi đến điểm đã chọn' : 'WASD / ↑↓←→ di chuyển · E tương tác';
+    $('movement-hint').textContent=navigating ? 'Đang tự đi đến điểm đã chọn' : defaultMovementHint();
   }
   renderer.draw({player,npcs,moving,target:path.at(-1),jail:profile.jail,tetDecor:profile.tetDecor,
     remotePlayers:window.remotePlayers || [],localPlayerId:window.getLocalPlayerId?.(),getChatBubble:window.getChatBubble},time);
@@ -2584,7 +2645,8 @@ boot().catch(error=>{console.error(error);const text='Không tải được hìn
     '<h3>Trò chuyện</h3><div id="multi-chat" role="log" aria-live="polite"></div>'+
     '<form id="multi-form"><input id="multi-text" maxlength="300" placeholder="Nhập tin nhắn" aria-label="Tin nhắn" required>'+
     '<button class="primary" type="submit">Gửi</button></form>';
-  document.querySelector('.layout aside').prepend(panel);
+  const sidebar=document.querySelector('.layout aside');
+  sidebar.insertBefore(panel,sidebar.querySelector('.sidebar-header')?.nextSibling || sidebar.firstChild);
   document.getElementById('logout-player').onclick=async()=>{await fetch('/api/auth/logout',{method:'POST'});location.assign('/auth');};
   const status=$('multi-status'),rank=$('multi-rank'),log=$('multi-chat'),form=$('multi-form'),input=$('multi-text');
   const setStatus=(message,visible=false)=>{status.textContent=message;status.hidden=!visible;};

@@ -468,8 +468,15 @@ function menu(name) {
 }
 document.querySelectorAll('[data-menu]').forEach(b=>b.onclick=()=>menu(b.dataset.menu));
 document.querySelectorAll('.top-actions button').forEach(b=>b.setAttribute('aria-label',b.title));
-$('hud-toggle').onclick=()=>$('hud-toggle').setAttribute('aria-expanded',
-  String(document.querySelector('.layout').classList.toggle('hud-open')));
+function setSidebarOpen(open) {
+  const sidebar=$('game-sidebar');
+  if(!open && sidebar.contains(document.activeElement))document.activeElement.blur();
+  document.querySelector('.layout').classList.toggle('hud-open',open);
+  for(const id of ['hud-toggle','mobile-hud-open'])$(id).setAttribute('aria-expanded',String(open));
+}
+$('hud-toggle').onclick=()=>setSidebarOpen(!document.querySelector('.layout').classList.contains('hud-open'));
+$('mobile-hud-open').onclick=()=>setSidebarOpen(true);
+$('hud-close').onclick=()=>setSidebarOpen(false);
 function openSheet() {
   if(profile.jail)return toast('Bảng tính tạm dừng trong nhà tù KPI.');
   keys.clear();path=[];
@@ -606,6 +613,10 @@ function findNearest() {
   return best;
 }
 let nearKey='',miniAt=0,leisureAt=0;
+const touchLayout=()=>matchMedia('(max-width: 760px), (max-width: 950px) and (max-height: 500px)').matches;
+function defaultMovementHint(){return touchLayout() ? 'Chạm vào sàn để di chuyển' : 'WASD / ↑↓←→ di chuyển · E tương tác';}
+$('movement-hint').textContent=defaultMovementHint();
+window.addEventListener('resize',()=>{if(!path.length)$('movement-hint').textContent=defaultMovementHint();});
 function updateLeisurePanel() {
   const visitors=leisure.visitors(npcs),resting=visitors.filter(v=>v.phase==='rest');
   const arriving=visitors.filter(v=>v.phase==='out');
@@ -712,7 +723,7 @@ function tick(time) {
   const navigating=path.length>0;
   if($('stop-route').hidden===navigating) {
     $('stop-route').hidden=!navigating;
-    $('movement-hint').textContent=navigating ? 'Đang tự đi đến điểm đã chọn' : 'WASD / ↑↓←→ di chuyển · E tương tác';
+    $('movement-hint').textContent=navigating ? 'Đang tự đi đến điểm đã chọn' : defaultMovementHint();
   }
   renderer.draw({player,npcs,moving,target:path.at(-1),jail:profile.jail,tetDecor:profile.tetDecor,
     remotePlayers:window.remotePlayers || [],localPlayerId:window.getLocalPlayerId?.(),getChatBubble:window.getChatBubble},time);

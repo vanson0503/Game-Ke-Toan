@@ -27,9 +27,9 @@
     <button data-menu="quiz" title="Luyện 1.000 câu"><svg><use href="#i-book"/></svg><span class="nav-label">Luyện tập</span></button>
     <button data-menu="settings" title="Cài đặt"><svg><use href="#i-settings"/></svg><span class="nav-label">Cài đặt</span></button>
     <button id="sheet-open" title="Bảng tính (Esc)"><svg><use href="#i-sheet"/></svg><span class="nav-label">Bảng tính</span></button>
-    <button id="hud-toggle" title="Bảng thông tin"><svg><use href="#i-hud"/></svg></button>
-    <button id="logout-player" type="button" title="Đăng xuất khỏi tài khoản">Đăng xuất</button>
+    <button id="hud-toggle" type="button" title="Chat và thông tin" aria-label="Chat và thông tin" aria-controls="game-sidebar" aria-expanded="false"><svg><use href="#i-hud"/></svg><span class="nav-label">Cộng đồng</span></button>
   </div>
+  <button id="logout-player" type="button" title="Đăng xuất khỏi tài khoản">Đăng xuất</button>
 </header>
 <main>
   <section class="dashboard" aria-label="Chỉ số nhân vật">
@@ -49,9 +49,10 @@
         <canvas id="office" tabindex="0" aria-label="Bản đồ văn phòng. Di chuyển bằng WASD hoặc nhấp sàn."></canvas>
         <div class="camera"><button id="click-move" aria-pressed="true" title="Bật hoặc tắt nhấp sàn để đi">Nhấp để đi: Bật</button><button id="zoom-out" title="Thu nhỏ">−</button><button id="zoom-fit">Toàn cảnh</button><button id="zoom-in" title="Phóng to">+</button><button id="zoom-follow">Theo bạn</button></div>
       </div>
-      <div class="scene-foot"><span id="movement-hint">WASD / ↑↓←→ di chuyển · E tương tác</span><button id="stop-route" hidden>Dừng tự đi</button><button id="interact" class="primary">Tương tác <kbd>E</kbd></button></div>
+      <div class="scene-foot"><span id="movement-hint">WASD / ↑↓←→ di chuyển · E tương tác</span><button id="stop-route" hidden>Dừng tự đi</button><button id="mobile-hud-open" type="button" aria-controls="game-sidebar" aria-expanded="false">Chat &amp; thông tin</button><button id="interact" class="primary">Tương tác <kbd>E</kbd></button></div>
     </section>
-    <aside>
+    <aside id="game-sidebar" aria-label="Chat và thông tin">
+      <div class="sidebar-header"><strong>Chat &amp; thông tin</strong><button id="hud-close" type="button" aria-label="Đóng bảng thông tin">✕</button></div>
       <section class="panel"><div class="panel-title"><small>SƠ ĐỒ TẦNG</small><button class="text-btn" data-menu="map">Mở bản đồ ↗</button></div>
         <canvas id="minimap" width="440" height="320" aria-label="Sơ đồ tầng"></canvas><p class="muted">Chọn phòng trên bản đồ để tự di chuyển đến đó.</p>
       </section>
