@@ -932,6 +932,7 @@ class OfficeRenderer {
     if(definition && this.images.sprites?.[p.asset]) {
       const activity=p.trip?.phase==='rest' ? p.trip.spot.activity : null;
       const clip=moving ? 'walk' : activity==='coffee' ? 'drinking' : activity==='chat' ? 'waving' : 'idle';
+      if(clip!=='idle' && !this.images.sprites[p.asset][clip])globalThis.ensureCharacterAnimation?.(p.asset,clip);
       const actualClip=this.images.sprites[p.asset][clip] ? clip : 'idle';
       const sheet=this.images.sprites[p.asset][actualClip];
       const offset=player ? 0 : (p.id?.charCodeAt(0) || 0)%7;
@@ -1889,6 +1890,29 @@ function save() {
   updateHUD();
 }
 const images={rooms:{},characters:{},furniture:{},cozy:{},outdoors:{}};
+const animationBundles=new Map(),animationLoads=new Map(),animationRetry=new Map();
+window.ensureCharacterAnimation=(id,clip)=>{
+  const definition=config.sprites[id]?.clips?.[clip],target=images.sprites?.[id];
+  const key=id+'/'+clip;
+  if(!definition || !target || target[clip] || animationLoads.has(key) || (animationRetry.get(key) || 0)>Date.now())return;
+  const url=window.GAME_ANIMATION_URLS?.[id] || window.GAME_ANIMATIONS_URL;
+  if(!definition.src && url && !animationBundles.has(url)) {
+    const promise=new Promise((resolve,reject)=>{
+      const script=document.createElement('script');script.src=url;
+      script.onload=resolve;script.onerror=()=>reject(new Error('Không tải được hoạt ảnh nhân vật.'));document.head.append(script);
+    });
+    animationBundles.set(url,promise);
+    promise.catch(()=>animationBundles.delete(url));
+  }
+  const load=(async()=>{
+    if(!definition.src && url)await animationBundles.get(url);
+    const src=definition.src || window.GAME_ANIMATIONS?.[id]?.[clip];
+    if(!src)throw new Error('Thiếu hoạt ảnh '+key);
+    const img=new Image();img.src=src;await img.decode();target[clip]=img;
+  })().catch(error=>{animationRetry.set(key,Date.now()+30000);console.error(error);})
+    .finally(()=>animationLoads.delete(key));
+  animationLoads.set(key,load);
+};
 let renderer, npcs=[], player={...profile.position}, path=[], moving=false, nearest=null;
 let timer=null, toastTimer=null, lastTime=0, dirty=false, ambient=0;
 const keys=new MovementInput();
@@ -2535,16 +2559,10 @@ async function boot() {
   for(const obj of config.cozy.objects)for(const view of Object.values(obj.views))add(images.cozy,view.file,view.src);
   for(const [id,asset] of Object.entries(config.outdoorAssets))add(images.outdoors,id,asset.src);
   images.sprites={};
-  const later=[];
   for(const [id,sprite] of Object.entries(config.sprites)) {
     images.sprites[id]={};
     for(const [clip,definition] of Object.entries(sprite.clips)) {
-      const job=async()=>{
-        const src=definition.src || window.GAME_ANIMATIONS?.[id]?.[clip];
-        if(!src)throw new Error('Thiếu hoạt ảnh '+id+'/'+clip);
-        const img=new Image();img.src=src;await img.decode();images.sprites[id][clip]=img;
-      };
-      if(clip==='idle')jobs.push(job);else later.push(job);
+      if(clip==='idle')add(images.sprites[id],clip,definition.src);
     }
   }
   let completed=0;
@@ -2554,15 +2572,6 @@ async function boot() {
   $('creator-submit').disabled=false;
   $('creator-submit').textContent=creatorEditing ? 'Lưu hồ sơ' : 'Vào văn phòng →';
   updateHUD();requestAnimationFrame(tick);
-  // Load extra animation sheets after the player can enter the game.
-  (async()=>{
-    if(window.GAME_ANIMATIONS_URL)await new Promise((resolve,reject)=>{
-      const script=document.createElement('script');script.src=window.GAME_ANIMATIONS_URL;
-      script.onload=resolve;script.onerror=()=>reject(new Error('Không tải được hoạt ảnh nhân vật.'));document.head.append(script);
-    });
-    for(let i=0;i<later.length;i+=4)
-      await Promise.all(later.slice(i,i+4).map(job=>job().catch(error=>console.error('Không tải được hoạt ảnh:',error))));
-  })().catch(error=>console.error(error));
 }
 boot().catch(error=>{console.error(error);const text='Không tải được hình ảnh. Hãy tải lại trang game.';$('loading-banner').textContent=text;$('creator-loading').textContent=text;toast(text);});
 </script>

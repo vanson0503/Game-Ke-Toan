@@ -128,19 +128,21 @@ export async function createGameServer({dataFile=resolve(defaultDataDir,'game.js
             (animations[id] ||= {})[name]=clip.src;delete clip.src;
           }
         }
-        async function addBundle(script) {
+        async function addBundle(script,compressNow=false) {
           const content=Buffer.from(script,'utf8');
           const hash=createHash('sha256').update(content).digest('hex').slice(0,20);
           const path='/game-data.'+hash+'.js';
-          if(!bundles.has(path))bundles.set(path,{content,compressed:await gzip(content,{level:6})});
+          if(!bundles.has(path))bundles.set(path,{content,compressed:null,compression:null});
+          const bundle=bundles.get(path);
+          if(compressNow && !bundle.compressed)bundle.compressed=await gzip(content,{level:6});
           return path;
         }
-        const [path,animationPath]=await Promise.all([
-          addBundle('const GAME_DATA = '+JSON.stringify(data)+';\n'),
-          addBundle('window.GAME_ANIMATIONS = '+JSON.stringify(animations)+';\n')
-        ]);
-        while(bundles.size>6)bundles.delete(bundles.keys().next().value);
-        html=html.replace(match[0],'<script>window.GAME_ANIMATIONS_URL='+JSON.stringify(animationPath)+';</script>\n'+
+        const path=await addBundle('const GAME_DATA = '+JSON.stringify(data)+';\n',true);
+        const animationUrls={};
+        for(const [id,clips] of Object.entries(animations))
+          animationUrls[id]=await addBundle('window.GAME_ANIMATIONS = window.GAME_ANIMATIONS || {}; window.GAME_ANIMATIONS['+JSON.stringify(id)+'] = '+JSON.stringify(clips)+';\n');
+        while(bundles.size>60)bundles.delete(bundles.keys().next().value);
+        html=html.replace(match[0],'<script>window.GAME_DATA_URL='+JSON.stringify(path)+';window.GAME_ANIMATION_URLS='+JSON.stringify(animationUrls)+';</script>\n'+
           '<script src="'+path+'" onerror="document.getElementById(\'loading-banner\').textContent=\'Không tải được dữ liệu game. Hãy tải lại trang.\'"></script>\n<script>\n');
       }
       pageCache={version,html};return pageCache;
@@ -155,7 +157,12 @@ export async function createGameServer({dataFile=resolve(defaultDataDir,'game.js
         await getGamePage();
         const bundle=bundles.get(path);
         if(!bundle){res.writeHead(404);res.end();return;}
-        const compressed=acceptsGzip(req),body=compressed ? bundle.compressed : bundle.content;
+        const compressed=acceptsGzip(req);
+        if(compressed && !bundle.compressed) {
+          bundle.compression ||= gzip(bundle.content,{level:6});
+          try {bundle.compressed=await bundle.compression;} finally {bundle.compression=null;}
+        }
+        const body=compressed ? bundle.compressed : bundle.content;
         const headers={'Content-Type':'application/javascript; charset=utf-8','Content-Length':body.length,
           'Cache-Control':'public, max-age=31536000, immutable','Vary':'Accept-Encoding'};
         if(compressed)headers['Content-Encoding']='gzip';
