@@ -31,6 +31,8 @@ Remove-Item Env:ADMIN_PASSWORD
 
 - Tài khoản được lưu trong `server-data/accounts.sqlite`. Phiên đăng nhập hết hạn sau 8 giờ và cần đăng nhập lại khi khởi động lại máy chủ.
 - Tiến trình được gắn theo tài khoản. Admin có thể sửa tên nhân vật và XP trực tiếp trên trang `/admin`, kể cả khi người chơi đang trực tuyến.
+- Trong mục **Tài khoản người chơi** trên trang quản trị, admin có thể cấp lại mật khẩu và khóa hoặc mở khóa tài khoản, kể cả tài khoản chưa tạo nhân vật. Khi khóa hoặc cấp lại mật khẩu, các phiên đang đăng nhập của tài khoản đó bị kết thúc. Trạng thái khóa được lưu trên máy chủ.
+- Khi cấp lại mật khẩu, admin tự đặt mật khẩu mới và chuyển cho người chơi qua kênh riêng. Mật khẩu cũ không thể xem lại trong trang quản trị.
 - Đường dẫn `/admin` yêu cầu phiên đăng nhập có vai trò `admin`. Truy cập trực tiếp khi chưa đăng nhập sẽ chuyển tới trang tài khoản.
 - Mở `server-data/admin-live.html` bằng trình duyệt trên máy chủ để xem số người đang chơi, danh sách và nhật ký vào/rời phòng, chat, thay đổi XP, kết quả nghiệp vụ. Báo cáo tự tải lại mỗi 10 giây từ lần lưu gần nhất. Có thể lọc theo tên, trạng thái và loại hoạt động, xem chi tiết hoặc xuất nhật ký và bản lưu từng lượt.
 - Mở `admin.html` để chỉnh sửa bản dữ liệu. Dừng máy chủ, chọn `server-data/game.json`, sửa tên hoặc XP, xuất `game.json` rồi thay file dữ liệu cũ. Sao lưu file cũ trước khi thay.

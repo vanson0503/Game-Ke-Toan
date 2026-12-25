@@ -73,8 +73,12 @@
           .map(p=>({...p,asset:p.avatar}));
       }
     };
-    socket.onclose=()=>{
+    socket.onclose=event=>{
       joined=null;joining=false;chatBubbles.clear();window.remotePlayers=[];setStatus('Mất kết nối. Đang kết nối lại…',true);
+      if(event.code===4003 || event.code===4004) {
+        location.assign('/auth?reason='+(event.code===4003 ? 'locked' : 'password-reset'));
+        return;
+      }
       retry=setTimeout(connect,3000);
     };
     socket.onerror=()=>socket.close();

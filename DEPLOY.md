@@ -43,6 +43,7 @@ Thay `game.example.com` bằng tên miền của bạn. Chạy tiến trình dư
 ## Dữ liệu và cập nhật
 
 - Mặc định, tài khoản ở `server-data/accounts.sqlite`, còn tiến trình và chat ở `server-data/game.json`. Cả hai cần được sao lưu cùng nhau khi máy chủ đã dừng để tránh lệch dữ liệu.
+- Khi khởi động bản có tính năng khóa tài khoản lần đầu, cơ sở dữ liệu tài khoản cũ được cập nhật cấu trúc tự động. Hãy sao lưu dữ liệu trước khi cập nhật như hướng dẫn bên dưới.
 - Có thể đặt `GAME_DATA_DIR` thành đường dẫn tuyệt đối tới thư mục dữ liệu bền vững. Dùng cùng biến này khi chạy `npm start`, `npm run create-admin` và `npm run records`.
 - Thư mục `server-data` không có trong Git. Muốn giữ tài khoản và tiến trình từ máy cũ, dừng cả hai máy chủ và chuyển dữ liệu bằng kênh riêng trước khi khởi động VPS. Không đưa dữ liệu này lên repository.
 - Phiên đăng nhập lưu trong bộ nhớ. Khi khởi động lại, người chơi cần đăng nhập lại. Chạy một tiến trình máy chủ với một thư mục dữ liệu.

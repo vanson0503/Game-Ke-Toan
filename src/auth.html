@@ -46,6 +46,8 @@
         $('password').autocomplete=mode==='register'?'new-password':'current-password';$('submit').textContent=mode==='register'?'Tạo tài khoản':'Đăng nhập';$('message').textContent='';
       }
       $('login-tab').onclick=()=>setMode('login');$('register-tab').onclick=()=>setMode('register');setMode(mode);
+      if(query.get('reason')==='locked')$('message').textContent='Tài khoản đã bị khóa. Vui lòng liên hệ quản trị viên.';
+      if(query.get('reason')==='password-reset')$('message').textContent='Mật khẩu đã được cấp lại. Vui lòng đăng nhập lại.';
       $('auth-form').onsubmit=async event=>{
         event.preventDefault();$('message').textContent='';$('submit').disabled=true;
         const body={username:$('username').value,password:$('password').value,next};

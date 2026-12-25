@@ -112,6 +112,11 @@ export async function createGameServer({dataFile=resolve(defaultDataDir,'game.js
     id:p.record.id,name:p.record.name,avatar:p.record.progress.avatar, ...p.position,facing:p.facing,moving:p.moving
   }));
   const publishPresence=()=>broadcast('presence',{players:presence()});
+  const disconnectAccount=(id,code,reason)=>{
+    for(const [ws,client] of live)if(client.userId===id) {
+      client.revoked=true;ws.close(code,reason);
+    }
+  };
   let pageCache=null,pageLoading=null;
   const bundles=new Map();
   async function getGamePage() {
@@ -194,8 +199,29 @@ export async function createGameServer({dataFile=resolve(defaultDataDir,'game.js
         if(!user || user.role!=='admin') {
           res.writeHead(302,{Location:'/auth?next=/admin'});res.end();return;
         }
-        const report=renderAdmin(currentState(),{online:true});
+        const report=renderAdmin({...currentState(),accounts:auth.listPlayers(),
+          onlineAccounts:[...live.values()].filter(client=>client.record && !client.revoked).map(client=>client.userId)},{online:true});
         res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});res.end(report);return;
+      }
+      const accountAction=path.match(/^\/api\/admin\/accounts\/([^/]+)\/(lock|password)$/);
+      if(accountAction && req.method==='POST') {
+        const user=auth.userForRequest(req);
+        if(!user || user.role!=='admin'){sendJson(res,403,{error:'Bạn không có quyền quản trị.'});return;}
+        if(!String(req.headers['content-type'] || '').toLowerCase().startsWith('application/json')) {
+          sendJson(res,415,{error:'Yêu cầu cần dữ liệu JSON.'});return;
+        }
+        const id=decodeURIComponent(accountAction[1]),body=await readJsonBody(req);
+        const account=auth.listPlayers().find(item=>item.id===id);
+        const record=players.find(p=>p.accountId===id) || {name:account?.username || ''};
+        if(accountAction[2]==='lock') {
+          auth.setLocked(id,body.locked);
+          if(body.locked)disconnectAccount(id,4003,'Account locked');
+          logActivity(body.locked ? 'account-lock' : 'account-unlock',record,{accountId:id,actor:user.username});
+        } else {
+          await auth.resetPassword(id,body.password);disconnectAccount(id,4004,'Password changed');
+          logActivity('password-reset',record,{accountId:id,actor:user.username});
+        }
+        schedule();sendJson(res,200,{ok:true});return;
       }
       if(path.startsWith('/api/admin/players/') && req.method==='PATCH') {
         const user=auth.userForRequest(req);
@@ -240,6 +266,7 @@ export async function createGameServer({dataFile=resolve(defaultDataDir,'game.js
     const client={userId:user.id,record:null,position:null,facing:'south',moving:false};live.set(ws,client);
     send(ws,'welcome',{chat,ranking:ranking()});
     ws.on('message',bytes=>{
+      if(client.revoked)return;
       let m;try{m=JSON.parse(bytes.toString());}catch{return;}
       if(!m || typeof m!=='object')return;
       if(m.type==='join' && !client.record) {

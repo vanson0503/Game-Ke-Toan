@@ -1,6 +1,6 @@
 (() => {
   const $=id=>document.getElementById(id);
-  let data=JSON.parse($('snapshot').textContent),live=!!data,editing=null,selectedPlayer=null;
+  let data=JSON.parse($('snapshot').textContent),live=!!data,editing=null,selectedPlayer=null,selectedAccount=null,accountBusy=false;
   const preferencesKey='admin-view:'+location.pathname;
   let preferences={};
   try {preferences=JSON.parse(sessionStorage.getItem(preferencesKey) || '{}');}catch {}
@@ -16,7 +16,8 @@
     const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
   const date=v=>v && Number.isFinite(Date.parse(v)) ? new Date(v).toLocaleString('vi-VN') : '—';
-  const kinds={join:'Vào phòng',leave:'Rời phòng',chat:'Chat',progress:'Cập nhật XP',result:'Kết quả nghiệp vụ','admin-edit':'Quản trị chỉnh sửa'};
+  const kinds={join:'Vào phòng',leave:'Rời phòng',chat:'Chat',progress:'Cập nhật XP',result:'Kết quả nghiệp vụ','admin-edit':'Quản trị chỉnh sửa',
+    'account-lock':'Khóa tài khoản','account-unlock':'Mở khóa tài khoản','password-reset':'Cấp lại mật khẩu'};
   const cell=(row,value)=>{const td=document.createElement('td');td.textContent=String(value ?? '');row.append(td);return td;};
   function filteredLogs() {
     const selected=$('filter').value,type=$('event-type').value,query=searchText($('log-search').value);
@@ -29,8 +30,9 @@
     for(const event of rows) {
       const row=document.createElement('tr');cell(row,date(event.at));cell(row,event.name);
       cell(row,kinds[event.type] || event.type);
-      cell(row,event.text ?? (event.type==='result' ? (event.correct ? 'Đúng · ' : 'Sai · ')+event.lesson :
-        event.xp!==undefined ? event.xp+' XP' : ''));
+      const detail=event.text ?? (event.type==='result' ? (event.correct ? 'Đúng · ' : 'Sai · ')+event.lesson :
+        event.xp!==undefined ? event.xp+' XP' : '');
+      cell(row,[detail,event.actor ? 'Quản trị viên: '+event.actor : ''].filter(Boolean).join(' · '));
       $('logs').append(row);
     }
   }
@@ -60,6 +62,36 @@
       $('players').append(row);
     }
   }
+  function renderAccounts() {
+    if(!window.ADMIN_ONLINE)return;
+    const accounts=data?.accounts || [],online=new Set(data?.onlineAccounts || []),query=searchText($('account-search').value);
+    const visible=accounts.filter(account=>!query || searchText(account.username+' '+account.displayName).includes(query));
+    $('accounts').replaceChildren();$('account-count').textContent=visible.length+' / '+accounts.length+' tài khoản';
+    for(const account of visible) {
+      const row=document.createElement('tr');row.dataset.accountId=account.id;
+      cell(row,account.username);cell(row,account.displayName);
+      cell(row,account.locked ? 'Đã khóa' : online.has(account.id) ? 'Đang chơi' : 'Ngoại tuyến');
+      const action=cell(row,''),reset=document.createElement('button'),lock=document.createElement('button');
+      reset.type='button';reset.textContent='Cấp lại mật khẩu';reset.dataset.action='password';
+      reset.onclick=()=>{selectedAccount=account; $('password-form').reset();$('password-error').textContent='';
+        $('password-account').textContent='Tài khoản '+account.username;$('password-dialog').showModal();};
+      lock.type='button';lock.textContent=account.locked ? 'Mở khóa' : 'Khóa';lock.dataset.action='lock';
+      lock.onclick=async()=>{
+        const locked=!account.locked;
+        if(!confirm((locked ? 'Khóa' : 'Mở khóa')+' tài khoản '+account.username+'?'))return;
+        accountBusy=true;lock.disabled=true;
+        try {
+          const response=await fetch('/api/admin/accounts/'+encodeURIComponent(account.id)+'/lock',{
+            method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({locked})});
+          const result=await response.json();if(!response.ok)throw Error(result.error || 'Không thể cập nhật tài khoản.');
+          account.locked=locked;if(locked)data.onlineAccounts=(data.onlineAccounts || []).filter(id=>id!==account.id);
+          $('message').textContent=(locked ? 'Đã khóa ' : 'Đã mở khóa ')+account.username+'.';renderAccounts();
+        } catch(error){$('message').textContent=error.message;lock.disabled=false;}
+        finally {accountBusy=false;}
+      };
+      action.append(reset,lock);$('accounts').append(row);
+    }
+  }
   function render() {
     const players=data?.players || [];
     $('online').textContent=data ? String(data.online?.count ?? 0) : '—';
@@ -70,12 +102,31 @@
       $('filter').append(new Option(p.name,p.id));
     }
     $('filter').value=filter;
-    $('download').disabled=!data || live;renderPlayers();logs();
+    $('download').disabled=!data || live;renderPlayers();renderAccounts();logs();
   }
   $('mode').textContent=live ? 'Báo cáo máy chủ, tự tải lại mỗi 10 giây. Dữ liệu phản ánh lần lưu gần nhất.' :
     'Mở game.json để xem và chỉnh sửa bản dữ liệu khi máy chủ đã dừng.';
   $('logout').onclick=async()=>{try{await fetch('/api/auth/logout',{method:'POST'});}finally{location.assign('/auth');}};
   $('import-area').hidden=live;
+  $('accounts-section').hidden=!window.ADMIN_ONLINE;
+  $('account-search').oninput=renderAccounts;
+  $('password-cancel').onclick=()=>{selectedAccount=null;$('password-form').reset();$('password-dialog').close();};
+  $('password-dialog').addEventListener('close',()=>{selectedAccount=null;$('password-form').reset();$('password-error').textContent='';});
+  $('password-form').onsubmit=async event=>{
+    event.preventDefault();if(!selectedAccount)return;
+    const account=selectedAccount,password=$('new-password').value;
+    if(password!==$('confirm-password').value){$('password-error').textContent='Mật khẩu nhập lại chưa khớp.';return;}
+    accountBusy=true;$('password-submit').disabled=true;$('password-error').textContent='';
+    try {
+      const response=await fetch('/api/admin/accounts/'+encodeURIComponent(account.id)+'/password',{
+        method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password})});
+      const result=await response.json();if(!response.ok)throw Error(result.error || 'Không thể cấp lại mật khẩu.');
+      data.onlineAccounts=(data.onlineAccounts || []).filter(id=>id!==account.id);
+      if($('password-dialog').open)$('password-dialog').close();
+      $('message').textContent='Đã cấp lại mật khẩu cho '+account.username+'.';renderAccounts();
+    } catch(error){$('password-error').textContent=error.message;}
+    finally {accountBusy=false;$('password-submit').disabled=false;}
+  };
   $('file').onchange=async e=>{
     const f=e.target.files[0];if(!f)return;
     try {const parsed=JSON.parse(await f.text());if(!Array.isArray(parsed.players))throw Error('Thiếu danh sách người chơi.');
@@ -110,5 +161,5 @@
     downloadJson(output,'game.json');
   };
   render();
-  if(window.ADMIN_ONLINE)setInterval(()=>{if(!editing)location.reload();},10000);
+  if(window.ADMIN_ONLINE)setInterval(()=>{if(!editing && !accountBusy && !$('password-dialog').open)location.reload();},10000);
 })();
