@@ -1,8 +1,10 @@
 import { createServer } from 'node:http';
-import { readFile, writeFile, mkdir, rename } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, rename, stat } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { randomUUID } from 'node:crypto';
+import { randomUUID, createHash } from 'node:crypto';
+import { gzip as gzipCallback } from 'node:zlib';
+import { promisify } from 'node:util';
 import { networkInterfaces } from 'node:os';
 import { WebSocketServer, WebSocket } from 'ws';
 import { createAdminRenderer } from './admin-report.js';
@@ -10,6 +12,11 @@ import { createAuthService, sessionCookie } from './auth.js';
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const defaultDataDir=resolve(process.env.GAME_DATA_DIR || resolve(root,'server-data'));
+const gzip=promisify(gzipCallback);
+const acceptsGzip=req=>String(req.headers['accept-encoding'] || '').split(',').some(part=>{
+  const [name,...params]=part.trim().split(';');
+  return name.toLowerCase()==='gzip' && !params.some(value=>/^\s*q\s*=\s*0(?:\.0*)?\s*$/.test(value));
+});
 const numericFields=['xp','coins','cash','tax','boss','sanity','day','turn','month','years','streak','bestStreak',
   'invoiceCorrect','invoiceStreak','mstCaught','journalCorrect','survival','missStreak',
   'restedDay','protectedDay','leisureGameDay','playgroundDay'];
@@ -105,10 +112,55 @@ export async function createGameServer({dataFile=resolve(defaultDataDir,'game.js
     id:p.record.id,name:p.record.name,avatar:p.record.progress.avatar, ...p.position,facing:p.facing,moving:p.moving
   }));
   const publishPresence=()=>broadcast('presence',{players:presence()});
+  let pageCache=null,pageLoading=null;
+  const bundles=new Map();
+  async function getGamePage() {
+    const info=await stat(pageFile),version=info.mtimeMs+':'+info.size;
+    if(pageCache?.version===version)return pageCache;
+    if(pageLoading)return pageLoading;
+    pageLoading=(async()=>{
+      let html=await readFile(pageFile,'utf8');
+      const match=html.match(/<script>(const GAME_DATA = .*?;)\r?\n/);
+      if(match) {
+        const data=JSON.parse(match[1].slice('const GAME_DATA = '.length,-1)),animations={};
+        for(const [id,sprite] of Object.entries(data.config.sprites || {})) {
+          for(const [name,clip] of Object.entries(sprite.clips || {}))if(name!=='idle' && clip.src) {
+            (animations[id] ||= {})[name]=clip.src;delete clip.src;
+          }
+        }
+        async function addBundle(script) {
+          const content=Buffer.from(script,'utf8');
+          const hash=createHash('sha256').update(content).digest('hex').slice(0,20);
+          const path='/game-data.'+hash+'.js';
+          if(!bundles.has(path))bundles.set(path,{content,compressed:await gzip(content,{level:6})});
+          return path;
+        }
+        const [path,animationPath]=await Promise.all([
+          addBundle('const GAME_DATA = '+JSON.stringify(data)+';\n'),
+          addBundle('window.GAME_ANIMATIONS = '+JSON.stringify(animations)+';\n')
+        ]);
+        while(bundles.size>6)bundles.delete(bundles.keys().next().value);
+        html=html.replace(match[0],'<script>window.GAME_ANIMATIONS_URL='+JSON.stringify(animationPath)+';</script>\n'+
+          '<script src="'+path+'" onerror="document.getElementById(\'loading-banner\').textContent=\'Không tải được dữ liệu game. Hãy tải lại trang.\'"></script>\n<script>\n');
+      }
+      pageCache={version,html};return pageCache;
+    })();
+    try{return await pageLoading;}finally{pageLoading=null;}
+  }
   const server=createServer(async(req,res)=>{
     const url=new URL(req.url || '/',`http://${req.headers.host || 'localhost'}`);
     const path=url.pathname;
     try {
+      if(req.method==='GET' && /^\/game-data\.[a-f0-9]{20}\.js$/.test(path)) {
+        await getGamePage();
+        const bundle=bundles.get(path);
+        if(!bundle){res.writeHead(404);res.end();return;}
+        const compressed=acceptsGzip(req),body=compressed ? bundle.compressed : bundle.content;
+        const headers={'Content-Type':'application/javascript; charset=utf-8','Content-Length':body.length,
+          'Cache-Control':'public, max-age=31536000, immutable','Vary':'Accept-Encoding'};
+        if(compressed)headers['Content-Encoding']='gzip';
+        res.writeHead(200,headers);res.end(body);return;
+      }
       if(req.method==='GET' && ['/auth','/login','/register'].includes(path)) {
         const html=await readFile(resolve(root,'src','auth.html'),'utf8');
         res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});res.end(html);return;
@@ -162,8 +214,11 @@ export async function createGameServer({dataFile=resolve(defaultDataDir,'game.js
       const saved=players.find(p=>p.accountId===user.id);
       const bootstrap=JSON.stringify({user,profile:saved ? {...saved.progress,displayName:saved.name,created:true} : null})
         .replace(/</g,'\\u003c');
-      const html=(await readFile(pageFile,'utf8')).replace('</head>',()=>'<script>window.GAME_ACCOUNT='+bootstrap+';</script></head>');
-      res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});res.end(html);
+      const html=(await getGamePage()).html.replace('</head>',()=>'<script>window.GAME_ACCOUNT='+bootstrap+';</script></head>');
+      const raw=Buffer.from(html,'utf8'),compressed=acceptsGzip(req),body=compressed ? await gzip(raw,{level:6}) : raw;
+      const headers={'Content-Type':'text/html; charset=utf-8','Content-Length':body.length,'Cache-Control':'no-store','Vary':'Accept-Encoding'};
+      if(compressed)headers['Content-Encoding']='gzip';
+      res.writeHead(200,headers);res.end(body);
     } catch(error) {
       const status=Number(error.status) || 500;
       if(path.startsWith('/api/'))sendJson(res,status,{ok:false,error:status===500 ? 'Máy chủ gặp lỗi.' : error.message});

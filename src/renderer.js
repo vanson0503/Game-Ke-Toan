@@ -355,9 +355,10 @@ export class OfficeRenderer {
     if(definition && this.images.sprites?.[p.asset]) {
       const activity=p.trip?.phase==='rest' ? p.trip.spot.activity : null;
       const clip=moving ? 'walk' : activity==='coffee' ? 'drinking' : activity==='chat' ? 'waving' : 'idle';
-      const sheet=this.images.sprites[p.asset][clip];
+      const actualClip=this.images.sprites[p.asset][clip] ? clip : 'idle';
+      const sheet=this.images.sprites[p.asset][actualClip];
       const offset=player ? 0 : (p.id?.charCodeAt(0) || 0)%7;
-      const f=spriteFrame(definition,clip,p.facing,time,offset),s=definition.scale;
+      const f=spriteFrame(definition,actualClip,p.facing,time,offset),s=definition.scale;
       const smoothing=c.imageSmoothingEnabled;c.imageSmoothingEnabled=false;
       c.drawImage(sheet,f.x,f.y,f.w,f.h,q.x-definition.anchor.x*s,q.y-definition.anchor.y*s,f.w*s,f.h*s);
       c.imageSmoothingEnabled=smoothing;

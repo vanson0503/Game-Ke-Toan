@@ -103,6 +103,27 @@ test('admin report embeds a readable snapshot and standalone editor',async()=>{
   assert.match(render(null),/<script id="snapshot" type="application\/json">null/);
 });
 
+test('game data is compressed and reusable while each HTML response keeps its own account',async()=>{
+  const dir=await mkdtemp(join(tmpdir(),'office-cache-'));
+  const game=await createGameServer({dataFile:join(dir,'game.json')});
+  game.server.listen(0,'127.0.0.1');await once(game.server,'listening');
+  const host='127.0.0.1:'+game.server.address().port,base='http://'+host;
+  try {
+    const alice=await register(host,'cachealice'),bob=await register(host,'cachebob');
+    const first=await fetch(base+'/',{headers:{cookie:alice,'accept-encoding':'gzip'}});
+    assert.equal(first.headers.get('content-encoding'),'gzip');assert.equal(first.headers.get('cache-control'),'no-store');
+    const html=await first.text();assert.ok(html.includes('cachealice'));assert.ok(!html.includes('cachebob'));
+    const path=html.match(/src="(\/game-data\.[a-f0-9]{20}\.js)"/)?.[1];assert.ok(path);
+    const secondHtml=await (await fetch(base+'/',{headers:{cookie:bob}})).text();
+    assert.ok(secondHtml.includes('cachebob'));assert.ok(!secondHtml.includes('cachealice'));assert.ok(secondHtml.includes(path));
+    const data=await fetch(base+path,{headers:{'accept-encoding':'gzip'}});
+    assert.equal(data.headers.get('content-encoding'),'gzip');assert.match(data.headers.get('cache-control'),/immutable/);
+    const script=await data.text();assert.ok(script.startsWith('const GAME_DATA = '));assert.ok(!script.includes('cachealice'));
+    const uncompressed=await fetch(base+path,{headers:{'accept-encoding':'gzip;q=0'}});
+    assert.equal(uncompressed.headers.get('content-encoding'),null);
+  } finally {await game.close();await rm(dir,{recursive:true,force:true});}
+});
+
 test('game records keep game progress fields',()=>{
   assert.deepEqual(gameRecord(null),{});
   assert.deepEqual(gameRecord({xp:12,avatar:'ha',position:{x:1,y:2}}),{xp:12,avatar:'ha',position:{x:1,y:2}});

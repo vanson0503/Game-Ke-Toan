@@ -201,6 +201,8 @@ input[type=checkbox]{accent-color:var(--green)}
 .sheet-tabs{color:#107c41;font-weight:700}
 #creator{width:min(720px,94vw);padding:0;border-color:#668676;background:linear-gradient(135deg,#29484b,#1b333b)}
 #creator-form{margin:0}
+#loading-banner{position:absolute;left:50%;top:18px;transform:translateX(-50%);z-index:5;padding:9px 14px;border-radius:9px;background:#17363de8;color:#eef7ef;box-shadow:0 4px 18px #0005;white-space:nowrap}
+#loading-banner[hidden]{display:none}
 .creator-heading{padding:14px 22px 9px;border-bottom:1px solid #426059}
 .creator-heading small,.creator-fields>small{color:var(--gold)}
 .creator-heading h2{font-size:27px;letter-spacing:-1px;color:#f1ead6;margin:4px 0}

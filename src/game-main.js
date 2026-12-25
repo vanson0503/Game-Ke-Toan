@@ -161,6 +161,7 @@ function updateHUD() {
     '<div>Chào mừng đến Đại Việt! Hãy ghé một phòng để nhận việc đầu tiên.</div>';
 }
 let creatorAvatar=profile.avatar, creatorEditing=false;
+let gameAssetsReady=false;
 function updateCreator() {
   const person=config.characters.find(c=>c.id===creatorAvatar);
   $('creator-portrait').src=config.assets.characters[person.asset].src;
@@ -173,7 +174,8 @@ function openCreator(editing=false) {
   creatorEditing=editing;creatorAvatar=profile.avatar;
   $('creator-title').textContent=editing ? 'Đổi ngoại hình' : 'Chọn nhân vật';
   $('creator-cancel').hidden=!editing;
-  $('creator-submit').textContent=editing ? 'Lưu hồ sơ' : 'Vào văn phòng →';
+  $('creator-submit').disabled=!gameAssetsReady;
+  $('creator-submit').textContent=gameAssetsReady ? (editing ? 'Lưu hồ sơ' : 'Vào văn phòng →') : 'Đang tải…';
   $('creator-avatars').innerHTML=config.characters.filter(c=>c.playable).map((c,index)=>
     '<button type="button" data-avatar="'+escapeText(c.id)+'" aria-label="Ngoại hình '+(index+1)+'"><img alt="" src="'+config.assets.characters[c.asset].src+'"></button>').join('');
   updateCreator();keys.clear();path=[];
@@ -696,24 +698,45 @@ function tick(time) {
   requestAnimationFrame(tick);
 }
 async function boot() {
-  await Promise.all(Object.entries(images).filter(([group])=>group!=='cozy' && group!=='outdoors').flatMap(([group,target])=>Object.entries(config.assets[group]).map(async ([id,asset])=>{
-    const img=new Image();img.src=asset.src;await img.decode();target[id]=img;
-  })));
-  await Promise.all(config.cozy.objects.flatMap(obj=>Object.values(obj.views).map(async view=>{
-    const img=new Image();img.src=view.src;await img.decode();images.cozy[view.file]=img;
-  })));
-  await Promise.all(Object.entries(config.outdoorAssets).map(async ([id,asset])=>{
-    const img=new Image();img.src=asset.src;await img.decode();images.outdoors[id]=img;
-  }));
-  images.sprites={};
-  await Promise.all(Object.entries(config.sprites).map(async ([id,sprite])=>{
-    images.sprites[id]={};
-    await Promise.all(Object.entries(sprite.clips).map(async ([clip,definition])=>{
-      const img=new Image();img.src=definition.src;await img.decode();images.sprites[id][clip]=img;
-    }));
-  }));
-  renderer=new OfficeRenderer(canvas,config,images,walls);
-  updateHUD();requestAnimationFrame(tick);
   if(!profile.created)openCreator();
+  const banner=$('loading-banner');
+  const showLoading=text=>{banner.textContent=text;$('creator-loading').textContent=text;};
+  const jobs=[];
+  const add=(target,key,src)=>jobs.push(async()=>{
+    const img=new Image();img.src=src;await img.decode();target[key]=img;
+  });
+  for(const [group,target] of Object.entries(images).filter(([name])=>name!=='cozy' && name!=='outdoors'))
+    for(const [id,asset] of Object.entries(config.assets[group]))add(target,id,asset.src);
+  for(const obj of config.cozy.objects)for(const view of Object.values(obj.views))add(images.cozy,view.file,view.src);
+  for(const [id,asset] of Object.entries(config.outdoorAssets))add(images.outdoors,id,asset.src);
+  images.sprites={};
+  const later=[];
+  for(const [id,sprite] of Object.entries(config.sprites)) {
+    images.sprites[id]={};
+    for(const [clip,definition] of Object.entries(sprite.clips)) {
+      const job=async()=>{
+        const src=definition.src || window.GAME_ANIMATIONS?.[id]?.[clip];
+        if(!src)throw new Error('Thiếu hoạt ảnh '+id+'/'+clip);
+        const img=new Image();img.src=src;await img.decode();images.sprites[id][clip]=img;
+      };
+      if(clip==='idle')jobs.push(job);else later.push(job);
+    }
+  }
+  let completed=0;
+  await Promise.all(jobs.map(async job=>{await job();completed++;showLoading('Đang chuẩn bị văn phòng… '+Math.round(completed/jobs.length*100)+'%');}));
+  renderer=new OfficeRenderer(canvas,config,images,walls);
+  gameAssetsReady=true;banner.hidden=true;$('creator-loading').hidden=true;
+  $('creator-submit').disabled=false;
+  $('creator-submit').textContent=creatorEditing ? 'Lưu hồ sơ' : 'Vào văn phòng →';
+  updateHUD();requestAnimationFrame(tick);
+  // Load extra animation sheets after the player can enter the game.
+  (async()=>{
+    if(window.GAME_ANIMATIONS_URL)await new Promise((resolve,reject)=>{
+      const script=document.createElement('script');script.src=window.GAME_ANIMATIONS_URL;
+      script.onload=resolve;script.onerror=()=>reject(new Error('Không tải được hoạt ảnh nhân vật.'));document.head.append(script);
+    });
+    for(let i=0;i<later.length;i+=4)
+      await Promise.all(later.slice(i,i+4).map(job=>job().catch(error=>console.error('Không tải được hoạt ảnh:',error))));
+  })().catch(error=>console.error(error));
 }
-boot().catch(error=>{console.error(error);toast('Không tải được hình ảnh. Hãy tải lại trang game.');});
+boot().catch(error=>{console.error(error);const text='Không tải được hình ảnh. Hãy tải lại trang game.';$('loading-banner').textContent=text;$('creator-loading').textContent=text;toast(text);});

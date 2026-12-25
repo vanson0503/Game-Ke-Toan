@@ -45,6 +45,7 @@
       <div class="scene-head"><div><small>TRỤ SỞ ĐẠI VIỆT</small><h1 id="location">Hành lang</h1></div><span class="pill" id="shift"></span></div>
       <div class="jail-status" id="jail-status" hidden><strong>Nhà tù KPI</strong><span>Thời gian còn lại <b id="jail-clock">05:00</b></span></div>
       <div class="scene">
+        <div id="loading-banner" role="status" aria-live="polite">Đang tải dữ liệu game…</div>
         <canvas id="office" tabindex="0" aria-label="Bản đồ văn phòng. Di chuyển bằng WASD hoặc nhấp sàn."></canvas>
         <div class="camera"><button id="click-move" aria-pressed="true" title="Bật hoặc tắt nhấp sàn để đi">Nhấp để đi: Bật</button><button id="zoom-out" title="Thu nhỏ">−</button><button id="zoom-fit">Toàn cảnh</button><button id="zoom-in" title="Phóng to">+</button><button id="zoom-follow">Theo bạn</button></div>
       </div>
@@ -71,9 +72,10 @@
       <div class="creator-preview"><div class="preview-ring"><img id="creator-portrait" alt="Ngoại hình đã chọn"></div><span>Ngoại hình của bạn</span></div>
       <div class="creator-fields">
         <small>CHỌN NGOẠI HÌNH</small><div id="creator-avatars" class="creator-avatars"></div>
+        <p id="creator-loading" class="muted" role="status">Đang chuẩn bị văn phòng…</p>
       </div>
     </div>
-    <div class="creator-actions"><button type="button" id="creator-cancel">Hủy</button><button class="primary" id="creator-submit" type="submit">Vào văn phòng →</button></div>
+    <div class="creator-actions"><button type="button" id="creator-cancel">Hủy</button><button class="primary" id="creator-submit" type="submit" disabled>Đang tải…</button></div>
   </form>
 </dialog>
 <section id="sheet-view" hidden aria-label="Chế độ bảng tính">

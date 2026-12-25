@@ -33,13 +33,23 @@ try {
   }
   const selection=await evaluate("({count:document.querySelectorAll('#creator-avatars button').length, names:document.querySelector('#creator-avatars').textContent.trim(), input:!!document.querySelector('#creator-name')})");
   if(selection.count!==12 || selection.names || selection.input)throw Error('Danh sách ngoại hình không đúng '+JSON.stringify(selection));
-  await evaluate("document.querySelector('#creator-avatars button[data-avatar=minh]').click();document.querySelector('#creator-form').requestSubmit()");
+  await evaluate("document.querySelector('#creator-avatars button[data-avatar=minh]').click()");
+  await wait("!document.querySelector('#creator-submit').disabled",'chuẩn bị tài nguyên');
+  await evaluate("document.querySelector('#creator-submit').click()");
   await wait("document.querySelector('#multi-status')?.textContent.includes('Đang chơi')",'vào phòng');
   const logoutUi=await evaluate("({top:!!document.querySelector('.top-actions #logout-player'),label:document.querySelector('#logout-player')?.textContent.trim(),sidebarLogout:!!document.querySelector('.multiplayer-panel #logout-player'),sidebarAccount:!!document.querySelector('#account-name'),statusHidden:document.querySelector('#multi-status')?.hidden})");
   if(!logoutUi.top || logoutUi.label!=='Đăng xuất' || logoutUi.sidebarLogout || logoutUi.sidebarAccount || !logoutUi.statusHidden)throw Error('Giao diện đăng xuất không đúng '+JSON.stringify(logoutUi));
   const chosen=await evaluate("({name:profile.displayName,avatar:profile.avatar,reception:npcs.some(p=>p.id==='minh')})");
   if(chosen.name!=='Người thử' || chosen.avatar!=='minh' || !chosen.reception)throw Error('Tên hoặc nhân vật không đúng '+JSON.stringify(chosen));
   await evaluate('profile.xp=42;save()');await sleep(700);
+  await wait("!!images.sprites?.minh?.walk",'tải hoạt ảnh nền');
+  const initialLoad=await evaluate("performance.getEntriesByType('resource').filter(e=>e.name.includes('/game-data.') && !e.name.endsWith(window.GAME_ANIMATIONS_URL)).map(e=>({encoded:e.encodedBodySize,transfer:e.transferSize}))");
+  if(initialLoad.length!==1 || !initialLoad[0].encoded)throw Error('Không tìm thấy dữ liệu game đã nén');
+  await evaluate('location.reload()');
+  await wait("document.querySelector('#multi-status')?.textContent.includes('Đang chơi')",'tải lại game');
+  const cachedLoad=await evaluate("performance.getEntriesByType('resource').filter(e=>e.name.includes('/game-data.') && !e.name.endsWith(window.GAME_ANIMATIONS_URL)).map(e=>({encoded:e.encodedBodySize,transfer:e.transferSize}))");
+  if(cachedLoad.length!==1 || cachedLoad[0].transfer!==0)throw Error('Dữ liệu game chưa được dùng từ cache '+JSON.stringify(cachedLoad));
+  console.log('Dữ liệu game lần đầu: '+initialLoad[0].encoded+' byte, tải lại: '+cachedLoad[0].transfer+' byte');
   await evaluate("document.querySelector('#logout-player').click()");
   await wait("location.pathname==='/auth' && !!document.querySelector('#auth-form')",'đăng xuất');
   await evaluate("document.querySelector('#username').value='admin';document.querySelector('#password').value='admin-test-password';document.querySelector('#auth-form').requestSubmit()");
