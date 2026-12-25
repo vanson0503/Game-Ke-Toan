@@ -1,0 +1,236 @@
+[
+  {
+    "icon": "👔",
+    "actor": "SẾP TỔNG HOÀNG",
+    "title": "Đòi xuất hóa đơn lùi ngày cho khách VIP",
+    "desc": "Sếp gọi vào phòng: \"Khách VIP muốn mình xuất hóa đơn lùi về tháng trước để họ kịp khấu trừ thuế quý. Em linh động xử lý ngay cho anh nhé!\"",
+    "choices": [
+      {
+        "text": "Giải thích rủi ro phạt 4-8 triệu/hóa đơn trên hệ thống HĐĐT CQT & đề xuất xuất ngày hôm nay kèm biên bản nghiệm thu.",
+        "effects": {
+          "cash": 5,
+          "tax": 15,
+          "boss": 5,
+          "sanity": -5
+        },
+        "lesson": "HĐĐT truyền dữ liệu trực tiếp lên Cơ quan thuế nên không thể lùi ngày. Tư vấn giải pháp đúng luật giúp bảo vệ cả công ty lẫn sếp."
+      },
+      {
+        "text": "Từ chối gay gắt trước mặt khách hàng làm sếp mất mặt.",
+        "effects": {
+          "cash": 0,
+          "tax": 15,
+          "boss": -20,
+          "sanity": -5
+        },
+        "lesson": "Đúng luật nhưng thiếu khéo léo trong giao tiếp công sở dễ làm sứt mẻ quan hệ với Ban Giám đốc."
+      },
+      {
+        "text": "Tìm cách can thiệp phần mềm ép ngày hóa đơn.",
+        "effects": {
+          "cash": 10,
+          "tax": -30,
+          "boss": 10,
+          "sanity": -15
+        },
+        "lesson": "Ngày ký số lệch ngày lập là lỗi đỏ trên hệ thống thuế, chắc chắn bị phạt hành chính về hóa đơn!"
+      }
+    ]
+  },
+  {
+    "icon": "🕵️",
+    "actor": "MÔI GIỚI LẠ",
+    "title": "Chào mua hóa đơn tiếp khách \"khống\" 5%",
+    "desc": "Tin nhắn Zalo lạ: \"Cuối năm công ty lãi lớn phải không chị? Bên em có hóa đơn ăn uống, vật tư chuẩn 100%, phí chỉ 5% giúp giảm ngay vài trăm triệu thuế TNDN!\"",
+    "choices": [
+      {
+        "text": "Chặn số ngay và rà soát lại các khoản chi phí thực tế hợp lệ còn thiếu chứng từ để thu thập đủ.",
+        "effects": {
+          "cash": 5,
+          "tax": 20,
+          "boss": 10,
+          "sanity": -10
+        },
+        "lesson": "Mua bán hóa đơn khống là hành vi vi phạm hình sự. Tối ưu thuế bằng chứng từ thật mới là bản lĩnh Kế toán trưởng."
+      },
+      {
+        "text": "Mua thử vài tờ giá trị nhỏ dưới 20 triệu trả tiền mặt.",
+        "effects": {
+          "cash": 10,
+          "tax": -35,
+          "boss": 10,
+          "sanity": -20
+        },
+        "lesson": "Khi DN bán hóa đơn bỏ trốn, hệ thống AI của Thuế sẽ truy vết toàn bộ hóa đơn đầu vào của công ty bạn!"
+      }
+    ]
+  },
+  {
+    "icon": "💸",
+    "actor": "PHÒNG KINH DOANH",
+    "title": "Đứt dòng tiền 3 ngày trước kỳ trả lương",
+    "desc": "Khách hàng lớn khất nợ 600 triệu sang tuần sau, trong khi thứ Sáu này phải chi lương cho 40 nhân viên.",
+    "choices": [
+      {
+        "text": "Đàm phán khách thanh toán trước 40% + kích hoạt hạn mức thấu chi ngắn hạn ngân hàng để trả lương đúng hạn.",
+        "effects": {
+          "cash": 15,
+          "tax": 0,
+          "boss": 15,
+          "sanity": -10
+        },
+        "lesson": "Giữ uy tín ngày lương giữ vững tinh thần toàn công ty, kết hợp thu hồi nợ từng phần là nghiệp vụ CFO thực thụ."
+      },
+      {
+        "text": "Lấy tiền thuế GTGT sắp phải nộp ra trả lương trước, chấp nhận nộp chậm thuế.",
+        "effects": {
+          "cash": 10,
+          "tax": -20,
+          "boss": 5,
+          "sanity": -10
+        },
+        "lesson": "Chậm nộp thuế bị tính 0.03%/ngày và nguy cơ bị thông báo cưỡng chế tài khoản ngân hàng."
+      }
+    ]
+  },
+  {
+    "icon": "⚖️",
+    "actor": "BÀ LAN THANH TRA THUẾ",
+    "title": "Soi chi phí tiếp khách không có bill chi tiết",
+    "desc": "Đoàn kiểm tra yêu cầu giải trình 15 hóa đơn nhà hàng chỉ ghi chung chung \"Tiếp khách theo bảng kê\" nhưng lại thất lạc bảng kê món ăn.",
+    "choices": [
+      {
+        "text": "Liên hệ nhà hàng trích xuất lại bill POS gốc + cung cấp Quy chế tài chính & đề xuất công tác đi kèm.",
+        "effects": {
+          "cash": -5,
+          "tax": 15,
+          "boss": 15,
+          "sanity": -15
+        },
+        "lesson": "Hóa đơn dịch vụ ăn uống luôn cần kèm bảng kê chi tiết món để chứng minh phục vụ SXKD thực tế."
+      },
+      {
+        "text": "Cãi tay đôi với đoàn kiểm tra rằng chỉ cần hóa đơn điện tử là đủ.",
+        "effects": {
+          "cash": -15,
+          "tax": -20,
+          "boss": -10,
+          "sanity": -20
+        },
+        "lesson": "Thiếu hồ sơ chứng minh tính thực tế của giao dịch rất dễ bị đoàn kiểm tra ấn định và loại chi phí."
+      }
+    ]
+  },
+  {
+    "icon": "🧾",
+    "actor": "KẾ TOÁN VIÊN",
+    "title": "Kê khai sót 1 hóa đơn đầu ra Quý trước",
+    "desc": "Nhân viên hốt hoảng báo quên kê khai 1 hóa đơn bán hàng 100 triệu (VAT 10 triệu) từ Quý trước, nay CQT chưa có quyết định kiểm tra.",
+    "choices": [
+      {
+        "text": "Lập tờ khai bổ sung ngay đúng kỳ Quý trước và nộp đủ 10tr thuế + lãi chậm nộp 0.03%/ngày.",
+        "effects": {
+          "cash": -10,
+          "tax": 20,
+          "boss": 0,
+          "sanity": -5
+        },
+        "lesson": "Chủ động khai bổ sung trước khi có Quyết định thanh tra giúp DN tránh được mức phạt 20% số thuế khai thiếu!"
+      },
+      {
+        "text": "Kê khai gộp luôn hóa đơn đó vào tờ khai Quý này cho đỡ rắc rối.",
+        "effects": {
+          "cash": 0,
+          "tax": -20,
+          "boss": 5,
+          "sanity": 5
+        },
+        "lesson": "Sai nguyên tắc! Hóa đơn đầu ra phát sinh kỳ nào bắt buộc khai bổ sung vào đúng kỳ tính thuế đó."
+      }
+    ]
+  },
+  {
+    "icon": "🚗",
+    "actor": "SẾP TỔNG HOÀNG",
+    "title": "Mua xe sang 2.4 tỷ đứng tên Công ty",
+    "desc": "Sếp muốn mua ô tô 5 chỗ giá 2.4 tỷ (chưa VAT) đứng tên công ty và hỏi có được khấu trừ hết VAT và tính hết chi phí khấu hao không.",
+    "choices": [
+      {
+        "text": "Tư vấn chuẩn luật: Xe dưới 9 chỗ (không KD vận tải) bị khống chế mức 1.6 tỷ; phần vượt 800tr không được khấu trừ VAT và loại khỏi chi phí thuế.",
+        "effects": {
+          "cash": -10,
+          "tax": 20,
+          "boss": 15,
+          "sanity": 0
+        },
+        "lesson": "Nắm vững quy định khống chế 1.6 tỷ với ô tô dưới 9 chỗ giúp sếp ra quyết định tài chính chính xác!"
+      },
+      {
+        "text": "Gật đầu hạch toán khấu trừ toàn bộ 2.4 tỷ cho sếp vui.",
+        "effects": {
+          "cash": -15,
+          "tax": -25,
+          "boss": 10,
+          "sanity": -5
+        },
+        "lesson": "Phần khấu hao và VAT vượt 1.6 tỷ chắc chắn bị truy thu và phạt 20% khi quyết toán!"
+      }
+    ]
+  },
+  {
+    "icon": "🎁",
+    "actor": "CHỊ MAI NHÂN SỰ",
+    "title": "Hồ sơ chi Thưởng Tết 200 triệu cho hợp lệ",
+    "desc": "Công ty chuẩn bị chi 200 triệu thưởng lương tháng 13. Chị Mai hỏi cần chuẩn bị giấy tờ gì để Thuế không loại chi phí này.",
+    "choices": [
+      {
+        "text": "Kiểm tra Quy chế tài chính/HĐLĐ ghi rõ điều kiện & mức thưởng, lập quyết định thưởng, chuyển khoản & khấu trừ thuế TNCN.",
+        "effects": {
+          "cash": -15,
+          "tax": 20,
+          "boss": 15,
+          "sanity": 5
+        },
+        "lesson": "Lương tháng 13 chỉ được tính chi phí được trừ khi được quy định cụ thể điều kiện hưởng và mức hưởng trong HĐLĐ hoặc Quy chế công ty!"
+      },
+      {
+        "text": "Rút tiền mặt phát phong bì ngoài sổ sách để né thuế TNCN.",
+        "effects": {
+          "cash": -15,
+          "tax": -25,
+          "boss": 5,
+          "sanity": -10
+        },
+        "lesson": "Chi ngoài sổ sách vừa mất chi phí được trừ TNDN (20%), vừa tiềm ẩn rủi ro truy thu thuế TNCN."
+      }
+    ]
+  },
+  {
+    "icon": "☕",
+    "actor": "BẢN THÂN BẠN",
+    "title": "21h30 tối: Bảng cân đối lệch đúng 18.000đ",
+    "desc": "Cả văn phòng đã về hết, mắt bạn nhòe đi trước màn hình Excel nhưng Sổ cái và Sổ chi tiết vẫn lệch 18.000đ làm tròn ngoại tệ.",
+    "choices": [
+      {
+        "text": "Lưu file cẩn thận, về nghỉ ngơi sớm để sáng mai đầu óc minh mẫn rà hàm ROUND trong 5 phút.",
+        "effects": {
+          "cash": 0,
+          "tax": 5,
+          "boss": 0,
+          "sanity": 25
+        },
+        "lesson": "Giữ sức khỏe tinh thần là chìa khóa để đi đường dài với nghề Kế toán!"
+      },
+      {
+        "text": "Uống 2 lon bò húc thức tới 2h sáng quyết tìm cho ra.",
+        "effects": {
+          "cash": 0,
+          "tax": 10,
+          "boss": 10,
+          "sanity": -25
+        },
+        "lesson": "Tìm ra lỗi nhưng hôm sau bạn gục trên bàn làm việc! Nhớ ghé Pantry uống cà phê hồi sức nhé."
+      }
+    ]
+  }
+]

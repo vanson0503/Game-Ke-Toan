@@ -1,0 +1,236 @@
+{
+  "width": 104,
+  "height": 60,
+  "spawn": {
+    "x": 35.5,
+    "y": 9.5
+  },
+  "rooms": [
+    {
+      "id": "reception",
+      "name": "Sảnh lễ tân",
+      "x": 26,
+      "y": 1,
+      "w": 17,
+      "h": 7,
+      "activity": "quests",
+      "door": {
+        "side": "south",
+        "offset": 7,
+        "size": 3
+      },
+      "floor": "#d8c5a2",
+      "line": "#c3ae8b",
+      "wall": "#a6bbb9"
+    },
+    {
+      "id": "accounting",
+      "name": "Kế toán tổng hợp",
+      "x": 1,
+      "y": 21,
+      "w": 17,
+      "h": 7,
+      "activity": "journal",
+      "door": {
+        "side": "south",
+        "offset": 7,
+        "size": 3
+      },
+      "floor": "#a9c9c4",
+      "line": "#95b8b2",
+      "wall": "#82a8a4"
+    },
+    {
+      "id": "invoices",
+      "name": "Trung tâm hóa đơn",
+      "x": 26,
+      "y": 21,
+      "w": 17,
+      "h": 7,
+      "activity": "invoice",
+      "door": {
+        "side": "south",
+        "offset": 7,
+        "size": 3
+      },
+      "floor": "#d8bdac",
+      "line": "#c4a996",
+      "wall": "#b59786"
+    },
+    {
+      "id": "sales",
+      "name": "Phòng kinh doanh",
+      "x": 1,
+      "y": 11,
+      "w": 17,
+      "h": 7,
+      "activity": "invoice",
+      "door": {
+        "side": "south",
+        "offset": 7,
+        "size": 3
+      },
+      "floor": "#b3c8de",
+      "line": "#9fb7cf",
+      "wall": "#879fb9"
+    },
+    {
+      "id": "meeting",
+      "name": "Phòng họp",
+      "x": 1,
+      "y": 1,
+      "w": 17,
+      "h": 7,
+      "activity": "survival",
+      "door": {
+        "side": "south",
+        "offset": 7,
+        "size": 3
+      },
+      "floor": "#b8b9d5",
+      "line": "#a7a8c7",
+      "wall": "#999cba"
+    },
+    {
+      "id": "director",
+      "name": "Phòng giám đốc",
+      "x": 1,
+      "y": 51,
+      "w": 17,
+      "h": 7,
+      "activity": "survival",
+      "door": {
+        "side": "north",
+        "offset": 7,
+        "size": 3
+      },
+      "floor": "#d2bd91",
+      "line": "#bda77d",
+      "wall": "#aa956e"
+    },
+    {
+      "id": "hr",
+      "name": "Phòng nhân sự",
+      "x": 26,
+      "y": 11,
+      "w": 17,
+      "h": 7,
+      "activity": "rest",
+      "door": {
+        "side": "south",
+        "offset": 7,
+        "size": 3
+      },
+      "floor": "#c5cbb0",
+      "line": "#b2bc9e",
+      "wall": "#9ba787"
+    },
+    {
+      "id": "archive",
+      "name": "Kho chứng từ",
+      "x": 26,
+      "y": 31,
+      "w": 17,
+      "h": 7,
+      "activity": "journal",
+      "door": {
+        "side": "north",
+        "offset": 7,
+        "size": 3
+      },
+      "floor": "#c8bdab",
+      "line": "#b5aa98",
+      "wall": "#a39786"
+    },
+    {
+      "id": "warehouse",
+      "name": "Kho vật tư",
+      "x": 1,
+      "y": 41,
+      "w": 17,
+      "h": 7,
+      "activity": "invoice",
+      "door": {
+        "side": "north",
+        "offset": 7,
+        "size": 3
+      },
+      "floor": "#b5c5be",
+      "line": "#a1b3aa",
+      "wall": "#8b9e97"
+    },
+    {
+      "id": "tax",
+      "name": "Phòng quyết toán",
+      "x": 1,
+      "y": 31,
+      "w": 17,
+      "h": 7,
+      "activity": "survival",
+      "door": {
+        "side": "north",
+        "offset": 7,
+        "size": 3
+      },
+      "floor": "#c0b4d2",
+      "line": "#ac9fc0",
+      "wall": "#988ab0"
+    },
+    {
+      "id": "shop",
+      "name": "Cửa hàng KPI",
+      "x": 26,
+      "y": 41,
+      "w": 17,
+      "h": 7,
+      "activity": "shop",
+      "door": {
+        "side": "north",
+        "offset": 7,
+        "size": 3
+      },
+      "floor": "#d6c49c",
+      "line": "#c2b087",
+      "wall": "#aa986f"
+    },
+    {
+      "id": "pantry",
+      "name": "Pantry thư giãn",
+      "x": 26,
+      "y": 51,
+      "w": 17,
+      "h": 7,
+      "activity": "rest",
+      "door": {
+        "side": "north",
+        "offset": 7,
+        "size": 3
+      },
+      "floor": "#d9b69c",
+      "line": "#c8a58c",
+      "wall": "#bd9d88"
+    }
+  ],
+  "officeZones": [
+    {
+      "name": "Tiếp khách",
+      "x": 22,
+      "y": 5
+    },
+    {
+      "name": "Nghiệp vụ kế toán",
+      "x": 22,
+      "y": 25
+    },
+    {
+      "name": "Hậu cần",
+      "x": 22,
+      "y": 45
+    },
+    {
+      "name": "Khu nội bộ",
+      "x": 22,
+      "y": 55
+    }
+  ]
+}

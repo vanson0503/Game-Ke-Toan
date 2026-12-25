@@ -1,0 +1,246 @@
+import { createServer } from 'node:http';
+import { readFile, writeFile, mkdir, rename } from 'node:fs/promises';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { randomUUID } from 'node:crypto';
+import { networkInterfaces } from 'node:os';
+import { WebSocketServer, WebSocket } from 'ws';
+import { createAdminRenderer } from './admin-report.js';
+import { createAuthService, sessionCookie } from './auth.js';
+
+const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
+const defaultDataDir=resolve(process.env.GAME_DATA_DIR || resolve(root,'server-data'));
+const numericFields=['xp','coins','cash','tax','boss','sanity','day','turn','month','years','streak','bestStreak',
+  'invoiceCorrect','invoiceStreak','mstCaught','journalCorrect','survival','missStreak',
+  'restedDay','protectedDay','leisureGameDay','playgroundDay'];
+
+// Game records contain progress and appearance for a guest session.
+export function gameRecord(profile={}) {
+  if(!profile || typeof profile!=='object')return {};
+  const result={};
+  for(const key of numericFields)if(Number.isFinite(profile[key]) && profile[key]>=0)result[key]=profile[key];
+  if(typeof profile.avatar==='string')result.avatar=profile.avatar.slice(0,32);
+  if(profile.position && Number.isFinite(profile.position.x) && Number.isFinite(profile.position.y))
+    result.position={x:profile.position.x,y:profile.position.y};
+  for(const key of ['owned','claimed','badges','quizSeen'])if(Array.isArray(profile[key]))
+    result[key]=profile[key].filter(v=>typeof v==='string').slice(0,1000);
+  if(Array.isArray(profile.notes))result.notes=profile.notes.slice(0,100).filter(n=>n && typeof n.lesson==='string')
+    .map(n=>({day:n.day,date:typeof n.date==='string' ? n.date.slice(0,64) : undefined,correct:!!n.correct,
+      kind:String(n.kind || '').slice(0,32),lesson:n.lesson.slice(0,1000)}));
+  for(const key of ['timed','tetDecor','clickToMove'])if(typeof profile[key]==='boolean')result[key]=profile[key];
+  if(profile.clickMoveVersion===1)result.clickMoveVersion=1;
+  if(profile.history && typeof profile.history==='object') {
+    result.history={};
+    for(const key of ['invoice','journal','survival'])if(Array.isArray(profile.history[key]))
+      result.history[key]=profile.history[key].filter(Number.isInteger).slice(-4);
+  }
+  if(profile.penalty && [1,2,3].includes(profile.penalty.level) && Number.isInteger(profile.penalty.remaining))
+    result.penalty={level:profile.penalty.level,remaining:profile.penalty.remaining};
+  else if(profile.penalty===null)result.penalty=null;
+  if(profile.jail && Number.isFinite(profile.jail.until)) {
+    const p=profile.jail.returnPosition;
+    result.jail={until:profile.jail.until,returnPosition:p && Number.isFinite(p.x) && Number.isFinite(p.y) ? {x:p.x,y:p.y} : null};
+  } else if(profile.jail===null)result.jail=null;
+  return result;
+}
+
+async function readJsonBody(req) {
+  let body='';
+  for await (const chunk of req) {
+    body+=chunk;
+    if(body.length>1024*1024)throw Object.assign(new Error('Dữ liệu gửi lên quá lớn.'),{status:413});
+  }
+  if(!body.trim())return {};
+  try {return JSON.parse(body);}catch {throw Object.assign(new Error('Dữ liệu JSON không hợp lệ.'),{status:400});}
+}
+
+function sendJson(res,status,payload,headers={}) {
+  res.writeHead(status,{'Content-Type':'application/json; charset=utf-8',...headers});
+  res.end(JSON.stringify(payload));
+}
+
+function redirectPath(value,fallback='/') {
+  const path=typeof value==='string' ? value.trim() : '';
+  return path.startsWith('/') && !path.startsWith('//') ? path : fallback;
+}
+
+export async function createGameServer({dataFile=resolve(defaultDataDir,'game.json'),pageFile=resolve(root,'multiplayer.html'),
+  accountFile=resolve(dirname(dataFile),'accounts.sqlite')}={}) {
+  const renderAdmin=await createAdminRenderer();
+  const auth=await createAuthService({accountFile});
+  let stored={players:[],chat:[]};
+  try {stored=JSON.parse(await readFile(dataFile,'utf8'));}catch(error){if(error.code!=='ENOENT')throw error;}
+  const players=Array.isArray(stored.players) ? stored.players : [];
+  const chat=Array.isArray(stored.chat) ? stored.chat.slice(-100) : [];
+  const activity=Array.isArray(stored.activity) ? stored.activity.slice(-1000) : [];
+  const live=new Map();
+  const logActivity=(type,record,detail={})=>{
+    activity.push({at:new Date().toISOString(),type,playerId:record?.id || null,name:record?.name || '',...detail});
+    if(activity.length>1000)activity.shift();
+  };
+  let timer=null,writing=Promise.resolve();
+  const currentState=()=>{
+    const online=[...live.values()].filter(c=>c.record).map(c=>c.record.id);
+    return {players,chat,activity,online:{count:online.length,playerIds:online,at:new Date().toISOString()}};
+  };
+  const persist=()=>{
+    clearTimeout(timer);timer=null;
+    const state=currentState();
+    const snapshot=JSON.stringify(state,null,2),report=renderAdmin(state),reportFile=resolve(dirname(dataFile),'admin-live.html');
+    writing=writing.then(async()=>{
+      await mkdir(dirname(dataFile),{recursive:true});
+      await writeFile(dataFile+'.tmp',snapshot,'utf8');await rename(dataFile+'.tmp',dataFile);
+      await writeFile(reportFile+'.tmp',report,'utf8');await rename(reportFile+'.tmp',reportFile);
+    });
+    return writing;
+  };
+  const schedule=()=>{if(!timer)timer=setTimeout(()=>persist().catch(console.error),300);};
+  const send=(ws,type,data)=>{if(ws.readyState===WebSocket.OPEN)ws.send(JSON.stringify({type,...data}));};
+  const broadcast=(type,data)=>{for(const ws of live.keys())send(ws,type,data);};
+  const ranking=()=>{
+    return players.map(p=>({id:p.id,name:p.name,xp:p.progress?.xp || 0}))
+      .sort((a,b)=>b.xp-a.xp || a.name.localeCompare(b.name,'vi') || a.id.localeCompare(b.id)).slice(0,50);
+  };
+  const presence=()=>[...live.values()].filter(p=>p.record && p.position).map(p=>({
+    id:p.record.id,name:p.record.name,avatar:p.record.progress.avatar, ...p.position,facing:p.facing,moving:p.moving
+  }));
+  const publishPresence=()=>broadcast('presence',{players:presence()});
+  const server=createServer(async(req,res)=>{
+    const url=new URL(req.url || '/',`http://${req.headers.host || 'localhost'}`);
+    const path=url.pathname;
+    try {
+      if(req.method==='GET' && ['/auth','/login','/register'].includes(path)) {
+        const html=await readFile(resolve(root,'src','auth.html'),'utf8');
+        res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});res.end(html);return;
+      }
+      if(path==='/api/auth/me' && req.method==='GET') {
+        const user=auth.userForRequest(req);
+        sendJson(res,200,{authenticated:!!user,user:user ? {id:user.id,username:user.username,displayName:user.displayName,role:user.role} : null});
+        return;
+      }
+      if(path==='/api/auth/logout' && req.method==='POST') {
+        const user=auth.userForRequest(req);auth.revokeRequest(req);
+        if(user)for(const [ws,client] of live)if(client.userId===user.id)ws.close(1008,'Logged out');
+        sendJson(res,200,{ok:true},{'Set-Cookie':sessionCookie('',0)});return;
+      }
+      if(['/api/auth/register','/api/auth/login'].includes(path) && req.method==='POST') {
+        const body=await readJsonBody(req);
+        const result=path.endsWith('/register') ? await auth.register(body) : await auth.login(body);
+        const redirect=result.user.role==='admin' ? '/admin' : '/';
+        sendJson(res,200,{ok:true,user:result.user,redirect},{'Set-Cookie':sessionCookie(result.token,auth.sessionTtlSeconds)});
+        return;
+      }
+      if(path==='/admin' || path==='/admin/') {
+        const user=auth.userForRequest(req);
+        if(!user || user.role!=='admin') {
+          res.writeHead(302,{Location:'/auth?next=/admin'});res.end();return;
+        }
+        const report=renderAdmin(currentState(),{online:true});
+        res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});res.end(report);return;
+      }
+      if(path.startsWith('/api/admin/players/') && req.method==='PATCH') {
+        const user=auth.userForRequest(req);
+        if(!user || user.role!=='admin'){sendJson(res,403,{error:'Bạn không có quyền quản trị.'});return;}
+        const id=decodeURIComponent(path.slice('/api/admin/players/'.length));
+        const record=players.find(p=>p.id===id);
+        if(!record){sendJson(res,404,{error:'Không tìm thấy người chơi.'});return;}
+        const body=await readJsonBody(req),name=typeof body.name==='string' ? body.name.trim() : '',xp=body.xp;
+        if(name.length<2 || name.length>24 || !Number.isSafeInteger(xp) || xp<0) {
+          sendJson(res,400,{error:'Tên cần 2–24 ký tự và XP là số nguyên không âm.'});return;
+        }
+        record.name=name;record.progress={...record.progress,xp};record.updatedAt=new Date().toISOString();
+        record.revision=(record.revision || 0)+1;
+        logActivity('admin-edit',record,{xp});await persist();
+        for(const [ws,client] of live)if(client.record===record)
+          send(ws,'profile-updated',{profile:{...record.progress,displayName:record.name,created:true},revision:record.revision});
+        broadcast('ranking',{ranking:ranking()});sendJson(res,200,{ok:true,player:record});return;
+      }
+      if(req.method!=='GET' || !['/','/index.html'].includes(path)){res.writeHead(404);res.end();return;}
+      const user=auth.userForRequest(req);
+      if(!user){res.writeHead(302,{Location:'/auth'});res.end();return;}
+      if(user.role==='admin'){res.writeHead(302,{Location:'/admin'});res.end();return;}
+      const saved=players.find(p=>p.accountId===user.id);
+      const bootstrap=JSON.stringify({user,profile:saved ? {...saved.progress,displayName:saved.name,created:true} : null})
+        .replace(/</g,'\\u003c');
+      const html=(await readFile(pageFile,'utf8')).replace('</head>',()=>'<script>window.GAME_ACCOUNT='+bootstrap+';</script></head>');
+      res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});res.end(html);
+    } catch(error) {
+      const status=Number(error.status) || 500;
+      if(path.startsWith('/api/'))sendJson(res,status,{ok:false,error:status===500 ? 'Máy chủ gặp lỗi.' : error.message});
+      else if(status===500){res.writeHead(500);res.end('Hãy chạy npm run build:multiplayer trước.');}
+      else {res.writeHead(status);res.end(error.message);}
+    }
+  });
+  const sockets=new WebSocketServer({server});
+  sockets.on('connection',(ws,req)=>{
+    const user=auth.userForRequest(req);
+    if(!user || user.role!=='user'){ws.close(1008,'Login required');return;}
+    const client={userId:user.id,record:null,position:null,facing:'south',moving:false};live.set(ws,client);
+    send(ws,'welcome',{chat,ranking:ranking()});
+    ws.on('message',bytes=>{
+      let m;try{m=JSON.parse(bytes.toString());}catch{return;}
+      if(!m || typeof m!=='object')return;
+      if(m.type==='join' && !client.record) {
+        const name=String(m.name || '').trim().slice(0,24);
+        if(name.length<2)return;
+        const existing=players.find(p=>p.accountId===user.id);
+        if([...live.values()].some(c=>c!==client && c.userId===user.id && c.record)) {
+          send(ws,'join-error',{message:'Tài khoản này đang chơi ở nơi khác.'});return;
+        }
+        const progress=gameRecord(m.profile);
+        if(existing) {client.record=existing;}
+        else {
+          client.record={id:randomUUID(),accountId:user.id,name,progress,revision:0,joinedAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
+          players.push(client.record);
+        }
+        client.position=client.record.progress.position || {x:35.5,y:9.5};
+        logActivity('join',client.record);
+        send(ws,'joined',{id:client.record.id,revision:client.record.revision || 0,profile:{...client.record.progress,displayName:client.record.name,created:true}});schedule();publishPresence();broadcast('ranking',{ranking:ranking()});
+      } else if(client.record && m.type==='state') {
+        if(m.revision!==(client.record.revision || 0)) {
+          send(ws,'profile-updated',{profile:{...client.record.progress,displayName:client.record.name,created:true},revision:client.record.revision || 0});return;
+        }
+        const oldXp=client.record.progress?.xp || 0;
+        const oldTurn=client.record.progress?.turn || 0;
+        client.record.progress={...client.record.progress,...gameRecord(m.profile)};
+        if(typeof m.name==='string' && m.name.trim().length>=2)client.record.name=m.name.trim().slice(0,24);
+        if((client.record.progress.xp || 0)!==oldXp)logActivity('progress',client.record,{xp:client.record.progress.xp || 0});
+        if((client.record.progress.turn || 0)>oldTurn && client.record.progress.notes?.[0]) {
+          const note=client.record.progress.notes[0];
+          logActivity('result',client.record,{kind:note.kind,correct:note.correct,lesson:note.lesson});
+        }
+        client.record.updatedAt=new Date().toISOString();schedule();broadcast('ranking',{ranking:ranking()});
+      } else if(client.record && m.type==='move') {
+        if(!Number.isFinite(m.x) || !Number.isFinite(m.y) || m.x<0 || m.x>104 || m.y<0 || m.y>60)return;
+        client.position={x:m.x,y:m.y};client.facing=String(m.facing || 'south').slice(0,8);client.moving=!!m.moving;
+        publishPresence();
+      } else if(client.record && m.type==='chat') {
+        const text=String(m.text || '').trim().slice(0,300);if(!text)return;
+        const message={playerId:client.record.id,name:client.record.name,text,at:new Date().toISOString()};
+        chat.push(message);if(chat.length>100)chat.shift();logActivity('chat',client.record,{text});schedule();broadcast('chat',{message});
+      }
+    });
+    ws.on('close',()=>{live.delete(ws);if(client.record){logActivity('leave',client.record);schedule();}publishPresence();});
+  });
+  const close=async()=>{
+    for(const ws of live.keys())ws.close();
+    await new Promise(resolve=>sockets.close(resolve));
+    await new Promise(resolve=>server.close(resolve));
+    await persist();
+    auth.close();
+  };
+  schedule();
+  return {server,close,ranking};
+}
+
+if(process.argv[1] && import.meta.url===pathToFileURL(resolve(process.argv[1])).href) {
+  const game=await createGameServer();
+  const port=Number(process.env.PORT || 3000);
+  const host=process.env.HOST || '0.0.0.0';
+  game.server.listen(port,host,()=>{
+    console.log('Game nhiều người chơi đang chạy tại http://localhost:'+port);
+    for(const addresses of Object.values(networkInterfaces()))for(const a of addresses || [])
+      if(a.family==='IPv4' && !a.internal)console.log('Trong mạng LAN: http://'+a.address+':'+port);
+  });
+  for(const signal of ['SIGINT','SIGTERM'])process.once(signal,async()=>{await game.close();process.exit(0);});
+}

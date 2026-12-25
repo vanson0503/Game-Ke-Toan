@@ -1,0 +1,142 @@
+{
+  "111": {
+    "name": "Tiền mặt",
+    "cat": "Tài sản (Tăng Nợ / Giảm Có)"
+  },
+  "112": {
+    "name": "Tiền gửi ngân hàng",
+    "cat": "Tài sản (Tăng Nợ / Giảm Có)"
+  },
+  "131": {
+    "name": "Phải thu của khách hàng",
+    "cat": "Lưỡng tính (Dư Nợ hoặc Dư Có)"
+  },
+  "133": {
+    "name": "Thuế GTGT được khấu trừ",
+    "cat": "Tài sản (Tăng Nợ / Giảm Có)"
+  },
+  "1381": {
+    "name": "Tài sản thiếu chờ xử lý",
+    "cat": "Tài sản (Tăng Nợ / Giảm Có)"
+  },
+  "141": {
+    "name": "Tạm ứng",
+    "cat": "Tài sản (Tăng Nợ / Giảm Có)"
+  },
+  "152": {
+    "name": "Nguyên liệu, vật liệu",
+    "cat": "Tài sản (Tăng Nợ / Giảm Có)"
+  },
+  "153": {
+    "name": "Công cụ, dụng cụ",
+    "cat": "Tài sản (Tăng Nợ / Giảm Có)"
+  },
+  "156": {
+    "name": "Hàng hóa",
+    "cat": "Tài sản (Tăng Nợ / Giảm Có)"
+  },
+  "211": {
+    "name": "TSCĐ hữu hình",
+    "cat": "Tài sản dài hạn (Tăng Nợ / Giảm Có)"
+  },
+  "214": {
+    "name": "Hao mòn TSCĐ",
+    "cat": "Điều chỉnh giảm TS (Tăng Có / Giảm Nợ)"
+  },
+  "242": {
+    "name": "Chi phí trả trước",
+    "cat": "Tài sản (Tăng Nợ / Giảm Có)"
+  },
+  "331": {
+    "name": "Phải trả cho người bán",
+    "cat": "Lưỡng tính (Dư Có hoặc Dư Nợ)"
+  },
+  "3331": {
+    "name": "Thuế GTGT phải nộp",
+    "cat": "Nợ phải trả (Tăng Có / Giảm Nợ)"
+  },
+  "3334": {
+    "name": "Thuế TNDN phải nộp",
+    "cat": "Nợ phải trả (Tăng Có / Giảm Nợ)"
+  },
+  "3335": {
+    "name": "Thuế TNCN phải nộp",
+    "cat": "Nợ phải trả (Tăng Có / Giảm Nợ)"
+  },
+  "334": {
+    "name": "Phải trả người lao động",
+    "cat": "Nợ phải trả (Tăng Có / Giảm Nợ)"
+  },
+  "3382": {
+    "name": "Kinh phí công đoàn",
+    "cat": "Nợ phải trả (Tăng Có / Giảm Nợ)"
+  },
+  "3383": {
+    "name": "Bảo hiểm xã hội",
+    "cat": "Nợ phải trả (Tăng Có / Giảm Nợ)"
+  },
+  "3384": {
+    "name": "Bảo hiểm y tế",
+    "cat": "Nợ phải trả (Tăng Có / Giảm Nợ)"
+  },
+  "3386": {
+    "name": "Bảo hiểm thất nghiệp",
+    "cat": "Nợ phải trả (Tăng Có / Giảm Nợ)"
+  },
+  "341": {
+    "name": "Vay và nợ thuê tài chính",
+    "cat": "Nợ phải trả (Tăng Có / Giảm Nợ)"
+  },
+  "411": {
+    "name": "Vốn đầu tư của CSH",
+    "cat": "Vốn CSH (Tăng Có / Giảm Nợ)"
+  },
+  "421": {
+    "name": "Lợi nhuận sau thuế CPP",
+    "cat": "Lưỡng tính (Lãi Có / Lỗ Nợ)"
+  },
+  "511": {
+    "name": "Doanh thu bán hàng & CCDV",
+    "cat": "Doanh thu (Tăng Có / Giảm Nợ)"
+  },
+  "515": {
+    "name": "Doanh thu hoạt động TC",
+    "cat": "Doanh thu (Tăng Có / Giảm Nợ)"
+  },
+  "521": {
+    "name": "Các khoản giảm trừ DT",
+    "cat": "Điều chỉnh giảm DT (Tăng Nợ / Giảm Có)"
+  },
+  "632": {
+    "name": "Giá vốn hàng bán",
+    "cat": "Chi phí (Tăng Nợ / Giảm Có)"
+  },
+  "635": {
+    "name": "Chi phí tài chính",
+    "cat": "Chi phí (Tăng Nợ / Giảm Có)"
+  },
+  "641": {
+    "name": "Chi phí bán hàng",
+    "cat": "Chi phí (Tăng Nợ / Giảm Có)"
+  },
+  "642": {
+    "name": "Chi phí quản lý DN",
+    "cat": "Chi phí (Tăng Nợ / Giảm Có)"
+  },
+  "711": {
+    "name": "Thu nhập khác",
+    "cat": "Thu nhập (Tăng Có / Giảm Nợ)"
+  },
+  "811": {
+    "name": "Chi phí khác",
+    "cat": "Chi phí (Tăng Nợ / Giảm Có)"
+  },
+  "821": {
+    "name": "Chi phí thuế TNDN",
+    "cat": "Chi phí (Tăng Nợ / Giảm Có)"
+  },
+  "911": {
+    "name": "Xác định kết quả kinh doanh",
+    "cat": "Trung gian (Không có số dư cuối kỳ)"
+  }
+}

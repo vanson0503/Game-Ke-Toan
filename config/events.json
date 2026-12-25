@@ -1,0 +1,128 @@
+[
+  {
+    "actor":"Sếp Nam","title":"Cuộc họp sát giờ về","desc":"Sếp muốn có báo cáo dòng tiền ngay trong 15 phút. Sổ ngân hàng còn một khoản chưa đối chiếu.",
+    "choices":[
+      {"text":"Báo rõ khoản chưa đối chiếu, kiểm tra sao kê rồi gửi bản cập nhật.","effects":{"cash":2,"tax":4,"boss":6,"sanity":-3},"lesson":"Ghi chú số liệu đang chờ đối chiếu giúp người đọc hiểu độ tin cậy của báo cáo."},
+      {"text":"Điền số ước tính vào báo cáo mà không ghi chú.","effects":{"cash":0,"tax":-8,"boss":-4,"sanity":2},"lesson":"Số ước tính thiếu nhãn dễ bị hiểu nhầm là số đã xác nhận."}
+    ]
+  },
+  {
+    "actor":"Chị Mai","title":"Bảng lương có tên lạ","desc":"Danh sách chuyển lương xuất hiện một nhân viên chưa có hồ sơ trong danh sách nhân sự.",
+    "choices":[
+      {"text":"Đối chiếu hồ sơ và xác nhận với nhân sự trước khi chuyển.","effects":{"cash":4,"tax":5,"boss":3,"sanity":-2},"lesson":"Đối chiếu danh sách lương với hồ sơ nhân sự giúp phát hiện khoản chi sai."},
+      {"text":"Chuyển hết để kịp giờ, tính sau.","effects":{"cash":-7,"tax":-5,"boss":-3,"sanity":-4},"lesson":"Chi khi chưa xác nhận có thể gây thất thoát và khó thu hồi."}
+    ]
+  },
+  {
+    "actor":"Anh Đức","title":"Kho báo thiếu hàng","desc":"Biên bản kiểm kê cho thấy thiếu 12 hộp vật tư so với sổ kho.",
+    "choices":[
+      {"text":"Lập biên bản, đối chiếu phiếu nhập xuất và xác định nguyên nhân.","effects":{"cash":1,"tax":5,"boss":4,"sanity":-3},"lesson":"Chênh lệch kiểm kê cần được xác minh và có hồ sơ xử lý."},
+      {"text":"Sửa số tồn trên sổ cho khớp mà không lưu dấu vết.","effects":{"cash":-6,"tax":-9,"boss":-4,"sanity":-1},"lesson":"Điều chỉnh thiếu hồ sơ làm mất khả năng theo dõi nguyên nhân chênh lệch."}
+    ]
+  },
+  {
+    "actor":"Khách hàng VIP","title":"Hợp đồng đổi lịch","desc":"Khách xin đổi ngày giao hàng sau khi bộ phận bán hàng đã gửi bản dự thảo chứng từ.",
+    "choices":[
+      {"text":"Kiểm tra biên bản giao nhận và cập nhật hồ sơ theo sự kiện thực tế.","effects":{"cash":2,"tax":6,"boss":3,"sanity":-3},"lesson":"Chứng từ nên phản ánh đúng giao dịch và thời điểm thực tế."},
+      {"text":"Dùng ngày cũ vì khách đã quen với bản dự thảo.","effects":{"cash":0,"tax":-7,"boss":-3,"sanity":1},"lesson":"Bản dự thảo cần được cập nhật khi thông tin giao dịch thay đổi."}
+    ]
+  },
+  {
+    "actor":"Chị Lan","title":"Khoản tiền chưa rõ người gửi","desc":"Sao kê có khoản tiền vào nhưng nội dung chuyển khoản không đủ để xác định khách hàng.",
+    "choices":[
+      {"text":"Ghi nhận theo quy trình chờ xác minh, liên hệ ngân hàng và bộ phận bán hàng.","effects":{"cash":1,"tax":5,"boss":2,"sanity":-2},"lesson":"Xác minh nguồn tiền trước khi đối trừ công nợ giúp tránh ghi sai khách hàng."},
+      {"text":"Gán cho khách có số dư gần nhất.","effects":{"cash":-4,"tax":-6,"boss":-2,"sanity":0},"lesson":"Số tiền tương tự chưa đủ căn cứ để xác định đối tượng công nợ."}
+    ]
+  },
+  {
+    "actor":"Bạn Hà","title":"Máy in nuốt chứng từ","desc":"Máy in kẹt giấy đúng lúc cả nhóm chuẩn bị hồ sơ. Bản điện tử vẫn còn trong thư mục công việc.",
+    "choices":[
+      {"text":"Kiểm tra bản điện tử, in lại theo danh mục và đánh dấu bản đã in.","effects":{"cash":-1,"tax":3,"boss":4,"sanity":-2},"lesson":"Danh mục chứng từ giúp tránh thiếu và trùng hồ sơ khi in lại."},
+      {"text":"In tất cả lần nữa rồi bỏ qua bước kiểm tra.","effects":{"cash":-3,"tax":-2,"boss":-2,"sanity":-4},"lesson":"In lại không đối chiếu có thể tạo bản trùng và tốn thời gian."}
+    ]
+  },
+  {
+    "actor":"Sếp Nam","title":"Ngân sách đi công tác","desc":"Nhóm kinh doanh xin tạm ứng cho chuyến công tác nhưng kế hoạch chi phí chưa được phê duyệt.",
+    "choices":[
+      {"text":"Xin kế hoạch, dự toán và phê duyệt trước khi xử lý tạm ứng.","effects":{"cash":3,"tax":4,"boss":4,"sanity":-2},"lesson":"Hồ sơ phê duyệt hỗ trợ theo dõi mục đích và trách nhiệm của khoản tạm ứng."},
+      {"text":"Chi ngay theo số tiền nhắn qua điện thoại.","effects":{"cash":-5,"tax":-4,"boss":0,"sanity":1},"lesson":"Khoản chi thiếu thông tin và phê duyệt dễ phát sinh khó khăn khi quyết toán."}
+    ]
+  },
+  {
+    "actor":"Kiểm toán viên","title":"Hồ sơ chọn mẫu","desc":"Đoàn kiểm tra muốn xem chứng từ của một giao dịch mua hàng đã ghi sổ.",
+    "choices":[
+      {"text":"Truy từ bút toán đến hợp đồng, hóa đơn và chứng từ thanh toán.","effects":{"cash":1,"tax":6,"boss":4,"sanity":-3},"lesson":"Liên kết bút toán với chứng từ giúp kiểm tra tính đầy đủ và khả năng truy xuất."},
+      {"text":"Chỉ gửi ảnh màn hình số dư tài khoản.","effects":{"cash":-2,"tax":-7,"boss":-3,"sanity":1},"lesson":"Số dư tổng hợp chưa thể hiện đầy đủ bằng chứng của từng giao dịch."}
+    ]
+  },
+  {
+    "actor":"Chị Mai","title":"Đồng nghiệp quá tải","desc":"Một bạn mới nhập sai nhiều chứng từ vì đang xử lý cùng lúc hai bộ hồ sơ.",
+    "choices":[
+      {"text":"Chia lại việc, hướng dẫn kiểm tra từng bộ và lên lịch rà soát.","effects":{"cash":0,"tax":4,"boss":4,"sanity":2},"lesson":"Phân chia công việc và rà soát chéo giúp giảm sai sót lặp lại."},
+      {"text":"Yêu cầu bạn ấy làm nhanh hơn mà không kiểm tra.","effects":{"cash":0,"tax":-5,"boss":-3,"sanity":-5},"lesson":"Áp lực thời gian có thể làm lỗi tăng nếu thiếu bước kiểm tra."}
+    ]
+  },
+  {
+    "actor":"Anh Sơn","title":"Công nợ quá hạn","desc":"Báo cáo cho thấy một khách hàng đã quá hạn thanh toán nhưng vẫn đặt thêm hàng.",
+    "choices":[
+      {"text":"Đối chiếu công nợ, trao đổi hạn mức với bộ phận phụ trách.","effects":{"cash":4,"tax":2,"boss":4,"sanity":-2},"lesson":"Theo dõi tuổi nợ và hạn mức giúp quản lý rủi ro thu tiền."},
+      {"text":"Bỏ qua khoản cũ vì muốn tăng doanh số.","effects":{"cash":-8,"tax":-2,"boss":-3,"sanity":0},"lesson":"Doanh thu tăng chưa chắc cải thiện dòng tiền khi công nợ kéo dài."}
+    ]
+  },
+  {
+    "actor":"Bạn Nhi","title":"Bảng tính lệch tổng","desc":"Tổng chi tiết lệch báo cáo 18.000 đồng sau khi làm tròn.",
+    "choices":[
+      {"text":"Kiểm tra công thức và quy tắc làm tròn, ghi lại kết quả đối chiếu.","effects":{"cash":0,"tax":4,"boss":2,"sanity":-2},"lesson":"Kiểm tra công thức và quy tắc làm tròn giúp tìm nguồn chênh lệch."},
+      {"text":"Thêm một dòng điều chỉnh không có giải thích.","effects":{"cash":0,"tax":-6,"boss":-2,"sanity":1},"lesson":"Điều chỉnh không có căn cứ làm báo cáo khó kiểm tra lại."}
+    ]
+  },
+  {
+    "actor":"Sếp Nam","title":"Ngày tổng kết năm","desc":"Cả công ty đang chuẩn bị báo cáo cuối năm. Một khoản chi phí đã phát sinh nhưng hồ sơ chưa hoàn tất.",
+    "choices":[
+      {"text":"Rà soát căn cứ ghi nhận và lập danh sách hồ sơ cần bổ sung.","effects":{"cash":1,"tax":5,"boss":5,"sanity":-3},"lesson":"Ghi nhận đúng kỳ cần xem xét bản chất nghiệp vụ và căn cứ hiện có."},
+      {"text":"Bỏ qua vì chưa nhận đủ chứng từ.","effects":{"cash":0,"tax":-7,"boss":-4,"sanity":1},"lesson":"Bỏ sót nghiệp vụ có thể làm sai số liệu giữa các kỳ."}
+    ]
+  },
+  {
+    "actor":"Máy in biết nói","title":"Máy in đòi thưởng KPI","desc":"Máy in nhận công in 300 trang, nhưng báo cáo chỉ có 30 trang. Nó dọa in thêm đơn xin tăng lương.",
+    "choices":[
+      {"text":"Đối chiếu nhật ký in và số trang thực tế trước khi duyệt chi phí.","effects":{"cash":3,"tax":5,"boss":3,"sanity":-2},"lesson":"Đối chiếu dữ liệu sử dụng giúp xác định chi phí thực tế."},
+      {"text":"Duyệt 300 trang để máy in vui lòng.","effects":{"cash":-8,"tax":-8,"boss":-4,"sanity":1},"lesson":"Chi phí cần có căn cứ phù hợp dù người đề nghị là một chiếc máy in."}
+    ]
+  },
+  {
+    "actor":"Sếp Nam","title":"Hóa đơn mua thức ăn cho mèo","desc":"Sếp đưa hóa đơn thức ăn cho mèo và giới thiệu chú mèo là trưởng phòng bắt chuột danh dự.",
+    "choices":[
+      {"text":"Xác minh mục đích và hồ sơ trước khi phân loại khoản chi.","effects":{"cash":1,"tax":5,"boss":2,"sanity":-2},"lesson":"Danh xưng vui chưa đủ để chứng minh mục đích kinh doanh của khoản chi."},
+      {"text":"Ghi ngay vào chi phí văn phòng vì mèo có chức danh.","effects":{"cash":-4,"tax":-10,"boss":1,"sanity":1},"lesson":"Cần xem bản chất và chứng từ của khoản chi trước khi ghi nhận."}
+    ]
+  },
+  {
+    "actor":"Bạn Nhi","title":"Bút toán mất tích trong pantry","desc":"Một chứng từ biến mất đúng lúc mọi người pha cà phê. Có người đề nghị lập bút toán bằng trí nhớ và mùi hương.",
+    "choices":[
+      {"text":"Tìm bản lưu, đối chiếu hồ sơ và ghi nhận phần còn thiếu.","effects":{"cash":0,"tax":5,"boss":3,"sanity":-3},"lesson":"Bản lưu và hồ sơ đối chiếu giúp kiểm tra giao dịch có căn cứ."},
+      {"text":"Ghi theo trí nhớ vì cà phê đang nguội.","effects":{"cash":-2,"tax":-12,"boss":-4,"sanity":1},"lesson":"Trí nhớ không thay thế được chứng từ và quá trình đối chiếu."}
+    ]
+  },
+  {
+    "actor":"Anh Sơn","title":"Bảng tính có 47 tab","desc":"Anh Sơn gửi bảng tính 47 tab tên Final, Final2 và Final_Thật_Sự. Tổng doanh thu bị cộng trùng.",
+    "choices":[
+      {"text":"Xác định nguồn dữ liệu chuẩn, kiểm tra công thức và loại dòng trùng.","effects":{"cash":2,"tax":6,"boss":4,"sanity":-4},"lesson":"Kiểm soát nguồn dữ liệu và công thức giúp phát hiện cộng trùng."},
+      {"text":"Chọn tab có tên dài nhất và gửi ngay.","effects":{"cash":-6,"tax":-16,"boss":-8,"sanity":1},"lesson":"Tên file không bảo đảm số liệu đúng. Hãy kiểm tra nguồn và tổng hợp."}
+    ]
+  },
+  {
+    "actor":"Chị Mai","title":"Quỹ cà phê tự xưng là quỹ lương","desc":"Một bảng tổng hợp ghi nhầm chi cà phê vào lương nhân viên. Cả phòng đang tranh luận ai được nhận lương bằng cà phê.",
+    "choices":[
+      {"text":"Đối chiếu chứng từ, phân loại lại theo bản chất và lưu giải thích.","effects":{"cash":1,"tax":5,"boss":3,"sanity":-2},"lesson":"Phân loại theo bản chất nghiệp vụ và lưu căn cứ điều chỉnh."},
+      {"text":"Giữ nguyên để mọi người có động lực uống cà phê.","effects":{"cash":0,"tax":-7,"boss":-3,"sanity":1},"lesson":"Phân loại sai làm báo cáo chi phí khó sử dụng."}
+    ]
+  },
+  {
+    "actor":"Thủ kho Đức","title":"Hộp carton khai tăng số lượng","desc":"Kho có 12 hộp nhưng phiếu nhập ghi 120. Anh Đức đùa rằng 108 hộp còn lại đang đi du lịch.",
+    "choices":[
+      {"text":"Kiểm đếm, lập biên bản và đối chiếu phiếu nhập với bên giao.","effects":{"cash":2,"tax":6,"boss":4,"sanity":-3},"lesson":"Kiểm kê thực tế và chứng từ giao nhận giúp làm rõ chênh lệch."},
+      {"text":"Nhập 120 hộp để khỏi làm mất vui.","effects":{"cash":-10,"tax":-18,"boss":-7,"sanity":1},"lesson":"Ghi số lượng chưa xác minh có thể làm sai tồn kho và giá vốn."}
+    ]
+  }
+]

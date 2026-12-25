@@ -1,0 +1,2725 @@
+{
+  "officeBounds": {
+    "x": 0,
+    "y": 0,
+    "w": 44,
+    "h": 60
+  },
+  "campusBounds": {
+    "x": 44,
+    "y": 0,
+    "w": 60,
+    "h": 60
+  },
+  "campusAreas": [
+    {
+      "x": 44,
+      "y": 0,
+      "w": 13.5,
+      "h": 30
+    },
+    {
+      "x": 57.5,
+      "y": 0,
+      "w": 19.5,
+      "h": 60
+    },
+    {
+      "x": 77,
+      "y": 18,
+      "w": 27,
+      "h": 42
+    }
+  ],
+  "prisonBounds": {
+    "x": 81,
+    "y": 0,
+    "w": 16,
+    "h": 16
+  },
+  "prisonSpawn": {
+    "x": 89.5,
+    "y": 11.5
+  },
+  "jailSeconds": 300,
+  "walkableAreas": [
+    {
+      "x": 0,
+      "y": 0,
+      "w": 44,
+      "h": 60
+    },
+    {
+      "x": 44,
+      "y": 0,
+      "w": 13.5,
+      "h": 30
+    },
+    {
+      "x": 57.5,
+      "y": 0,
+      "w": 19.5,
+      "h": 60
+    },
+    {
+      "x": 77,
+      "y": 18,
+      "w": 27,
+      "h": 42
+    },
+    {
+      "x": 81,
+      "y": 0,
+      "w": 16,
+      "h": 16
+    }
+  ],
+  "areas": [
+    {
+      "id": "courtyard",
+      "name": "Sân văn phòng",
+      "x": 44,
+      "y": 0,
+      "w": 13.5,
+      "h": 30,
+      "labelAt": {
+        "x": 50.5,
+        "y": 12
+      },
+      "destination": {
+        "x": 52.5,
+        "y": 15.5
+      },
+      "color": "#c8b49a"
+    },
+    {
+      "id": "park",
+      "name": "Công viên",
+      "x": 57.5,
+      "y": 0,
+      "w": 19.5,
+      "h": 60,
+      "labelAt": {
+        "x": 68,
+        "y": 10.5
+      },
+      "destination": {
+        "x": 67.5,
+        "y": 15.5
+      },
+      "color": "#86ad73"
+    },
+    {
+      "id": "playground",
+      "name": "Sân vui chơi",
+      "x": 77,
+      "y": 18,
+      "w": 27,
+      "h": 26,
+      "labelAt": {
+        "x": 101.5,
+        "y": 30.5
+      },
+      "destination": {
+        "x": 90.5,
+        "y": 30.5
+      },
+      "color": "#78a5a7"
+    },
+    {
+      "id": "picnic",
+      "name": "Vườn dã ngoại",
+      "x": 77,
+      "y": 44,
+      "w": 27,
+      "h": 16,
+      "labelAt": {
+        "x": 100,
+        "y": 48.5
+      },
+      "destination": {
+        "x": 90.5,
+        "y": 48.5
+      },
+      "color": "#a1b57b"
+    },
+    {
+      "id": "jail",
+      "name": "Nhà tù KPI",
+      "x": 81,
+      "y": 0,
+      "w": 16,
+      "h": 16,
+      "labelAt": {
+        "x": 89,
+        "y": 7
+      },
+      "destination": {
+        "x": 89.5,
+        "y": 11.5
+      },
+      "color": "#839099"
+    }
+  ],
+  "extraRooms": [
+    {
+      "id": "jail-shell",
+      "name": "Nhà tù KPI",
+      "x": 81,
+      "y": 0,
+      "w": 16,
+      "h": 16,
+      "wall": "#64747d"
+    },
+    {
+      "id": "jail-cell-0",
+      "name": "Buồng 1",
+      "x": 82,
+      "y": 1,
+      "w": 4,
+      "h": 5,
+      "wall": "#718089",
+      "door": {
+        "side": "south",
+        "offset": 1,
+        "size": 2
+      }
+    },
+    {
+      "id": "jail-cell-1",
+      "name": "Buồng 2",
+      "x": 87,
+      "y": 1,
+      "w": 4,
+      "h": 5,
+      "wall": "#718089",
+      "door": {
+        "side": "south",
+        "offset": 1,
+        "size": 2
+      }
+    },
+    {
+      "id": "jail-cell-2",
+      "name": "Buồng 3",
+      "x": 92,
+      "y": 1,
+      "w": 4,
+      "h": 5,
+      "wall": "#718089",
+      "door": {
+        "side": "south",
+        "offset": 1,
+        "size": 2
+      }
+    }
+  ],
+  "props": [
+    {
+      "asset": "park_tree_warm",
+      "x": 47.150000000000006,
+      "y": 3.1500000000000004,
+      "w": 1.1,
+      "h": 1.1,
+      "anchor": "point",
+      "block": true
+    },
+    {
+      "asset": "park_tree_warm",
+      "x": 53.150000000000006,
+      "y": 3.1500000000000004,
+      "w": 1.1,
+      "h": 1.1,
+      "anchor": "point",
+      "block": true
+    },
+    {
+      "asset": "park_tree_warm",
+      "x": 47.150000000000006,
+      "y": 25.15,
+      "w": 1.1,
+      "h": 1.1,
+      "anchor": "point",
+      "block": true
+    },
+    {
+      "asset": "park_tree_warm",
+      "x": 53.150000000000006,
+      "y": 25.15,
+      "w": 1.1,
+      "h": 1.1,
+      "anchor": "point",
+      "block": true
+    },
+    {
+      "asset": "raised_planter_u",
+      "x": 45.5,
+      "y": 3.0,
+      "w": 1.5,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true,
+      "layer": 0
+    },
+    {
+      "asset": "raised_planter_u",
+      "x": 51.5,
+      "y": 3.0,
+      "w": 1.5,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true,
+      "layer": 0
+    },
+    {
+      "asset": "raised_planter_u",
+      "x": 45.5,
+      "y": 22.5,
+      "w": 1.5,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true,
+      "layer": 0
+    },
+    {
+      "asset": "raised_planter_u",
+      "x": 51.5,
+      "y": 22.5,
+      "w": 1.5,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true,
+      "layer": 0
+    },
+    {
+      "asset": "courtyard_bench_u",
+      "x": 47.0,
+      "y": 7.5,
+      "w": 1.5,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true,
+      "layer": 0
+    },
+    {
+      "asset": "courtyard_bench_u",
+      "x": 51.5,
+      "y": 7.5,
+      "w": 1.5,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true,
+      "layer": 0
+    },
+    {
+      "asset": "courtyard_bench_u",
+      "x": 47.0,
+      "y": 21.0,
+      "w": 1.5,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true,
+      "layer": 0
+    },
+    {
+      "asset": "courtyard_bench_u",
+      "x": 51.5,
+      "y": 21.0,
+      "w": 1.5,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true,
+      "layer": 0
+    },
+    {
+      "asset": "yard_bollard",
+      "x": 49.16,
+      "y": 7.96,
+      "w": 0.28,
+      "h": 0.28,
+      "anchor": "point",
+      "block": true
+    },
+    {
+      "asset": "yard_bollard",
+      "x": 54.66,
+      "y": 7.96,
+      "w": 0.28,
+      "h": 0.28,
+      "anchor": "point",
+      "block": true
+    },
+    {
+      "asset": "yard_bollard",
+      "x": 49.16,
+      "y": 21.759999999999998,
+      "w": 0.28,
+      "h": 0.28,
+      "anchor": "point",
+      "block": true
+    },
+    {
+      "asset": "yard_bollard",
+      "x": 54.66,
+      "y": 21.759999999999998,
+      "w": 0.28,
+      "h": 0.28,
+      "anchor": "point",
+      "block": true
+    },
+    {
+      "asset": "yard_bin",
+      "x": 55.225,
+      "y": 7.324999999999999,
+      "w": 0.55,
+      "h": 0.55,
+      "anchor": "point",
+      "block": true
+    },
+    {
+      "asset": "yard_bin",
+      "x": 55.225,
+      "y": 22.125,
+      "w": 0.55,
+      "h": 0.55,
+      "anchor": "point",
+      "block": true
+    },
+    {
+      "asset": "yard_bike_rack",
+      "x": 45.6,
+      "y": 27.8,
+      "w": 1.8,
+      "h": 1.8,
+      "anchor": "point",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 57.5,
+      "y": 0,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 59.0,
+      "y": 0,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 60.5,
+      "y": 0,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 62.0,
+      "y": 0,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 63.5,
+      "y": 0,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 65.0,
+      "y": 0,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 66.5,
+      "y": 0,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 68.0,
+      "y": 0,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 69.5,
+      "y": 0,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 71.0,
+      "y": 0,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 72.5,
+      "y": 0,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 74.0,
+      "y": 0,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 75.5,
+      "y": 0,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 76.8,
+      "y": 0.0,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 57.5,
+      "y": 0.0,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 76.8,
+      "y": 1.5,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 57.5,
+      "y": 1.5,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 76.8,
+      "y": 3.0,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 57.5,
+      "y": 3.0,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 76.8,
+      "y": 4.5,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 57.5,
+      "y": 4.5,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 76.8,
+      "y": 6.0,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 57.5,
+      "y": 6.0,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 76.8,
+      "y": 7.5,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 57.5,
+      "y": 7.5,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 76.8,
+      "y": 9.0,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 57.5,
+      "y": 9.0,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 76.8,
+      "y": 10.5,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 57.5,
+      "y": 10.5,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 76.8,
+      "y": 12.0,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 57.5,
+      "y": 12.0,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 76.8,
+      "y": 13.5,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 76.8,
+      "y": 15.0,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 76.8,
+      "y": 16.5,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 57.5,
+      "y": 16.5,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 103.8,
+      "y": 18.0,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 57.5,
+      "y": 18.0,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 103.8,
+      "y": 19.5,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 57.5,
+      "y": 19.5,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 103.8,
+      "y": 21.0,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 57.5,
+      "y": 21.0,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 103.8,
+      "y": 22.5,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 103.8,
+      "y": 24.0,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 103.8,
+      "y": 25.5,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 57.5,
+      "y": 25.5,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 103.8,
+      "y": 27.0,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 57.5,
+      "y": 27.0,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 103.8,
+      "y": 28.5,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 57.5,
+      "y": 28.5,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 103.8,
+      "y": 30.0,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 57.5,
+      "y": 30.0,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 103.8,
+      "y": 31.5,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 57.5,
+      "y": 31.5,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 103.8,
+      "y": 33.0,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 57.5,
+      "y": 33.0,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 103.8,
+      "y": 34.5,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 57.5,
+      "y": 34.5,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 103.8,
+      "y": 36.0,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 57.5,
+      "y": 36.0,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 103.8,
+      "y": 37.5,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 57.5,
+      "y": 37.5,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 103.8,
+      "y": 39.0,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 57.5,
+      "y": 39.0,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 103.8,
+      "y": 40.5,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 57.5,
+      "y": 40.5,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 103.8,
+      "y": 42.0,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 57.5,
+      "y": 42.0,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 103.8,
+      "y": 43.5,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 57.5,
+      "y": 43.5,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 103.8,
+      "y": 45.0,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 57.5,
+      "y": 45.0,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 103.8,
+      "y": 46.5,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 57.5,
+      "y": 46.5,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 103.8,
+      "y": 48.0,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 57.5,
+      "y": 48.0,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 103.8,
+      "y": 49.5,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 57.5,
+      "y": 49.5,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 103.8,
+      "y": 51.0,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 57.5,
+      "y": 51.0,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 103.8,
+      "y": 52.5,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 57.5,
+      "y": 52.5,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 103.8,
+      "y": 54.0,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 57.5,
+      "y": 54.0,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 103.8,
+      "y": 55.5,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 57.5,
+      "y": 55.5,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 103.8,
+      "y": 57.0,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 57.5,
+      "y": 57.0,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 103.8,
+      "y": 58.5,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_y",
+      "x": 57.5,
+      "y": 58.5,
+      "w": 0.14,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 57.5,
+      "y": 59.8,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 59.0,
+      "y": 59.8,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 60.5,
+      "y": 59.8,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 62.0,
+      "y": 59.8,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 63.5,
+      "y": 59.8,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 65.0,
+      "y": 59.8,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 66.5,
+      "y": 59.8,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 68.0,
+      "y": 59.8,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 69.5,
+      "y": 59.8,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 71.0,
+      "y": 59.8,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 72.5,
+      "y": 59.8,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 74.0,
+      "y": 59.8,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 75.5,
+      "y": 59.8,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 77.0,
+      "y": 59.8,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 78.5,
+      "y": 59.8,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 80.0,
+      "y": 59.8,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 81.5,
+      "y": 59.8,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 83.0,
+      "y": 59.8,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 84.5,
+      "y": 59.8,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 86.0,
+      "y": 59.8,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 87.5,
+      "y": 59.8,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 89.0,
+      "y": 59.8,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 90.5,
+      "y": 59.8,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 92.0,
+      "y": 59.8,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 93.5,
+      "y": 59.8,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 95.0,
+      "y": 59.8,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 96.5,
+      "y": 59.8,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 98.0,
+      "y": 59.8,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 99.5,
+      "y": 59.8,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 101.0,
+      "y": 59.8,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 102.5,
+      "y": 59.8,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 77.0,
+      "y": 18,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 78.5,
+      "y": 18,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 80.0,
+      "y": 18,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 81.5,
+      "y": 18,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 83.0,
+      "y": 18,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 84.5,
+      "y": 18,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 86.0,
+      "y": 18,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 87.5,
+      "y": 18,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 89.0,
+      "y": 18,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 90.5,
+      "y": 18,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 92.0,
+      "y": 18,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 93.5,
+      "y": 18,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 95.0,
+      "y": 18,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 96.5,
+      "y": 18,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 98.0,
+      "y": 18,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 99.5,
+      "y": 18,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 101.0,
+      "y": 18,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_fence_x",
+      "x": 102.5,
+      "y": 18,
+      "w": 1.5,
+      "h": 0.14,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "park_tree",
+      "x": 60.75,
+      "y": 7.75,
+      "w": 1,
+      "h": 1,
+      "anchor": "point",
+      "block": true
+    },
+    {
+      "asset": "park_tree_warm",
+      "x": 63.75,
+      "y": 7.75,
+      "w": 1,
+      "h": 1,
+      "anchor": "point",
+      "block": true
+    },
+    {
+      "asset": "park_tree",
+      "x": 62.25,
+      "y": 10.75,
+      "w": 1,
+      "h": 1,
+      "anchor": "point",
+      "block": true
+    },
+    {
+      "asset": "park_tree_warm",
+      "x": 69.75,
+      "y": 7.75,
+      "w": 1,
+      "h": 1,
+      "anchor": "point",
+      "block": true
+    },
+    {
+      "asset": "park_tree",
+      "x": 72.75,
+      "y": 9.25,
+      "w": 1,
+      "h": 1,
+      "anchor": "point",
+      "block": true
+    },
+    {
+      "asset": "park_tree_warm",
+      "x": 62.25,
+      "y": 24.25,
+      "w": 1,
+      "h": 1,
+      "anchor": "point",
+      "block": true
+    },
+    {
+      "asset": "park_tree",
+      "x": 65.25,
+      "y": 24.25,
+      "w": 1,
+      "h": 1,
+      "anchor": "point",
+      "block": true
+    },
+    {
+      "asset": "park_tree_warm",
+      "x": 69.75,
+      "y": 27.25,
+      "w": 1,
+      "h": 1,
+      "anchor": "point",
+      "block": true
+    },
+    {
+      "asset": "park_tree",
+      "x": 72.75,
+      "y": 27.25,
+      "w": 1,
+      "h": 1,
+      "anchor": "point",
+      "block": true
+    },
+    {
+      "asset": "courtyard_bench_v",
+      "x": 68.0,
+      "y": 10.5,
+      "w": 1.5,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true,
+      "layer": 0
+    },
+    {
+      "asset": "courtyard_bench_v",
+      "x": 68.0,
+      "y": 19.5,
+      "w": 1.5,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true,
+      "layer": 0
+    },
+    {
+      "asset": "courtyard_bench_v",
+      "x": 72.5,
+      "y": 22.5,
+      "w": 1.5,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true,
+      "layer": 0
+    },
+    {
+      "asset": "courtyard_bench_v",
+      "x": 63.5,
+      "y": 19.5,
+      "w": 1.5,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true,
+      "layer": 0
+    },
+    {
+      "asset": "raised_planter_v",
+      "x": 60.5,
+      "y": 12.0,
+      "w": 1.5,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true,
+      "layer": 0
+    },
+    {
+      "asset": "raised_planter_v",
+      "x": 65.0,
+      "y": 12.0,
+      "w": 1.5,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true,
+      "layer": 0
+    },
+    {
+      "asset": "raised_planter_v",
+      "x": 71.0,
+      "y": 12.0,
+      "w": 1.5,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true,
+      "layer": 0
+    },
+    {
+      "asset": "raised_planter_v",
+      "x": 75.5,
+      "y": 15.0,
+      "w": 1.5,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true,
+      "layer": 0
+    },
+    {
+      "asset": "raised_planter_v",
+      "x": 60.5,
+      "y": 21.0,
+      "w": 1.5,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true,
+      "layer": 0
+    },
+    {
+      "asset": "raised_planter_v",
+      "x": 65.0,
+      "y": 21.0,
+      "w": 1.5,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true,
+      "layer": 0
+    },
+    {
+      "asset": "raised_planter_v",
+      "x": 71.0,
+      "y": 24.0,
+      "w": 1.5,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true,
+      "layer": 0
+    },
+    {
+      "asset": "park_fountain",
+      "x": 70.9,
+      "y": 19.4,
+      "w": 1.7,
+      "h": 1.7,
+      "anchor": "point",
+      "block": true
+    },
+    {
+      "asset": "play_slide",
+      "x": 83.25,
+      "y": 20.75,
+      "w": 4,
+      "h": 5,
+      "anchor": "point",
+      "block": true
+    },
+    {
+      "asset": "play_swing",
+      "x": 94.5,
+      "y": 22.0,
+      "w": 4,
+      "h": 2.5,
+      "anchor": "point",
+      "block": true
+    },
+    {
+      "asset": "play_sandbox",
+      "x": 82.9,
+      "y": 33.65,
+      "w": 3.2,
+      "h": 3.2,
+      "anchor": "point",
+      "block": true
+    },
+    {
+      "asset": "play_climbing",
+      "x": 94.9,
+      "y": 33.65,
+      "w": 3.2,
+      "h": 3.2,
+      "anchor": "point",
+      "block": true
+    },
+    {
+      "asset": "play_seesaw",
+      "x": 82.9,
+      "y": 41.4,
+      "w": 3.2,
+      "h": 1.2,
+      "anchor": "point",
+      "block": true
+    },
+    {
+      "asset": "play_roundabout",
+      "x": 95.1,
+      "y": 40.6,
+      "w": 2.8,
+      "h": 2.8,
+      "anchor": "point",
+      "block": true
+    },
+    {
+      "asset": "play_picnic",
+      "x": 69.05,
+      "y": 50.55,
+      "w": 2.4,
+      "h": 2.4,
+      "anchor": "point",
+      "block": true
+    },
+    {
+      "asset": "play_picnic",
+      "x": 81.05,
+      "y": 52.05,
+      "w": 2.4,
+      "h": 2.4,
+      "anchor": "point",
+      "block": true
+    },
+    {
+      "asset": "play_picnic",
+      "x": 93.05,
+      "y": 52.05,
+      "w": 2.4,
+      "h": 2.4,
+      "anchor": "point",
+      "block": true
+    },
+    {
+      "asset": "play_pavilion",
+      "x": 85.45,
+      "y": 52.45,
+      "w": 4.1,
+      "h": 4.1,
+      "anchor": "point",
+      "block": true
+    },
+    {
+      "asset": "park_tree",
+      "x": 59.95,
+      "y": 33.45,
+      "w": 1.1,
+      "h": 1.1,
+      "anchor": "point",
+      "block": true
+    },
+    {
+      "asset": "park_tree_warm",
+      "x": 60.45,
+      "y": 42.45,
+      "w": 1.1,
+      "h": 1.1,
+      "anchor": "point",
+      "block": true
+    },
+    {
+      "asset": "park_tree",
+      "x": 60.45,
+      "y": 53.45,
+      "w": 1.1,
+      "h": 1.1,
+      "anchor": "point",
+      "block": true
+    },
+    {
+      "asset": "park_tree_warm",
+      "x": 72.45,
+      "y": 33.45,
+      "w": 1.1,
+      "h": 1.1,
+      "anchor": "point",
+      "block": true
+    },
+    {
+      "asset": "park_tree",
+      "x": 72.45,
+      "y": 40.45,
+      "w": 1.1,
+      "h": 1.1,
+      "anchor": "point",
+      "block": true
+    },
+    {
+      "asset": "park_tree_warm",
+      "x": 74.45,
+      "y": 53.45,
+      "w": 1.1,
+      "h": 1.1,
+      "anchor": "point",
+      "block": true
+    },
+    {
+      "asset": "park_tree",
+      "x": 78.45,
+      "y": 56.45,
+      "w": 1.1,
+      "h": 1.1,
+      "anchor": "point",
+      "block": true
+    },
+    {
+      "asset": "park_tree_warm",
+      "x": 98.45,
+      "y": 56.45,
+      "w": 1.1,
+      "h": 1.1,
+      "anchor": "point",
+      "block": true
+    },
+    {
+      "asset": "park_tree",
+      "x": 101.45,
+      "y": 49.45,
+      "w": 1.1,
+      "h": 1.1,
+      "anchor": "point",
+      "block": true
+    },
+    {
+      "asset": "park_tree_warm",
+      "x": 101.45,
+      "y": 34.45,
+      "w": 1.1,
+      "h": 1.1,
+      "anchor": "point",
+      "block": true
+    },
+    {
+      "asset": "park_tree",
+      "x": 101.45,
+      "y": 24.45,
+      "w": 1.1,
+      "h": 1.1,
+      "anchor": "point",
+      "block": true
+    },
+    {
+      "asset": "office_facade_wall",
+      "x": 44,
+      "y": 0.0,
+      "w": 0.15,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "office_facade_wall",
+      "x": 44,
+      "y": 1.5,
+      "w": 0.15,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "office_facade_wall",
+      "x": 44,
+      "y": 3.0,
+      "w": 0.15,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "office_facade_wall",
+      "x": 44,
+      "y": 4.5,
+      "w": 0.15,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "office_facade_wall",
+      "x": 44,
+      "y": 6.0,
+      "w": 0.15,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "office_facade_wall",
+      "x": 44,
+      "y": 7.5,
+      "w": 0.15,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "office_facade_entry",
+      "x": 44,
+      "y": 9.0,
+      "w": 0.15,
+      "h": 3,
+      "anchor": "tile",
+      "block": false
+    },
+    {
+      "asset": "office_facade_wall",
+      "x": 44,
+      "y": 12.0,
+      "w": 0.15,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "office_facade_wall",
+      "x": 44,
+      "y": 13.5,
+      "w": 0.15,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "office_facade_wall",
+      "x": 44,
+      "y": 15.0,
+      "w": 0.15,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "office_facade_wall",
+      "x": 44,
+      "y": 16.5,
+      "w": 0.15,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "office_facade_entry",
+      "x": 44,
+      "y": 18.0,
+      "w": 0.15,
+      "h": 3,
+      "anchor": "tile",
+      "block": false
+    },
+    {
+      "asset": "office_facade_wall",
+      "x": 44,
+      "y": 21.0,
+      "w": 0.15,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "office_facade_wall",
+      "x": 44,
+      "y": 22.5,
+      "w": 0.15,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "office_facade_wall",
+      "x": 44,
+      "y": 24.0,
+      "w": 0.15,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "office_facade_wall",
+      "x": 44,
+      "y": 25.5,
+      "w": 0.15,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "office_facade_wall",
+      "x": 44,
+      "y": 27.0,
+      "w": 0.15,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "office_facade_wall",
+      "x": 44,
+      "y": 28.5,
+      "w": 0.15,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "office_facade_wall",
+      "x": 44,
+      "y": 30.0,
+      "w": 0.15,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "office_facade_wall",
+      "x": 44,
+      "y": 31.5,
+      "w": 0.15,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "office_facade_wall",
+      "x": 44,
+      "y": 33.0,
+      "w": 0.15,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "office_facade_wall",
+      "x": 44,
+      "y": 34.5,
+      "w": 0.15,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "office_facade_wall",
+      "x": 44,
+      "y": 36.0,
+      "w": 0.15,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "office_facade_wall",
+      "x": 44,
+      "y": 37.5,
+      "w": 0.15,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "office_facade_wall",
+      "x": 44,
+      "y": 39.0,
+      "w": 0.15,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "office_facade_wall",
+      "x": 44,
+      "y": 40.5,
+      "w": 0.15,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "office_facade_wall",
+      "x": 44,
+      "y": 42.0,
+      "w": 0.15,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "office_facade_wall",
+      "x": 44,
+      "y": 43.5,
+      "w": 0.15,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "office_facade_wall",
+      "x": 44,
+      "y": 45.0,
+      "w": 0.15,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "office_facade_wall",
+      "x": 44,
+      "y": 46.5,
+      "w": 0.15,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "office_facade_wall",
+      "x": 44,
+      "y": 48.0,
+      "w": 0.15,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "office_facade_wall",
+      "x": 44,
+      "y": 49.5,
+      "w": 0.15,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "office_facade_wall",
+      "x": 44,
+      "y": 51.0,
+      "w": 0.15,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "office_facade_wall",
+      "x": 44,
+      "y": 52.5,
+      "w": 0.15,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "office_facade_wall",
+      "x": 44,
+      "y": 54.0,
+      "w": 0.15,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "office_facade_wall",
+      "x": 44,
+      "y": 55.5,
+      "w": 0.15,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "office_facade_wall",
+      "x": 44,
+      "y": 57.0,
+      "w": 0.15,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "office_facade_wall",
+      "x": 44,
+      "y": 58.5,
+      "w": 0.15,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "bed",
+      "x": 82.5,
+      "y": 2,
+      "w": 1.2,
+      "h": 2.2,
+      "anchor": "bed",
+      "block": true
+    },
+    {
+      "asset": "bed",
+      "x": 87.5,
+      "y": 2,
+      "w": 1.2,
+      "h": 2.2,
+      "anchor": "bed",
+      "block": true
+    },
+    {
+      "asset": "bed",
+      "x": 92.5,
+      "y": 2,
+      "w": 1.2,
+      "h": 2.2,
+      "anchor": "bed",
+      "block": true
+    },
+    {
+      "asset": "courtyard_bench_u",
+      "x": 83,
+      "y": 9,
+      "w": 1.5,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    },
+    {
+      "asset": "courtyard_bench_u",
+      "x": 93,
+      "y": 9,
+      "w": 1.5,
+      "h": 1.5,
+      "anchor": "tile",
+      "block": true
+    }
+  ],
+  "tetProps": [
+    {
+      "asset": "tet_gate",
+      "x": 57.6,
+      "y": 14.95,
+      "w": 0.1,
+      "h": 0.1,
+      "anchor": "point",
+      "block": false
+    },
+    {
+      "asset": "tet_mai",
+      "x": 58.45,
+      "y": 11.95,
+      "w": 0.1,
+      "h": 0.1,
+      "anchor": "point",
+      "block": false
+    },
+    {
+      "asset": "tet_dao",
+      "x": 58.45,
+      "y": 17.95,
+      "w": 0.1,
+      "h": 0.1,
+      "anchor": "point",
+      "block": false
+    },
+    {
+      "asset": "tet_kumquat",
+      "x": 68.95,
+      "y": 17.95,
+      "w": 0.1,
+      "h": 0.1,
+      "anchor": "point",
+      "block": false
+    },
+    {
+      "asset": "tet_mai",
+      "x": 62.45,
+      "y": 2.95,
+      "w": 0.1,
+      "h": 0.1,
+      "anchor": "point",
+      "block": false
+    },
+    {
+      "asset": "tet_lantern",
+      "x": 61.45,
+      "y": 12.95,
+      "w": 0.1,
+      "h": 0.1,
+      "anchor": "point",
+      "block": false
+    },
+    {
+      "asset": "tet_lantern",
+      "x": 61.45,
+      "y": 16.95,
+      "w": 0.1,
+      "h": 0.1,
+      "anchor": "point",
+      "block": false
+    },
+    {
+      "asset": "tet_lantern",
+      "x": 67.95,
+      "y": 12.95,
+      "w": 0.1,
+      "h": 0.1,
+      "anchor": "point",
+      "block": false
+    },
+    {
+      "asset": "tet_lantern",
+      "x": 67.95,
+      "y": 16.95,
+      "w": 0.1,
+      "h": 0.1,
+      "anchor": "point",
+      "block": false
+    },
+    {
+      "asset": "tet_lantern",
+      "x": 70.95,
+      "y": 12.95,
+      "w": 0.1,
+      "h": 0.1,
+      "anchor": "point",
+      "block": false
+    },
+    {
+      "asset": "tet_lantern",
+      "x": 70.95,
+      "y": 16.95,
+      "w": 0.1,
+      "h": 0.1,
+      "anchor": "point",
+      "block": false
+    },
+    {
+      "asset": "tet_table",
+      "x": 63.45,
+      "y": 21.95,
+      "w": 0.1,
+      "h": 0.1,
+      "anchor": "point",
+      "block": false
+    }
+  ],
+  "groundAreas": [
+    {
+      "asset": "garden_lawn",
+      "x": 45.5,
+      "y": 1.5,
+      "w": 4.5,
+      "h": 6
+    },
+    {
+      "asset": "garden_lawn",
+      "x": 51.5,
+      "y": 1.5,
+      "w": 4.5,
+      "h": 6
+    },
+    {
+      "asset": "garden_lawn",
+      "x": 45.5,
+      "y": 22.5,
+      "w": 4.5,
+      "h": 6
+    },
+    {
+      "asset": "garden_lawn",
+      "x": 51.5,
+      "y": 22.5,
+      "w": 4.5,
+      "h": 6
+    },
+    {
+      "asset": "garden_path",
+      "x": 44,
+      "y": 9,
+      "w": 13.5,
+      "h": 3
+    },
+    {
+      "asset": "garden_path",
+      "x": 53,
+      "y": 12,
+      "w": 4.5,
+      "h": 6
+    },
+    {
+      "asset": "garden_path",
+      "x": 44,
+      "y": 18,
+      "w": 9,
+      "h": 3
+    },
+    {
+      "asset": "garden_path",
+      "x": 50,
+      "y": 12,
+      "w": 3,
+      "h": 6
+    },
+    {
+      "asset": "garden_plaza",
+      "x": 48.5,
+      "y": 12,
+      "w": 4.5,
+      "h": 6
+    },
+    {
+      "asset": "garden_path",
+      "x": 65,
+      "y": 25.5,
+      "w": 3,
+      "h": 28.5
+    },
+    {
+      "asset": "garden_path",
+      "x": 65,
+      "y": 46.5,
+      "w": 36,
+      "h": 3
+    },
+    {
+      "asset": "garden_path",
+      "x": 74,
+      "y": 24,
+      "w": 9,
+      "h": 3
+    },
+    {
+      "asset": "garden_path",
+      "x": 74,
+      "y": 28.5,
+      "w": 27,
+      "h": 3
+    },
+    {
+      "asset": "garden_path",
+      "x": 89,
+      "y": 18,
+      "w": 3,
+      "h": 31.5
+    },
+    {
+      "asset": "garden_path",
+      "x": 80,
+      "y": 43.5,
+      "w": 21,
+      "h": 3
+    },
+    {
+      "asset": "garden_rubber_coral",
+      "x": 80,
+      "y": 19.5,
+      "w": 9,
+      "h": 7.5
+    },
+    {
+      "asset": "garden_rubber_blue",
+      "x": 92,
+      "y": 19.5,
+      "w": 9,
+      "h": 7.5
+    },
+    {
+      "asset": "garden_rubber_blue",
+      "x": 80,
+      "y": 31.5,
+      "w": 9,
+      "h": 7.5
+    },
+    {
+      "asset": "garden_rubber_coral",
+      "x": 92,
+      "y": 31.5,
+      "w": 9,
+      "h": 7.5
+    },
+    {
+      "asset": "garden_rubber_coral",
+      "x": 80,
+      "y": 40.5,
+      "w": 9,
+      "h": 3
+    },
+    {
+      "asset": "garden_rubber_blue",
+      "x": 92,
+      "y": 40.5,
+      "w": 9,
+      "h": 3
+    }
+  ],
+  "playStations": [
+    {
+      "id": "slide",
+      "title": "Cầu trượt",
+      "x": 83.25,
+      "y": 20.75,
+      "w": 4,
+      "h": 5
+    },
+    {
+      "id": "swing",
+      "title": "Xích đu",
+      "x": 94.5,
+      "y": 22.0,
+      "w": 4,
+      "h": 2.5
+    },
+    {
+      "id": "sandbox",
+      "title": "Bãi cát",
+      "x": 82.9,
+      "y": 33.65,
+      "w": 3.2,
+      "h": 3.2
+    },
+    {
+      "id": "climbing",
+      "title": "Mô hình leo núi",
+      "x": 94.9,
+      "y": 33.65,
+      "w": 3.2,
+      "h": 3.2
+    },
+    {
+      "id": "seesaw",
+      "title": "Bập bênh",
+      "x": 82.9,
+      "y": 41.4,
+      "w": 3.2,
+      "h": 1.2
+    },
+    {
+      "id": "roundabout",
+      "title": "Mâm xoay",
+      "x": 95.1,
+      "y": 40.6,
+      "w": 2.8,
+      "h": 2.8
+    }
+  ]
+}

@@ -1,0 +1,414 @@
+[
+  {
+    "seller": "CÔNG TY CP MÁY TÍNH AN PHÁT",
+    "sellerMst": "0102345678",
+    "buyer": "CÔNG TY TNHH CÔNG NGHỆ ĐẠI VIỆT",
+    "buyerMst": "0108245679",
+    "date": "12/10/2026",
+    "sigDate": "12/10/2026",
+    "sigValid": true,
+    "payment": "Chuyển khoản",
+    "vatRate": 10,
+    "items": [
+      {
+        "name": "Màn hình Dell UltraSharp 27 inch",
+        "qty": 3,
+        "price": 8500000,
+        "total": 25500000
+      }
+    ],
+    "subtotal": 25500000,
+    "vat": 2550000,
+    "total": 28050000,
+    "valid": true,
+    "errorType": null,
+    "explain": "Hợp lệ chuẩn chỉnh: Tổng > 20 triệu đã Chuyển khoản, MST khớp, chữ ký số hợp lệ."
+  },
+  {
+    "seller": "CÔNG TY TNHH VĂN PHÒNG PHẨM THIÊN LONG",
+    "sellerMst": "0301464830",
+    "buyer": "CÔNG TY TNHH CÔNG NGHỆ ĐẠI VIỆT",
+    "buyerMst": "0108245679",
+    "date": "05/11/2026",
+    "sigDate": "05/11/2026",
+    "sigValid": true,
+    "payment": "Tiền mặt",
+    "vatRate": 8,
+    "items": [
+      {
+        "name": "Giấy in A4 Double A (Thùng)",
+        "qty": 10,
+        "price": 350000,
+        "total": 3500000
+      },
+      {
+        "name": "Bìa còng & bút ký văn phòng",
+        "qty": 5,
+        "price": 120000,
+        "total": 600000
+      }
+    ],
+    "subtotal": 4100000,
+    "vat": 328000,
+    "total": 4428000,
+    "valid": true,
+    "errorType": null,
+    "explain": "Hợp lệ! Tổng thanh toán dưới 20 triệu đồng nên trả Tiền mặt vẫn được khấu trừ VAT."
+  },
+  {
+    "seller": "TỔNG CÔNG TY VIỄN THÔNG VIETTEL",
+    "sellerMst": "0100109106-001",
+    "buyer": "CÔNG TY TNHH CÔNG NGHỆ ĐẠI VIỆT",
+    "buyerMst": "0108245679",
+    "date": "20/11/2026",
+    "sigDate": "20/11/2026",
+    "sigValid": true,
+    "payment": "Chuyển khoản",
+    "vatRate": 10,
+    "items": [
+      {
+        "name": "Cước Internet Leased Line doanh nghiệp T11",
+        "qty": 1,
+        "price": 2200000,
+        "total": 2200000
+      }
+    ],
+    "subtotal": 2200000,
+    "vat": 220000,
+    "total": 2420000,
+    "valid": true,
+    "errorType": null,
+    "explain": "Hợp lệ! MST chi nhánh 13 chữ số (0100109106-001) hoàn toàn đúng quy định."
+  },
+  {
+    "seller": "CÔNG TY CP PHẦN MỀM MISA",
+    "sellerMst": "0101243150",
+    "buyer": "CÔNG TY TNHH CÔNG NGHỆ ĐẠI VIỆT",
+    "buyerMst": "0108245679",
+    "date": "02/12/2026",
+    "sigDate": "02/12/2026",
+    "sigValid": true,
+    "payment": "Chuyển khoản",
+    "vatRate": 8,
+    "items": [
+      {
+        "name": "Gia hạn chữ ký số & phần mềm HĐĐT",
+        "qty": 1,
+        "price": 5000000,
+        "total": 5000000
+      }
+    ],
+    "subtotal": 5000000,
+    "vat": 400000,
+    "total": 5400000,
+    "valid": true,
+    "errorType": null,
+    "explain": "Hợp lệ! Phục vụ trực tiếp hoạt động quản lý doanh nghiệp."
+  },
+  {
+    "seller": "CÔNG TY TNHH NỘI THẤT HÒA PHÁT",
+    "sellerMst": "0100987654",
+    "buyer": "CÔNG TY TNHH CÔNG NGHỆ ĐẠI VIỆT",
+    "buyerMst": "0108245679",
+    "date": "14/11/2026",
+    "sigDate": "14/11/2026",
+    "sigValid": true,
+    "payment": "Tiền mặt",
+    "vatRate": 10,
+    "items": [
+      {
+        "name": "Bàn ghế làm việc nhân viên IT",
+        "qty": 10,
+        "price": 2200000,
+        "total": 22000000
+      }
+    ],
+    "subtotal": 22000000,
+    "vat": 2200000,
+    "total": 24200000,
+    "valid": false,
+    "errorType": "cash20",
+    "explain": "LỖI THANH TOÁN! Hóa đơn ≥ 20 triệu (24,2 triệu) nhưng trả TIỀN MẶT -> Mất quyền khấu trừ VAT và chi phí được trừ!"
+  },
+  {
+    "seller": "CÔNG TY CP BÁN LẺ KỸ THUẬT SỐ FPT",
+    "sellerMst": "0101248141",
+    "buyer": "CÔNG TY TNHH CÔNG NGHỆ ĐẠI VIỆT",
+    "buyerMst": "0108245679",
+    "date": "22/11/2026",
+    "sigDate": "22/11/2026",
+    "sigValid": true,
+    "payment": "Tiền mặt",
+    "vatRate": 10,
+    "items": [
+      {
+        "name": "Laptop lập trình viên dự án AI",
+        "qty": 1,
+        "price": 19000000,
+        "total": 19000000
+      }
+    ],
+    "subtotal": 19000000,
+    "vat": 1900000,
+    "total": 20900000,
+    "valid": false,
+    "errorType": "cash20",
+    "explain": "BẪY KINH ĐIỂN! Tiền hàng 19tr nhưng TỔNG THANH TOÁN gồm VAT là 20.900.000đ (≥ 20tr) -> Bắt buộc chuyển khoản!"
+  },
+  {
+    "seller": "CÔNG TY TNHH THIẾT BỊ HẢI ANH",
+    "sellerMst": "0104455667",
+    "buyer": "CÔNG TY TNHH CÔNG NGHỆ ĐẠI VIỆT",
+    "buyerMst": "0108245679",
+    "date": "11/11/2026",
+    "sigDate": "11/11/2026",
+    "sigValid": true,
+    "payment": "Chuyển khoản",
+    "vatRate": 10,
+    "items": [
+      {
+        "name": "Máy in Laser HP Pro",
+        "qty": 2,
+        "price": 4200000,
+        "total": 8400000
+      },
+      {
+        "name": "Mực in chính hãng",
+        "qty": 4,
+        "price": 450000,
+        "total": 1800000
+      }
+    ],
+    "subtotal": 10200000,
+    "vat": 1200000,
+    "total": 11400000,
+    "valid": false,
+    "errorType": "math",
+    "explain": "SAI TIỀN THUẾ! 10% của 10.200.000đ phải là 1.020.000đ (hóa đơn tính sai thành 1.200.000đ)."
+  },
+  {
+    "seller": "CÔNG TY CP IN ẤN ĐÔNG ĐÔ",
+    "sellerMst": "0106677889",
+    "buyer": "CÔNG TY TNHH CÔNG NGHỆ ĐẠI VIỆT",
+    "buyerMst": "0108245679",
+    "date": "19/11/2026",
+    "sigDate": "19/11/2026",
+    "sigValid": true,
+    "payment": "Tiền mặt",
+    "vatRate": 8,
+    "items": [
+      {
+        "name": "In Catalogue giới thiệu phần mềm",
+        "qty": 500,
+        "price": 12000,
+        "total": 6500000
+      }
+    ],
+    "subtotal": 6500000,
+    "vat": 520000,
+    "total": 7020000,
+    "valid": false,
+    "errorType": "math",
+    "explain": "SAI PHÉP NHÂN! 500 × 12.000đ = 6.000.000đ, hóa đơn ghi khống lên 6.500.000đ."
+  },
+  {
+    "seller": "TỔNG CÔNG TY ĐIỆN LỰC TP HÀ NỘI",
+    "sellerMst": "0100101114",
+    "buyer": "CÔNG TY TNHH CÔNG NGHỆ ĐẠI VIỆT",
+    "buyerMst": "0108245697",
+    "date": "25/11/2026",
+    "sigDate": "25/11/2026",
+    "sigValid": true,
+    "payment": "Chuyển khoản",
+    "vatRate": 10,
+    "items": [
+      {
+        "name": "Tiền điện văn phòng Tầng 12 tháng 11",
+        "qty": 1,
+        "price": 6800000,
+        "total": 6800000
+      }
+    ],
+    "subtotal": 6800000,
+    "vat": 680000,
+    "total": 7480000,
+    "valid": false,
+    "errorType": "mst",
+    "explain": "SAI MST CÔNG TY MÌNH! MST chuẩn là 0108245679, bị đảo 2 số cuối thành 0108245697."
+  },
+  {
+    "seller": "CÔNG TY TNHH VẬN TẢI NHANH 247",
+    "sellerMst": "010778899",
+    "buyer": "CÔNG TY TNHH CÔNG NGHỆ ĐẠI VIỆT",
+    "buyerMst": "0108245679",
+    "date": "16/11/2026",
+    "sigDate": "16/11/2026",
+    "sigValid": true,
+    "payment": "Tiền mặt",
+    "vatRate": 8,
+    "items": [
+      {
+        "name": "Cước chuyển phát hợp đồng",
+        "qty": 1,
+        "price": 1500000,
+        "total": 1500000
+      }
+    ],
+    "subtotal": 1500000,
+    "vat": 120000,
+    "total": 1620000,
+    "valid": false,
+    "errorType": "mst",
+    "explain": "SAI ĐỊNH DẠNG MST! MST người bán chỉ có 9 chữ số (010778899), thiếu 1 chữ số."
+  },
+  {
+    "seller": "CÔNG TY TNHH THỜI TRANG LUXURY PARIS",
+    "sellerMst": "0313344556",
+    "buyer": "CÔNG TY TNHH CÔNG NGHỆ ĐẠI VIỆT",
+    "buyerMst": "0108245679",
+    "date": "20/10/2026",
+    "sigDate": "20/10/2026",
+    "sigValid": true,
+    "payment": "Chuyển khoản",
+    "vatRate": 10,
+    "items": [
+      {
+        "name": "Túi xách da nữ cao cấp (Quà sinh nhật vợ Sếp)",
+        "qty": 1,
+        "price": 16000000,
+        "total": 16000000
+      }
+    ],
+    "subtotal": 16000000,
+    "vat": 1600000,
+    "total": 17600000,
+    "valid": false,
+    "errorType": "personal",
+    "explain": "CHI PHÍ CÁ NHÂN! Quà riêng cho vợ Giám đốc không phục vụ SXKD -> Thuế TNDN loại 100%."
+  },
+  {
+    "seller": "TRƯỜNG QUỐC TẾ SUNSHINE",
+    "sellerMst": "0107123456",
+    "buyer": "CÔNG TY TNHH CÔNG NGHỆ ĐẠI VIỆT",
+    "buyerMst": "0108245679",
+    "date": "04/12/2026",
+    "sigDate": "04/12/2026",
+    "sigValid": true,
+    "payment": "Chuyển khoản",
+    "vatRate": 0,
+    "items": [
+      {
+        "name": "Học phí học kỳ 1 của con trai Giám đốc",
+        "qty": 1,
+        "price": 15000000,
+        "total": 15000000
+      }
+    ],
+    "subtotal": 15000000,
+    "vat": 0,
+    "total": 15000000,
+    "valid": false,
+    "errorType": "personal",
+    "explain": "CHI PHÍ CÁ NHÂN! Học phí con Giám đốc người Việt Nam không được tính vào chi phí doanh nghiệp."
+  },
+  {
+    "seller": "CÔNG TY TNHH ĐIỆN LẠNH BÁCH KHOA",
+    "sellerMst": "0106543210",
+    "buyer": "CÔNG TY TNHH CÔNG NGHỆ ĐẠI VIỆT",
+    "buyerMst": "0108245679",
+    "date": "15/11/2026",
+    "sigDate": "12/11/2026",
+    "sigValid": true,
+    "payment": "Tiền mặt",
+    "vatRate": 8,
+    "items": [
+      {
+        "name": "Vệ sinh bảo dưỡng điều hòa văn phòng",
+        "qty": 6,
+        "price": 300000,
+        "total": 1800000
+      }
+    ],
+    "subtotal": 1800000,
+    "vat": 144000,
+    "total": 1944000,
+    "valid": false,
+    "errorType": "signature",
+    "explain": "LỖI NGÀY KÝ SỐ! Ngày ký (12/11) lại trước Ngày lập hóa đơn (15/11) -> Hóa đơn sai quy định."
+  },
+  {
+    "seller": "CÔNG TY CP BẢO VỆ AN NINH VIỆT",
+    "sellerMst": "0103344551",
+    "buyer": "CÔNG TY TNHH CÔNG NGHỆ ĐẠI VIỆT",
+    "buyerMst": "0108245679",
+    "date": "30/11/2026",
+    "sigDate": "Chưa ký",
+    "sigValid": false,
+    "payment": "Chuyển khoản",
+    "vatRate": 10,
+    "items": [
+      {
+        "name": "Phí dịch vụ bảo vệ văn phòng tháng 11",
+        "qty": 1,
+        "price": 12000000,
+        "total": 12000000
+      }
+    ],
+    "subtotal": 12000000,
+    "vat": 1200000,
+    "total": 13200000,
+    "valid": false,
+    "errorType": "signature",
+    "explain": "THIẾU CHỮ KÝ SỐ! Hóa đơn điện tử chưa được người bán ký số nên chưa có hiệu lực pháp lý."
+  },
+  {
+    "seller": "CÔNG TY TNHH TM MA QUỶ",
+    "sellerMst": "0314998877",
+    "buyer": "CÔNG TY TNHH CÔNG NGHỆ ĐẠI VIỆT",
+    "buyerMst": "0108245679",
+    "date": "10/11/2026",
+    "sigDate": "10/11/2026",
+    "sigValid": true,
+    "payment": "Chuyển khoản",
+    "vatRate": 10,
+    "items": [
+      {
+        "name": "Dịch vụ tư vấn thị trường chung chung",
+        "qty": 1,
+        "price": 18000000,
+        "total": 18000000
+      }
+    ],
+    "subtotal": 18000000,
+    "vat": 1800000,
+    "total": 19800000,
+    "valid": false,
+    "errorType": "blacklist",
+    "explain": "DOANH NGHIỆP BỎ TRỐN! MST 0314998877 đang nằm trong danh sách đen cảnh báo rủi ro của Cơ quan Thuế!"
+  },
+  {
+    "seller": "CÔNG TY CP VẬT TƯ ẢO VIỆT",
+    "sellerMst": "0109554433",
+    "buyer": "CÔNG TY TNHH CÔNG NGHỆ ĐẠI VIỆT",
+    "buyerMst": "0108245679",
+    "date": "01/12/2026",
+    "sigDate": "01/12/2026",
+    "sigValid": true,
+    "payment": "Tiền mặt",
+    "vatRate": 10,
+    "items": [
+      {
+        "name": "Vật tư văn phòng tổng hợp",
+        "qty": 1,
+        "price": 9500000,
+        "total": 9500000
+      }
+    ],
+    "subtotal": 9500000,
+    "vat": 950000,
+    "total": 10450000,
+    "valid": false,
+    "errorType": "blacklist",
+    "explain": "CẢNH BÁO RỦI RO THUẾ! MST 0109554433 đã bỏ địa chỉ kinh doanh theo thông báo cơ quan thuế."
+  }
+]

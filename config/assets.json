@@ -1,0 +1,333 @@
+{
+  "rooms": {
+    "reception": {
+      "src": "assets/rooms/reception.svg"
+    },
+    "accounting": {
+      "src": "assets/rooms/accounting.svg"
+    },
+    "invoices": {
+      "src": "assets/rooms/invoices.svg"
+    },
+    "sales": {
+      "src": "assets/rooms/sales.svg"
+    },
+    "meeting": {
+      "src": "assets/rooms/meeting.svg"
+    },
+    "director": {
+      "src": "assets/rooms/director.svg"
+    },
+    "hr": {
+      "src": "assets/rooms/hr.svg"
+    },
+    "archive": {
+      "src": "assets/rooms/archive.svg"
+    },
+    "warehouse": {
+      "src": "assets/rooms/warehouse.svg"
+    },
+    "tax": {
+      "src": "assets/rooms/tax.svg"
+    },
+    "shop": {
+      "src": "assets/rooms/shop.svg"
+    },
+    "pantry": {
+      "src": "assets/rooms/pantry.svg"
+    }
+  },
+  "characters": {
+    "linh": {
+      "src": "assets/characters/linh.svg"
+    },
+    "linh_north": {
+      "src": "assets/characters/linh_north.svg"
+    },
+    "minh": {
+      "src": "assets/characters/minh.svg"
+    },
+    "minh_north": {
+      "src": "assets/characters/minh_north.svg"
+    },
+    "an": {
+      "src": "assets/characters/an.svg"
+    },
+    "an_north": {
+      "src": "assets/characters/an_north.svg"
+    },
+    "mai": {
+      "src": "assets/characters/mai.svg"
+    },
+    "mai_north": {
+      "src": "assets/characters/mai_north.svg"
+    },
+    "ha": {
+      "src": "assets/characters/ha.svg"
+    },
+    "ha_north": {
+      "src": "assets/characters/ha_north.svg"
+    },
+    "nam": {
+      "src": "assets/characters/nam.svg"
+    },
+    "nam_north": {
+      "src": "assets/characters/nam_north.svg"
+    },
+    "vy": {
+      "src": "assets/characters/vy.svg"
+    },
+    "vy_north": {
+      "src": "assets/characters/vy_north.svg"
+    },
+    "duc": {
+      "src": "assets/characters/duc.svg"
+    },
+    "duc_north": {
+      "src": "assets/characters/duc_north.svg"
+    },
+    "bao": {
+      "src": "assets/characters/bao.svg"
+    },
+    "bao_north": {
+      "src": "assets/characters/bao_north.svg"
+    },
+    "lan": {
+      "src": "assets/characters/lan.svg"
+    },
+    "lan_north": {
+      "src": "assets/characters/lan_north.svg"
+    },
+    "son": {
+      "src": "assets/characters/son.svg"
+    },
+    "son_north": {
+      "src": "assets/characters/son_north.svg"
+    },
+    "nhi": {
+      "src": "assets/characters/nhi.svg"
+    },
+    "nhi_north": {
+      "src": "assets/characters/nhi_north.svg"
+    }
+  },
+  "furniture": {
+    "desk": {
+      "src": "assets/furniture/desk.svg",
+      "width": 144,
+      "height": 124,
+      "anchorX": 72,
+      "anchorY": 97
+    },
+    "desk_north": {
+      "src": "assets/furniture/desk_north.svg",
+      "width": 144,
+      "height": 124,
+      "anchorX": 72,
+      "anchorY": 97
+    },
+    "table": {
+      "src": "assets/furniture/table.svg",
+      "width": 172,
+      "height": 118,
+      "anchorX": 86,
+      "anchorY": 82
+    },
+    "plant": {
+      "src": "assets/furniture/plant.svg",
+      "width": 68,
+      "height": 104,
+      "anchorX": 34,
+      "anchorY": 85
+    },
+    "coffee": {
+      "src": "assets/furniture/coffee.svg",
+      "width": 144,
+      "height": 124,
+      "anchorX": 72,
+      "anchorY": 97
+    },
+    "coffee_north": {
+      "src": "assets/furniture/coffee_north.svg",
+      "width": 144,
+      "height": 124,
+      "anchorX": 72,
+      "anchorY": 97
+    },
+    "printer": {
+      "src": "assets/furniture/printer.svg",
+      "width": 144,
+      "height": 124,
+      "anchorX": 72,
+      "anchorY": 97
+    },
+    "printer_north": {
+      "src": "assets/furniture/printer_north.svg",
+      "width": 144,
+      "height": 124,
+      "anchorX": 72,
+      "anchorY": 97
+    },
+    "cabinet": {
+      "src": "assets/furniture/cabinet.svg",
+      "width": 144,
+      "height": 124,
+      "anchorX": 72,
+      "anchorY": 97
+    },
+    "cabinet_north": {
+      "src": "assets/furniture/cabinet_north.svg",
+      "width": 144,
+      "height": 124,
+      "anchorX": 72,
+      "anchorY": 97
+    },
+    "sofa": {
+      "src": "assets/furniture/sofa.svg",
+      "width": 144,
+      "height": 124,
+      "anchorX": 72,
+      "anchorY": 97
+    },
+    "sofa_north": {
+      "src": "assets/furniture/sofa_north.svg",
+      "width": 144,
+      "height": 124,
+      "anchorX": 72,
+      "anchorY": 97
+    },
+    "board": {
+      "src": "assets/furniture/board.svg",
+      "width": 144,
+      "height": 124,
+      "anchorX": 72,
+      "anchorY": 97
+    },
+    "board_north": {
+      "src": "assets/furniture/board_north.svg",
+      "width": 144,
+      "height": 124,
+      "anchorX": 72,
+      "anchorY": 97
+    },
+    "crate": {
+      "src": "assets/furniture/crate.svg",
+      "width": 144,
+      "height": 124,
+      "anchorX": 72,
+      "anchorY": 97
+    },
+    "shelf": {
+      "src": "assets/furniture/shelf.svg",
+      "width": 144,
+      "height": 124,
+      "anchorX": 72,
+      "anchorY": 97
+    },
+    "counter": {
+      "src": "assets/furniture/counter.svg",
+      "width": 206,
+      "height": 151,
+      "anchorX": 103,
+      "anchorY": 110
+    },
+    "counter_north": {
+      "src": "assets/furniture/counter_north.svg",
+      "width": 206,
+      "height": 151,
+      "anchorX": 103,
+      "anchorY": 110
+    },
+    "kiosk": {
+      "src": "assets/furniture/kiosk.svg",
+      "width": 84,
+      "height": 116,
+      "anchorX": 42,
+      "anchorY": 95
+    },
+    "scanner": {
+      "src": "assets/furniture/scanner.svg",
+      "width": 144,
+      "height": 124,
+      "anchorX": 72,
+      "anchorY": 97
+    },
+    "conference": {
+      "src": "assets/furniture/conference.svg",
+      "width": 240,
+      "height": 159,
+      "anchorX": 120,
+      "anchorY": 105
+    },
+    "chair": {
+      "src": "assets/furniture/chair.svg",
+      "width": 84,
+      "height": 100,
+      "anchorX": 42,
+      "anchorY": 79
+    },
+    "executive": {
+      "src": "assets/furniture/executive.svg",
+      "width": 178,
+      "height": 140,
+      "anchorX": 89,
+      "anchorY": 105
+    },
+    "executive_north": {
+      "src": "assets/furniture/executive_north.svg",
+      "width": 178,
+      "height": 141,
+      "anchorX": 89,
+      "anchorY": 105
+    },
+    "roundtable": {
+      "src": "assets/furniture/roundtable.svg",
+      "width": 116,
+      "height": 106,
+      "anchorX": 58,
+      "anchorY": 84
+    },
+    "game_table": {
+      "src": "assets/furniture/game_table.svg",
+      "width": 116,
+      "height": 106,
+      "anchorX": 58,
+      "anchorY": 84
+    },
+    "pallet": {
+      "src": "assets/furniture/pallet.svg",
+      "width": 150,
+      "height": 126,
+      "anchorX": 75,
+      "anchorY": 92
+    },
+    "display": {
+      "src": "assets/furniture/display.svg",
+      "width": 144,
+      "height": 124,
+      "anchorX": 72,
+      "anchorY": 97
+    },
+    "display_north": {
+      "src": "assets/furniture/display_north.svg",
+      "width": 144,
+      "height": 124,
+      "anchorX": 72,
+      "anchorY": 97
+    },
+    "fridge": {
+      "src": "assets/furniture/fridge.svg",
+      "width": 88,
+      "height": 127,
+      "anchorX": 44,
+      "anchorY": 103
+    },
+    "fridge_north": {
+      "src": "assets/furniture/fridge_north.svg",
+      "width": 88,
+      "height": 127,
+      "anchorX": 44,
+      "anchorY": 103
+    }
+  }
+}

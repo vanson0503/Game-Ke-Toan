@@ -1,0 +1,6 @@
+.multiplayer-panel h3 {margin:12px 0 5px;font-size:14px}
+.multiplayer-panel ol {margin:4px 0;padding-left:24px;max-height:140px;overflow:auto;font-size:13px}
+#multi-chat {height:130px;overflow:auto;background:#18343a;border:1px solid #42616a;border-radius:8px;padding:7px;overflow-wrap:anywhere}
+#multi-chat p {margin:3px 0;font-size:13px}
+#multi-form {display:flex;gap:6px;margin-top:7px}
+#multi-text {min-width:0;flex:1;padding:7px;border-radius:6px;border:1px solid #526d72}

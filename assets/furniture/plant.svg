@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="68" height="104" viewBox="-6 -6 68 104"><defs><linearGradient id="pot" x2="1" y2="1"><stop stop-color="#d69b72"/><stop offset="1" stop-color="#845944"/></linearGradient>
+        <linearGradient id="leaf" x2="1" y2="1"><stop stop-color="#8db87d"/><stop offset="1" stop-color="#38765c"/></linearGradient></defs>
+        <ellipse cx="28" cy="79" rx="22" ry="6" fill="#263d3a" opacity=".22"/>
+        <path d="M12 58 L17 76 Q28 83 39 76 L44 58Z" fill="url(#pot)" stroke="#795b49"/>
+        <ellipse cx="28" cy="58" rx="16" ry="6" fill="#dca47c"/><ellipse cx="28" cy="58" rx="12" ry="4" fill="#594738"/>
+        <path d="M28 58 V23 M28 53 L14 34 M28 45 L43 27" fill="none" stroke="#52754e" stroke-width="2.5"/>
+        <g fill="url(#leaf)" stroke="#477558" stroke-width=".6">
+        <path d="M28 40 Q10 29 20 7 Q35 15 28 40Z"/><path d="M29 44 Q30 19 48 16 Q48 36 29 44Z"/>
+        <path d="M25 50 Q6 47 5 27 Q23 27 25 50Z"/><path d="M29 54 Q34 37 50 38 Q47 53 29 54Z"/></g>
+        <path d="M21 15 l7 23 M43 22 L30 42 M10 33 l14 15 M45 41 l-15 11" fill="none" stroke="#b9d19a" stroke-width=".8"/>
+        <path d="M19 64 l3 10" stroke="#edbe91" opacity=".65" stroke-width="2"/></svg>

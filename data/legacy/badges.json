@@ -1,0 +1,62 @@
+[
+  {
+    "id": "first_invoice",
+    "icon": "🧾",
+    "name": "Khởi đầu sạch sẽ",
+    "desc": "Kiểm tra đúng 5 tờ hóa đơn đầu tiên."
+  },
+  {
+    "id": "eagle_eye",
+    "icon": "🦅",
+    "name": "Mắt thần soi hóa đơn",
+    "desc": "Đạt Combo 5 hóa đơn đúng liên tiếp."
+  },
+  {
+    "id": "mst_master",
+    "icon": "🔢",
+    "name": "Khắc tinh sai MST",
+    "desc": "Bắt trúng 3 hóa đơn ghi sai Mã số thuế."
+  },
+  {
+    "id": "journal_novice",
+    "icon": "📒",
+    "name": "Nhập môn TT200",
+    "desc": "Định khoản đúng 10 nghiệp vụ."
+  },
+  {
+    "id": "debit_god",
+    "icon": "⚡",
+    "name": "Thánh Nợ Có",
+    "desc": "Định khoản đúng 30 nghiệp vụ."
+  },
+  {
+    "id": "survivor",
+    "icon": "🏆",
+    "name": "Sống sót mùa BCTC",
+    "desc": "Vượt qua đủ 12 tháng cùng Sếp Hoàng."
+  },
+  {
+    "id": "streak_10",
+    "icon": "🔥",
+    "name": "Chuỗi 10 bất bại",
+    "desc": "Đạt kỷ lục Streak 10 câu đúng liên tiếp."
+  },
+  {
+    "id": "shopaholic",
+    "icon": "🛒",
+    "name": "Góc làm việc Xịn",
+    "desc": "Sở hữu ít nhất 2 trang bị trên bàn 2.5D."
+  },
+  {
+    "id": "chief_rank",
+    "icon": "👔",
+    "name": "Tân Kế toán trưởng",
+    "desc": "Đạt cấp bậc Kế toán trưởng (2.000 XP)."
+  },
+  {
+    "id": "cfo_rank",
+    "icon": "👑",
+    "name": "Đỉnh cao CFO",
+    "desc": "Đạt cấp bậc Giám đốc Tài chính (3.500 XP)."
+  }
+]

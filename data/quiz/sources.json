@@ -1,0 +1,74 @@
+{
+  "cf": {
+    "title": "Khung khái niệm IFRS",
+    "url": "https://www.ifrs.org/issued-standards/list-of-standards/conceptual-framework/"
+  },
+  "inv": {
+    "title": "IAS 2 – Hàng tồn kho",
+    "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-2-inventories/"
+  },
+  "cash": {
+    "title": "IAS 7 – Lưu chuyển tiền tệ",
+    "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-7-statement-of-cash-flows/"
+  },
+  "ppe": {
+    "title": "IAS 16 – Tài sản cố định hữu hình",
+    "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-16-property-plant-and-equipment/"
+  },
+  "prov": {
+    "title": "IAS 37 – Dự phòng và nghĩa vụ tiềm tàng",
+    "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-37-provisions-contingent-liabilities-and-contingent-assets/"
+  },
+  "rev": {
+    "title": "IFRS 15 – Doanh thu hợp đồng khách hàng",
+    "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-15-revenue-from-contracts-with-customers/"
+  },
+  "events": {
+    "title": "IAS 10 – Sự kiện sau kỳ báo cáo",
+    "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-10-events-after-the-reporting-period/"
+  },
+  "policy": {
+    "title": "IAS 8 – Chính sách, ước tính và sai sót",
+    "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-8-basis-of-preparation-of-financial-statements/"
+  },
+  "imp": {
+    "title": "IAS 36 – Suy giảm giá trị tài sản",
+    "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-36-impairment-of-assets/"
+  },
+  "int": {
+    "title": "IAS 38 – Tài sản vô hình",
+    "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-38-intangible-assets/"
+  },
+  "fx": {
+    "title": "IAS 21 – Tỷ giá",
+    "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-21-the-effects-of-changes-in-foreign-exchange-rates/"
+  },
+  "lease": {
+    "title": "IFRS 16 – Thuê tài sản",
+    "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-16-leases/"
+  },
+  "tax": {
+    "title": "IAS 12 – Thuế thu nhập",
+    "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-12-income-taxes/"
+  },
+  "eps": {
+    "title": "IAS 33 – Lãi trên cổ phiếu",
+    "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-33-earnings-per-share/"
+  },
+  "eth": {
+    "title": "Bộ quy tắc đạo đức IESBA",
+    "url": "https://www.ethicsboard.org/iesba-code"
+  },
+  "vn": {
+    "title": "Luật Kế toán 88/2015/QH13",
+    "url": "https://vanban.chinhphu.vn/?docid=183198&lang=vi&pageid=27160"
+  },
+  "mof": {
+    "title": "Bộ Tài chính giới thiệu Thông tư 99/2025/TT-BTC",
+    "url": "https://www.mof.gov.vn/tin-tuc-tai-chinh/tin-chinh-sach-tai-chinh/quy-dinh-moi-ve-che-do-ke-toan-doanh-nghiep"
+  },
+  "math": {
+    "title": "Phép tính theo giả định nêu trong đề",
+    "url": ""
+  }
+}

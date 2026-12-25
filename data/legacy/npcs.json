@@ -1,0 +1,129 @@
+[
+  {
+    "id": "npc_linh",
+    "name": "Em Linh",
+    "role": "Lễ Tân Hành Chính",
+    "x": 280,
+    "y": 315,
+    "patrolRadius": 35,
+    "shirtColor": "#EC4899",
+    "hairColor": "#1E293B",
+    "skinColor": "#FDE68A",
+    "glasses": false,
+    "questIcon": "🧾",
+    "ambientLines": [
+      "Shipper vừa giao cả xấp hóa đơn đỏ nè anh/chị ơi!",
+      "Có hóa đơn tiếp khách 24 triệu trả tiền mặt nghi lắm...",
+      "Nhớ soi kỹ Mã số thuế công ty mình nha!"
+    ],
+    "greeting": "Anh/chị Kế toán ơi! Sáng nay đối tác gửi tới một tập Hóa đơn GTGT điện tử chờ duyệt thanh toán. Nhờ anh/chị soi giúp em xem tờ nào hợp lệ, tờ nào phải trả hồ sơ nhé!",
+    "actionType": "invoice",
+    "actionLabel": "🔍 Nhận tập Hóa đơn & Bắt đầu Soi"
+  },
+  {
+    "id": "npc_lan",
+    "name": "Bà Lan",
+    "role": "Trưởng Đoàn Kiểm Tra Thuế",
+    "x": 205,
+    "y": 465,
+    "patrolRadius": 20,
+    "shirtColor": "#475569",
+    "hairColor": "#334155",
+    "skinColor": "#FEF3C7",
+    "glasses": true,
+    "questIcon": "⚖️",
+    "ambientLines": [
+      "Đề nghị đơn vị xuất trình sổ cái TK 3331 và 821!",
+      "Chi phí phạt hành chính nhớ loại khỏi chi phí tính thuế!",
+      "Hạch toán chuẩn Thông tư 200 thì không sợ gì cả."
+    ],
+    "greeting": "Chào đồng chí Kế toán! Đoàn kiểm tra muốn sát hạch nhanh các nghiệp vụ nâng cao về Khấu trừ thuế GTGT, Thuế TNDN và Kết chuyển 911 cuối kỳ. Đồng chí sẵn sàng chưa?",
+    "actionType": "journal_tax",
+    "actionLabel": "⚡ Giải trình Định khoản Nâng cao"
+  },
+  {
+    "id": "npc_hoang",
+    "name": "Sếp Hoàng",
+    "role": "Tổng Giám Đốc (CEO)",
+    "x": 1420,
+    "y": 330,
+    "patrolRadius": 40,
+    "shirtColor": "#1E293B",
+    "tieColor": "#DC2626",
+    "hairColor": "#0F172A",
+    "skinColor": "#FDE68A",
+    "glasses": false,
+    "questIcon": "👔",
+    "ambientLines": [
+      "Dòng tiền quý này thế nào rồi Kế toán trưởng?",
+      "Làm sao vừa tối ưu thuế vừa đúng luật nhé!",
+      "Khách VIP đang hối xuất hóa đơn kìa..."
+    ],
+    "greeting": "Vào đây em! Năm tài chính mới đầy biến động, anh cần em chèo lái cân bằng giữa Dòng tiền, Luật Thuế, Lòng tin cổ đông và Tinh thần anh em qua 12 tháng quyết toán!",
+    "actionType": "survival",
+    "actionLabel": "🔥 Điều hành 12 Tháng Quyết Toán"
+  },
+  {
+    "id": "npc_tuan",
+    "name": "Anh Tuấn",
+    "role": "Trưởng Phòng Sales",
+    "x": 740,
+    "y": 830,
+    "patrolRadius": 55,
+    "shirtColor": "#2563EB",
+    "hairColor": "#27272A",
+    "skinColor": "#FED7AA",
+    "glasses": false,
+    "questIcon": "💼",
+    "ambientLines": [
+      "Duyệt tạm ứng đi công tác cho anh với!",
+      "Khách vừa chuyển khoản 200 triệu tiền hàng rồi nhé!",
+      "Hóa đơn mua túi tặng vợ sếp sao lại bị loại nhỉ?"
+    ],
+    "greeting": "Cứu anh với Kế toán ơi! Phòng Sales vừa phát sinh hàng loạt nghiệp vụ bán hàng, thu công nợ 131, tạm ứng 141 và chiết khấu. Em định khoản chuẩn TT200 giúp anh nhé!",
+    "actionType": "journal_sales",
+    "actionLabel": "📒 Định khoản nghiệp vụ Kinh doanh"
+  },
+  {
+    "id": "npc_hung",
+    "name": "Bác Hùng",
+    "role": "Thủ Kho Vật Tư",
+    "x": 1310,
+    "y": 840,
+    "patrolRadius": 45,
+    "shirtColor": "#EA580C",
+    "hairColor": "#52525B",
+    "skinColor": "#FDBA74",
+    "glasses": false,
+    "questIcon": "📦",
+    "ambientLines": [
+      "Nhập kho 100 triệu hàng hóa chưa trả tiền nhà cung cấp!",
+      "Cuối tháng chạy deadline khóa sổ tồn kho căng quá!",
+      "Xe tải công ty vừa trích khấu hao tháng này chưa?"
+    ],
+    "greeting": "Sát giờ khóa sổ kho cuối tháng rồi cháu ơi! Vào phụ bác chạy Deadline 90 giây định khoản thần tốc toàn bộ phiếu Nhập kho, Xuất giá vốn và Khấu hao TSCĐ nhé!",
+    "actionType": "journal_blitz",
+    "actionLabel": "⏱️ Chạy Deadline Định Khoản 90s"
+  },
+  {
+    "id": "npc_mai",
+    "name": "Chị Mai",
+    "role": "Trưởng Phòng Nhân Sự",
+    "x": 300,
+    "y": 800,
+    "patrolRadius": 35,
+    "shirtColor": "#0D9488",
+    "hairColor": "#3F3F46",
+    "skinColor": "#FDE68A",
+    "glasses": true,
+    "questIcon": "☕",
+    "ambientLines": [
+      "Lương tháng này nhớ trích đủ BHXH 3383 và TNCN 3335 nhé!",
+      "Mệt thì ghé máy pha cà phê nghỉ tay chút đi em!",
+      "Đủ Xu KPI nhớ sắm máy tính Casio xịn nhé!"
+    ],
+    "greeting": "Làm kế toán vất vả rồi! Em nhớ cân đối bảng lương, trích BHXH - Thuế TNCN chuẩn chỉnh nha. Tiện thể xem qua Cửa hàng Văn phòng để nâng cấp bàn làm việc của mình nhé!",
+    "actionType": "shop",
+    "actionLabel": "🛒 Mở Cửa Hàng Nâng Cấp Bàn Làm Việc"
+  }
+]

@@ -1,0 +1,66 @@
+{
+  "play_slide": {
+    "src": "assets/playground/sprites/play_slide.png",
+    "width": 273,
+    "height": 227,
+    "anchorX": 133,
+    "anchorY": 189,
+    "kind": "point"
+  },
+  "play_swing": {
+    "src": "assets/playground/sprites/play_swing.png",
+    "width": 250,
+    "height": 205,
+    "anchorX": 125,
+    "anchorY": 142,
+    "kind": "point"
+  },
+  "play_seesaw": {
+    "src": "assets/playground/sprites/play_seesaw.png",
+    "width": 148,
+    "height": 102,
+    "anchorX": 75,
+    "anchorY": 67,
+    "kind": "point"
+  },
+  "play_sandbox": {
+    "src": "assets/playground/sprites/play_sandbox.png",
+    "width": 260,
+    "height": 155,
+    "anchorX": 130,
+    "anchorY": 90,
+    "kind": "point"
+  },
+  "play_roundabout": {
+    "src": "assets/playground/sprites/play_roundabout.png",
+    "width": 164,
+    "height": 111,
+    "anchorX": 82,
+    "anchorY": 67,
+    "kind": "point"
+  },
+  "play_climbing": {
+    "src": "assets/playground/sprites/play_climbing.png",
+    "width": 186,
+    "height": 142,
+    "anchorX": 93,
+    "anchorY": 94,
+    "kind": "point"
+  },
+  "play_picnic": {
+    "src": "assets/playground/sprites/play_picnic.png",
+    "width": 184,
+    "height": 110,
+    "anchorX": 92,
+    "anchorY": 75,
+    "kind": "point"
+  },
+  "play_pavilion": {
+    "src": "assets/playground/sprites/play_pavilion.png",
+    "width": 338,
+    "height": 268,
+    "anchorX": 169,
+    "anchorY": 189,
+    "kind": "point"
+  }
+}

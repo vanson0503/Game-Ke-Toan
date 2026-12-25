@@ -1,0 +1,103 @@
+"""Generate the office wings, furnishings and staff from the floor plan below."""
+from pathlib import Path
+import json
+
+ROOT = Path(__file__).resolve().parents[1]
+
+# The two wings flank the central hall. Room order remains stable for saved data.
+ROOMS = [
+    ('reception','Sảnh lễ tân','quests',26,1,'#d8c5a2','#c3ae8b','#a6bbb9'),
+    ('accounting','Kế toán tổng hợp','journal',1,21,'#a9c9c4','#95b8b2','#82a8a4'),
+    ('invoices','Trung tâm hóa đơn','invoice',26,21,'#d8bdac','#c4a996','#b59786'),
+    ('sales','Phòng kinh doanh','invoice',1,11,'#b3c8de','#9fb7cf','#879fb9'),
+    ('meeting','Phòng họp','survival',1,1,'#b8b9d5','#a7a8c7','#999cba'),
+    ('director','Phòng giám đốc','survival',1,51,'#d2bd91','#bda77d','#aa956e'),
+    ('hr','Phòng nhân sự','rest',26,11,'#c5cbb0','#b2bc9e','#9ba787'),
+    ('archive','Kho chứng từ','journal',26,31,'#c8bdab','#b5aa98','#a39786'),
+    ('warehouse','Kho vật tư','invoice',1,41,'#b5c5be','#a1b3aa','#8b9e97'),
+    ('tax','Phòng quyết toán','survival',1,31,'#c0b4d2','#ac9fc0','#988ab0'),
+    ('shop','Cửa hàng KPI','shop',26,41,'#d6c49c','#c2b087','#aa986f'),
+    ('pantry','Pantry thư giãn','rest',26,51,'#d9b69c','#c8a58c','#bd9d88'),
+]
+STAFF = [
+    ('minh','Minh','Lễ tân','Chào mừng bạn! Bảng nhiệm vụ ở quầy lễ tân.',8.5,2.2,False),
+    ('linh','Linh','Kế toán viên','Hãy đối chiếu tài khoản Nợ và Có của nghiệp vụ.',10.2,4.5,True),
+    ('ha','Hà','Chuyên viên hóa đơn','Máy quét sẵn sàng kiểm tra hóa đơn.',10.3,4.2,True),
+    ('son','Sơn','Quản lý kinh doanh','Khách hàng đang đợi phản hồi về chứng từ.',9.4,4.6,False),
+    ('an','An','Trưởng nhóm','Cả nhóm đang chuẩn bị cho cuộc họp.',12.1,4.7,True),
+    ('nam','Nam','Giám đốc','Mỗi quyết định đều ảnh hưởng đến công ty.',7.9,4.8,False),
+    ('mai','Mai','Chuyên viên nhân sự','Nghỉ một chút sẽ giúp bạn hồi năng lượng.',12.6,4.5,True),
+    ('bao','Bảo','Kế toán kho','Hồ sơ được phân loại theo từng nghiệp vụ.',9.1,4.7,False),
+    ('duc','Đức','Thủ kho','Đối chiếu số lượng và thành tiền trước khi duyệt.',10.5,4.6,False),
+    ('lan','Lan','Phụ trách thuế','Mùa quyết toán cần sự cẩn thận.',7.6,4.7,False),
+    ('vy','Vy','Quản lý KPI','Xu KPI có thể đổi lấy trang bị hỗ trợ.',8.2,2.1,False),
+    ('nhi','Nhi','Nhân viên văn phòng','Cà phê ở đây luôn sẵn sàng.',9.1,4.9,False),
+]
+# Asset, relative x/y, footprint width/depth, interaction enabled.
+LAYOUTS = {
+    'reception': [('counter',5.7,3.5,5.4,1.1,True),('sofa',1.2,2.2,2.5,1.2,False),
+                  ('roundtable',2.1,4.4,1.6,1.3,False),('kiosk',12.7,1.5,1.3,1,True),
+                  ('plant',1,5.6,1,1,False),('plant',15,4.9,1,1,False)],
+    'accounting': [('desk',1.5,1.4,2.4,1.2,True),('desk',5.2,1.4,2.4,1.2,True),
+                   ('desk',9,1.4,2.4,1.2,True),('desk',12.8,1.4,2.4,1.2,True),
+                   ('printer',1.2,4.5,1.8,1,False),('cabinet',13.5,4.5,2,1,False),('plant',4,5.5,1,1,False),
+                   *[('chair',x,2.7,1,1,False) for x in (2.2,5.9,9.7,13.5)]],
+    'invoices': [('scanner',1.3,1.4,2.1,1.2,True),('desk',5.3,1.4,2.4,1.2,True),
+                 ('desk',9.3,1.4,2.4,1.2,True),('printer',13.1,1.4,2,1.2,True),
+                 ('cabinet',1.3,4.6,2,1,False),('shelf',13.3,4.6,2,1,False),
+                 ('chair',6,2.7,1,1,False),('chair',10,2.7,1,1,False)],
+    'sales': [('desk',1.4,1.4,2.5,1.2,True),('roundtable',6.2,2,2.4,1.8,True),
+              ('board',12.5,1.2,2.5,1,True),('chair',5.1,2.4,1,1,False),
+              ('chair',8.8,2.4,1,1,False),('plant',1.1,5.4,1,1,False),('cabinet',13.2,4.7,2,1,False)],
+    'meeting': [('conference',5,1.9,6,2.5,True),('chair',4,2.6,1,1,False),('chair',11.2,2.6,1,1,False),
+                ('board',1.1,1.2,2.5,1,True),('cabinet',13.5,1.3,2,1,False),('plant',1.2,5.5,1,1,False),
+                *[('chair',x,y,1,1,False) for x in (5.5,7.5,9.5) for y in (.8,4.6)]],
+    'director': [('executive',6.1,2.3,3.6,1.5,True),('sofa',1.2,3.4,2.7,1.2,False),
+                 ('roundtable',4.1,3.8,1.7,1.3,False),('cabinet',12.5,1.3,2.2,1,False),('plant',15,5.2,1,1,False),
+                 ('chair',7.4,1.15,1,1,False)],
+    'hr': [('sofa',1.3,2,2.8,1.2,True),('roundtable',6,2,2.4,1.7,True),('desk',11.5,1.4,2.6,1.2,True),
+           ('cabinet',1.3,5,2,1,False),('plant',15.1,5.2,1,1,False),('chair',12.1,2.7,1,1,False)],
+    'archive': [('shelf',1.3,1.3,2.1,1,True),('shelf',4.3,1.3,2.1,1,True),('shelf',7.3,1.3,2.1,1,True),
+                ('shelf',10.3,1.3,2.1,1,True),('shelf',13.3,1.3,2.1,1,True),('crate',1.4,4.9,2,1,False),
+                ('desk',8,3,2.4,1.2,True),('chair',8.7,4.3,1,1,False)],
+    'warehouse': [('pallet',1.3,1.3,2.7,1.6,True),('pallet',5.3,1.3,2.7,1.6,True),
+                   ('crate',9.3,1.3,2,1.2,True),('shelf',13.3,1.3,2.2,1,False),('crate',1.4,4.7,2,1.2,False)],
+    'tax': [('board',1.4,1.2,2.6,1,True),('executive',5.8,2,3.6,1.5,True),
+             ('cabinet',12.8,1.3,2.1,1,False),('printer',1.4,4.8,2,1,False),('plant',15.1,5.2,1,1,False),
+             ('chair',7.1,1,1,1,False)],
+    'shop': [('display',1.3,3.4,2.5,1.2,True),('counter',5.5,3.4,4.5,1.2,True),
+              ('display',11.8,3.4,2.5,1.2,True),('crate',1.4,1.2,2,1,False),('plant',15.2,1.3,1,1,False)],
+    'pantry': [('fridge',1.3,1.3,1.4,1.2,True),('coffee',3.4,1.3,2.2,1.2,True),
+                ('game_table',10.5,2,2.5,1.8,True),('sofa',5.8,3.8,2.8,1.2,False),
+                ('chair',9.4,2.4,1,1,False),('chair',13.4,2.4,1,1,False),('plant',15.2,5.2,1,1,False)],
+}
+
+
+def write(name,data):
+    (ROOT/'config'/f'{name}.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+
+
+if __name__=='__main__':
+    rooms=[];furniture=[];characters=[]
+    for (rid,name,activity,x,y,floor,line,wall),staff in zip(ROOMS,STAFF):
+        north=y>=31
+        rooms.append(dict(id=rid,name=name,x=x,y=y,w=17,h=7,activity=activity,
+                          door=dict(side='north' if north else 'south',offset=7,size=3),floor=floor,line=line,wall=wall))
+        for n,(asset,dx,dy,w,h,interactive) in enumerate(LAYOUTS[rid]):
+            item=dict(id=f'{rid}-{n}',asset=asset,x=x+dx,y=y+(7-dy-h if north else dy),w=w,h=h)
+            if north or (rid in ('accounting','invoices','sales') and asset=='desk'):item['facing']='north'
+            if interactive:item['interaction']='game' if asset=='game_table' else activity
+            furniture.append(item)
+        cid,cname,role,dialogue,dx,dy,playable=staff
+        working_north=rid in ('accounting','invoices','sales','hr','archive')
+        if working_north:dy=4.3
+        if rid=='archive':dy=5.65
+        characters.append(dict(id=cid,name=cname,role=role,asset=cid,x=x+dx,y=y+(6.2 if north else dy),
+                               dialogue=dialogue,activity=activity,playable=True,
+                               facing='north' if north or working_north else 'south',stationary=rid=='reception' or north))
+    # Keep the central circulation hall clear. Seating belongs in reception and HR.
+    write('world',dict(width=104,height=60,spawn=dict(x=35.5,y=9.5),rooms=rooms,
+                       officeZones=[dict(name='Tiếp khách',x=22,y=5),dict(name='Nghiệp vụ kế toán',x=22,y=25),
+                                    dict(name='Hậu cần',x=22,y=45),dict(name='Khu nội bộ',x=22,y=55)]))
+    write('furniture',furniture)
+    write('characters',characters)

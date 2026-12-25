@@ -1,0 +1,186 @@
+{
+  "tet_mai": {
+    "src": "assets/tet/tet_mai.png",
+    "width": 127,
+    "height": 174,
+    "anchorX": 66,
+    "anchorY": 150,
+    "kind": "point"
+  },
+  "tet_dao": {
+    "src": "assets/tet/tet_dao.png",
+    "width": 127,
+    "height": 174,
+    "anchorX": 66,
+    "anchorY": 150,
+    "kind": "point"
+  },
+  "tet_kumquat": {
+    "src": "assets/tet/tet_kumquat.png",
+    "width": 126,
+    "height": 173,
+    "anchorX": 66,
+    "anchorY": 149,
+    "kind": "point"
+  },
+  "tet_gate": {
+    "src": "assets/tet/tet_gate.png",
+    "width": 203,
+    "height": 240,
+    "anchorX": 103,
+    "anchorY": 197,
+    "kind": "point"
+  },
+  "tet_lantern": {
+    "src": "assets/tet/tet_lantern.png",
+    "width": 45,
+    "height": 116,
+    "anchorX": 26,
+    "anchorY": 106,
+    "kind": "point"
+  },
+  "tet_table": {
+    "src": "assets/tet/tet_table.png",
+    "width": 93,
+    "height": 77,
+    "anchorX": 46,
+    "anchorY": 58,
+    "kind": "point"
+  },
+  "park_fountain": {
+    "src": "assets/tet/park_fountain.png",
+    "width": 111,
+    "height": 113,
+    "anchorX": 55,
+    "anchorY": 85,
+    "kind": "point"
+  },
+  "park_fence_x": {
+    "src": "assets/tet/park_fence_x.png",
+    "width": 70,
+    "height": 102,
+    "anchorX": 7,
+    "anchorY": 68,
+    "kind": "point"
+  },
+  "park_fence_y": {
+    "src": "assets/tet/park_fence_y.png",
+    "width": 70,
+    "height": 102,
+    "anchorX": 62,
+    "anchorY": 68,
+    "kind": "point"
+  },
+  "park_tree": {
+    "src": "assets/tet/park_tree.png",
+    "width": 117,
+    "height": 134,
+    "anchorX": 58,
+    "anchorY": 121,
+    "kind": "point"
+  },
+  "park_tree_warm": {
+    "src": "assets/tet/park_tree_warm.png",
+    "width": 117,
+    "height": 134,
+    "anchorX": 58,
+    "anchorY": 121,
+    "kind": "point"
+  },
+  "garden_lawn": {
+    "src": "assets/tet/garden_lawn.png",
+    "width": 121,
+    "height": 61,
+    "anchorX": 60,
+    "anchorY": 0,
+    "kind": "point"
+  },
+  "garden_path": {
+    "src": "assets/tet/garden_path.png",
+    "width": 121,
+    "height": 61,
+    "anchorX": 60,
+    "anchorY": 0,
+    "kind": "point"
+  },
+  "garden_plaza": {
+    "src": "assets/tet/garden_plaza.png",
+    "width": 121,
+    "height": 61,
+    "anchorX": 60,
+    "anchorY": 0,
+    "kind": "point"
+  },
+  "garden_rubber_blue": {
+    "src": "assets/tet/garden_rubber_blue.png",
+    "width": 121,
+    "height": 61,
+    "anchorX": 60,
+    "anchorY": 0,
+    "kind": "point"
+  },
+  "garden_rubber_coral": {
+    "src": "assets/tet/garden_rubber_coral.png",
+    "width": 121,
+    "height": 61,
+    "anchorX": 60,
+    "anchorY": 0,
+    "kind": "point"
+  },
+  "yard_bollard": {
+    "src": "assets/tet/yard_bollard.png",
+    "width": 29,
+    "height": 46,
+    "anchorX": 14,
+    "anchorY": 38,
+    "kind": "point"
+  },
+  "yard_bin": {
+    "src": "assets/tet/yard_bin.png",
+    "width": 41,
+    "height": 56,
+    "anchorX": 20,
+    "anchorY": 45,
+    "kind": "point"
+  },
+  "yard_bike_rack": {
+    "src": "assets/tet/yard_bike_rack.png",
+    "width": 107,
+    "height": 77,
+    "anchorX": 53,
+    "anchorY": 49,
+    "kind": "point"
+  },
+  "fixture_coffee": {
+    "src": "assets/tet/fixture_coffee.png",
+    "width": 127,
+    "height": 110,
+    "anchorX": 63,
+    "anchorY": 79,
+    "kind": "point"
+  },
+  "fixture_fridge": {
+    "src": "assets/tet/fixture_fridge.png",
+    "width": 81,
+    "height": 109,
+    "anchorX": 40,
+    "anchorY": 88,
+    "kind": "point"
+  },
+  "fixture_game": {
+    "src": "assets/tet/fixture_game.png",
+    "width": 169,
+    "height": 114,
+    "anchorX": 84,
+    "anchorY": 75,
+    "kind": "point"
+  },
+  "fixture_display": {
+    "src": "assets/tet/fixture_display.png",
+    "width": 169,
+    "height": 114,
+    "anchorX": 84,
+    "anchorY": 73,
+    "kind": "point"
+  }
+}

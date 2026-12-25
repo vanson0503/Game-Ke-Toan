@@ -1,0 +1,17 @@
+{
+  "slide": {
+    "source": "https://tevy.dev/models/playground-slide-tower",
+    "download": "https://tevy.dev/models/playground-slide-tower/v1/lod0.glb",
+    "license": "CC0 1.0"
+  },
+  "swing": {
+    "source": "https://tevy.dev/models/playground-two-seat-swing",
+    "download": "https://tevy.dev/models/playground-two-seat-swing/v1/lod0.glb",
+    "license": "CC0 1.0"
+  },
+  "seesaw": {
+    "source": "https://tevy.dev/models/playground-seesaw",
+    "download": "https://tevy.dev/models/playground-seesaw/v1/lod0.glb",
+    "license": "CC0 1.0"
+  }
+}

@@ -1,0 +1,778 @@
+[
+  {
+    "id": "reception-0",
+    "asset": "counter",
+    "x": 31.7,
+    "y": 4.5,
+    "w": 5.4,
+    "h": 1.1,
+    "interaction": "quests"
+  },
+  {
+    "id": "reception-1",
+    "asset": "sofa",
+    "x": 27.2,
+    "y": 3.2,
+    "w": 2.5,
+    "h": 1.2
+  },
+  {
+    "id": "reception-2",
+    "asset": "roundtable",
+    "x": 28.1,
+    "y": 5.4,
+    "w": 1.6,
+    "h": 1.3
+  },
+  {
+    "id": "reception-3",
+    "asset": "kiosk",
+    "x": 38.7,
+    "y": 2.5,
+    "w": 1.3,
+    "h": 1,
+    "interaction": "quests"
+  },
+  {
+    "id": "reception-4",
+    "asset": "plant",
+    "x": 27,
+    "y": 6.6,
+    "w": 1,
+    "h": 1
+  },
+  {
+    "id": "reception-5",
+    "asset": "plant",
+    "x": 41,
+    "y": 5.9,
+    "w": 1,
+    "h": 1
+  },
+  {
+    "id": "accounting-0",
+    "asset": "desk",
+    "x": 2.5,
+    "y": 22.4,
+    "w": 2.4,
+    "h": 1.2,
+    "facing": "north",
+    "interaction": "journal"
+  },
+  {
+    "id": "accounting-1",
+    "asset": "desk",
+    "x": 6.2,
+    "y": 22.4,
+    "w": 2.4,
+    "h": 1.2,
+    "facing": "north",
+    "interaction": "journal"
+  },
+  {
+    "id": "accounting-2",
+    "asset": "desk",
+    "x": 10,
+    "y": 22.4,
+    "w": 2.4,
+    "h": 1.2,
+    "facing": "north",
+    "interaction": "journal"
+  },
+  {
+    "id": "accounting-3",
+    "asset": "desk",
+    "x": 13.8,
+    "y": 22.4,
+    "w": 2.4,
+    "h": 1.2,
+    "facing": "north",
+    "interaction": "journal"
+  },
+  {
+    "id": "accounting-4",
+    "asset": "printer",
+    "x": 2.2,
+    "y": 25.5,
+    "w": 1.8,
+    "h": 1
+  },
+  {
+    "id": "accounting-5",
+    "asset": "cabinet",
+    "x": 14.5,
+    "y": 25.5,
+    "w": 2,
+    "h": 1
+  },
+  {
+    "id": "accounting-6",
+    "asset": "plant",
+    "x": 5,
+    "y": 26.5,
+    "w": 1,
+    "h": 1
+  },
+  {
+    "id": "accounting-7",
+    "asset": "chair",
+    "x": 3.2,
+    "y": 23.7,
+    "w": 1,
+    "h": 1
+  },
+  {
+    "id": "accounting-8",
+    "asset": "chair",
+    "x": 6.9,
+    "y": 23.7,
+    "w": 1,
+    "h": 1
+  },
+  {
+    "id": "accounting-9",
+    "asset": "chair",
+    "x": 10.7,
+    "y": 23.7,
+    "w": 1,
+    "h": 1
+  },
+  {
+    "id": "accounting-10",
+    "asset": "chair",
+    "x": 14.5,
+    "y": 23.7,
+    "w": 1,
+    "h": 1
+  },
+  {
+    "id": "invoices-0",
+    "asset": "scanner",
+    "x": 27.3,
+    "y": 22.4,
+    "w": 2.1,
+    "h": 1.2,
+    "interaction": "invoice"
+  },
+  {
+    "id": "invoices-1",
+    "asset": "desk",
+    "x": 31.3,
+    "y": 22.4,
+    "w": 2.4,
+    "h": 1.2,
+    "facing": "north",
+    "interaction": "invoice"
+  },
+  {
+    "id": "invoices-2",
+    "asset": "desk",
+    "x": 35.3,
+    "y": 22.4,
+    "w": 2.4,
+    "h": 1.2,
+    "facing": "north",
+    "interaction": "invoice"
+  },
+  {
+    "id": "invoices-3",
+    "asset": "printer",
+    "x": 39.1,
+    "y": 22.4,
+    "w": 2,
+    "h": 1.2,
+    "interaction": "invoice"
+  },
+  {
+    "id": "invoices-4",
+    "asset": "cabinet",
+    "x": 27.3,
+    "y": 25.6,
+    "w": 2,
+    "h": 1
+  },
+  {
+    "id": "invoices-5",
+    "asset": "shelf",
+    "x": 39.3,
+    "y": 25.6,
+    "w": 2,
+    "h": 1
+  },
+  {
+    "id": "invoices-6",
+    "asset": "chair",
+    "x": 32,
+    "y": 23.7,
+    "w": 1,
+    "h": 1
+  },
+  {
+    "id": "invoices-7",
+    "asset": "chair",
+    "x": 36,
+    "y": 23.7,
+    "w": 1,
+    "h": 1
+  },
+  {
+    "id": "sales-0",
+    "asset": "desk",
+    "x": 2.4,
+    "y": 12.4,
+    "w": 2.5,
+    "h": 1.2,
+    "facing": "north",
+    "interaction": "invoice"
+  },
+  {
+    "id": "sales-1",
+    "asset": "roundtable",
+    "x": 7.2,
+    "y": 13,
+    "w": 2.4,
+    "h": 1.8,
+    "interaction": "invoice"
+  },
+  {
+    "id": "sales-2",
+    "asset": "board",
+    "x": 13.5,
+    "y": 12.2,
+    "w": 2.5,
+    "h": 1,
+    "interaction": "invoice"
+  },
+  {
+    "id": "sales-3",
+    "asset": "chair",
+    "x": 6.1,
+    "y": 13.4,
+    "w": 1,
+    "h": 1
+  },
+  {
+    "id": "sales-4",
+    "asset": "chair",
+    "x": 9.8,
+    "y": 13.4,
+    "w": 1,
+    "h": 1
+  },
+  {
+    "id": "sales-5",
+    "asset": "plant",
+    "x": 2.1,
+    "y": 16.4,
+    "w": 1,
+    "h": 1
+  },
+  {
+    "id": "sales-6",
+    "asset": "cabinet",
+    "x": 14.2,
+    "y": 15.7,
+    "w": 2,
+    "h": 1
+  },
+  {
+    "id": "meeting-0",
+    "asset": "conference",
+    "x": 6,
+    "y": 2.9,
+    "w": 6,
+    "h": 2.5,
+    "interaction": "survival"
+  },
+  {
+    "id": "meeting-1",
+    "asset": "chair",
+    "x": 5,
+    "y": 3.6,
+    "w": 1,
+    "h": 1
+  },
+  {
+    "id": "meeting-2",
+    "asset": "chair",
+    "x": 12.2,
+    "y": 3.6,
+    "w": 1,
+    "h": 1
+  },
+  {
+    "id": "meeting-3",
+    "asset": "board",
+    "x": 2.1,
+    "y": 2.2,
+    "w": 2.5,
+    "h": 1,
+    "interaction": "survival"
+  },
+  {
+    "id": "meeting-4",
+    "asset": "cabinet",
+    "x": 14.5,
+    "y": 2.3,
+    "w": 2,
+    "h": 1
+  },
+  {
+    "id": "meeting-5",
+    "asset": "plant",
+    "x": 2.2,
+    "y": 6.5,
+    "w": 1,
+    "h": 1
+  },
+  {
+    "id": "meeting-6",
+    "asset": "chair",
+    "x": 6.5,
+    "y": 1.8,
+    "w": 1,
+    "h": 1
+  },
+  {
+    "id": "meeting-7",
+    "asset": "chair",
+    "x": 6.5,
+    "y": 5.6,
+    "w": 1,
+    "h": 1
+  },
+  {
+    "id": "meeting-8",
+    "asset": "chair",
+    "x": 8.5,
+    "y": 1.8,
+    "w": 1,
+    "h": 1
+  },
+  {
+    "id": "meeting-9",
+    "asset": "chair",
+    "x": 8.5,
+    "y": 5.6,
+    "w": 1,
+    "h": 1
+  },
+  {
+    "id": "meeting-10",
+    "asset": "chair",
+    "x": 10.5,
+    "y": 1.8,
+    "w": 1,
+    "h": 1
+  },
+  {
+    "id": "meeting-11",
+    "asset": "chair",
+    "x": 10.5,
+    "y": 5.6,
+    "w": 1,
+    "h": 1
+  },
+  {
+    "id": "director-0",
+    "asset": "executive",
+    "x": 7.1,
+    "y": 54.2,
+    "w": 3.6,
+    "h": 1.5,
+    "facing": "north",
+    "interaction": "survival"
+  },
+  {
+    "id": "director-1",
+    "asset": "sofa",
+    "x": 2.2,
+    "y": 53.4,
+    "w": 2.7,
+    "h": 1.2,
+    "facing": "north"
+  },
+  {
+    "id": "director-2",
+    "asset": "roundtable",
+    "x": 5.1,
+    "y": 52.9,
+    "w": 1.7,
+    "h": 1.3,
+    "facing": "north"
+  },
+  {
+    "id": "director-3",
+    "asset": "cabinet",
+    "x": 13.5,
+    "y": 55.7,
+    "w": 2.2,
+    "h": 1,
+    "facing": "north"
+  },
+  {
+    "id": "director-4",
+    "asset": "plant",
+    "x": 16,
+    "y": 51.8,
+    "w": 1,
+    "h": 1,
+    "facing": "north"
+  },
+  {
+    "id": "director-5",
+    "asset": "chair",
+    "x": 8.4,
+    "y": 55.85,
+    "w": 1,
+    "h": 1,
+    "facing": "north"
+  },
+  {
+    "id": "hr-0",
+    "asset": "sofa",
+    "x": 27.3,
+    "y": 13,
+    "w": 2.8,
+    "h": 1.2,
+    "interaction": "rest"
+  },
+  {
+    "id": "hr-1",
+    "asset": "roundtable",
+    "x": 32,
+    "y": 13,
+    "w": 2.4,
+    "h": 1.7,
+    "interaction": "rest"
+  },
+  {
+    "id": "hr-2",
+    "asset": "desk",
+    "x": 37.5,
+    "y": 12.4,
+    "w": 2.6,
+    "h": 1.2,
+    "interaction": "rest"
+  },
+  {
+    "id": "hr-3",
+    "asset": "cabinet",
+    "x": 27.3,
+    "y": 16,
+    "w": 2,
+    "h": 1
+  },
+  {
+    "id": "hr-4",
+    "asset": "plant",
+    "x": 41.1,
+    "y": 16.2,
+    "w": 1,
+    "h": 1
+  },
+  {
+    "id": "hr-5",
+    "asset": "chair",
+    "x": 38.1,
+    "y": 13.7,
+    "w": 1,
+    "h": 1
+  },
+  {
+    "id": "archive-0",
+    "asset": "shelf",
+    "x": 27.3,
+    "y": 35.7,
+    "w": 2.1,
+    "h": 1,
+    "facing": "north",
+    "interaction": "journal"
+  },
+  {
+    "id": "archive-1",
+    "asset": "shelf",
+    "x": 30.3,
+    "y": 35.7,
+    "w": 2.1,
+    "h": 1,
+    "facing": "north",
+    "interaction": "journal"
+  },
+  {
+    "id": "archive-2",
+    "asset": "shelf",
+    "x": 33.3,
+    "y": 35.7,
+    "w": 2.1,
+    "h": 1,
+    "facing": "north",
+    "interaction": "journal"
+  },
+  {
+    "id": "archive-3",
+    "asset": "shelf",
+    "x": 36.3,
+    "y": 35.7,
+    "w": 2.1,
+    "h": 1,
+    "facing": "north",
+    "interaction": "journal"
+  },
+  {
+    "id": "archive-4",
+    "asset": "shelf",
+    "x": 39.3,
+    "y": 35.7,
+    "w": 2.1,
+    "h": 1,
+    "facing": "north",
+    "interaction": "journal"
+  },
+  {
+    "id": "archive-5",
+    "asset": "crate",
+    "x": 27.4,
+    "y": 32.1,
+    "w": 2,
+    "h": 1,
+    "facing": "north"
+  },
+  {
+    "id": "archive-6",
+    "asset": "desk",
+    "x": 34,
+    "y": 33.8,
+    "w": 2.4,
+    "h": 1.2,
+    "facing": "north",
+    "interaction": "journal"
+  },
+  {
+    "id": "archive-7",
+    "asset": "chair",
+    "x": 34.7,
+    "y": 32.7,
+    "w": 1,
+    "h": 1,
+    "facing": "north"
+  },
+  {
+    "id": "warehouse-0",
+    "asset": "pallet",
+    "x": 2.3,
+    "y": 45.1,
+    "w": 2.7,
+    "h": 1.6,
+    "facing": "north",
+    "interaction": "invoice"
+  },
+  {
+    "id": "warehouse-1",
+    "asset": "pallet",
+    "x": 6.3,
+    "y": 45.1,
+    "w": 2.7,
+    "h": 1.6,
+    "facing": "north",
+    "interaction": "invoice"
+  },
+  {
+    "id": "warehouse-2",
+    "asset": "crate",
+    "x": 10.3,
+    "y": 45.5,
+    "w": 2,
+    "h": 1.2,
+    "facing": "north",
+    "interaction": "invoice"
+  },
+  {
+    "id": "warehouse-3",
+    "asset": "shelf",
+    "x": 14.3,
+    "y": 45.7,
+    "w": 2.2,
+    "h": 1,
+    "facing": "north"
+  },
+  {
+    "id": "warehouse-4",
+    "asset": "crate",
+    "x": 2.4,
+    "y": 42.1,
+    "w": 2,
+    "h": 1.2,
+    "facing": "north"
+  },
+  {
+    "id": "tax-0",
+    "asset": "board",
+    "x": 2.4,
+    "y": 35.8,
+    "w": 2.6,
+    "h": 1,
+    "facing": "north",
+    "interaction": "survival"
+  },
+  {
+    "id": "tax-1",
+    "asset": "executive",
+    "x": 6.8,
+    "y": 34.5,
+    "w": 3.6,
+    "h": 1.5,
+    "facing": "north",
+    "interaction": "survival"
+  },
+  {
+    "id": "tax-2",
+    "asset": "cabinet",
+    "x": 13.8,
+    "y": 35.7,
+    "w": 2.1,
+    "h": 1,
+    "facing": "north"
+  },
+  {
+    "id": "tax-3",
+    "asset": "printer",
+    "x": 2.4,
+    "y": 32.2,
+    "w": 2,
+    "h": 1,
+    "facing": "north"
+  },
+  {
+    "id": "tax-4",
+    "asset": "plant",
+    "x": 16.1,
+    "y": 31.8,
+    "w": 1,
+    "h": 1,
+    "facing": "north"
+  },
+  {
+    "id": "tax-5",
+    "asset": "chair",
+    "x": 8.1,
+    "y": 36,
+    "w": 1,
+    "h": 1,
+    "facing": "north"
+  },
+  {
+    "id": "shop-0",
+    "asset": "display",
+    "x": 27.3,
+    "y": 43.4,
+    "w": 2.5,
+    "h": 1.2,
+    "facing": "north",
+    "interaction": "shop"
+  },
+  {
+    "id": "shop-1",
+    "asset": "counter",
+    "x": 31.5,
+    "y": 43.4,
+    "w": 4.5,
+    "h": 1.2,
+    "facing": "north",
+    "interaction": "shop"
+  },
+  {
+    "id": "shop-2",
+    "asset": "display",
+    "x": 37.8,
+    "y": 43.4,
+    "w": 2.5,
+    "h": 1.2,
+    "facing": "north",
+    "interaction": "shop"
+  },
+  {
+    "id": "shop-3",
+    "asset": "crate",
+    "x": 27.4,
+    "y": 45.8,
+    "w": 2,
+    "h": 1,
+    "facing": "north"
+  },
+  {
+    "id": "shop-4",
+    "asset": "plant",
+    "x": 41.2,
+    "y": 45.7,
+    "w": 1,
+    "h": 1,
+    "facing": "north"
+  },
+  {
+    "id": "pantry-0",
+    "asset": "fridge",
+    "x": 27.3,
+    "y": 55.5,
+    "w": 1.4,
+    "h": 1.2,
+    "facing": "north",
+    "interaction": "rest"
+  },
+  {
+    "id": "pantry-1",
+    "asset": "coffee",
+    "x": 29.4,
+    "y": 55.5,
+    "w": 2.2,
+    "h": 1.2,
+    "facing": "north",
+    "interaction": "rest"
+  },
+  {
+    "id": "pantry-2",
+    "asset": "game_table",
+    "x": 36.5,
+    "y": 54.2,
+    "w": 2.5,
+    "h": 1.8,
+    "facing": "north",
+    "interaction": "game"
+  },
+  {
+    "id": "pantry-3",
+    "asset": "sofa",
+    "x": 31.8,
+    "y": 53.0,
+    "w": 2.8,
+    "h": 1.2,
+    "facing": "north"
+  },
+  {
+    "id": "pantry-4",
+    "asset": "chair",
+    "x": 35.4,
+    "y": 54.6,
+    "w": 1,
+    "h": 1,
+    "facing": "north"
+  },
+  {
+    "id": "pantry-5",
+    "asset": "chair",
+    "x": 39.4,
+    "y": 54.6,
+    "w": 1,
+    "h": 1,
+    "facing": "north"
+  },
+  {
+    "id": "pantry-6",
+    "asset": "plant",
+    "x": 41.2,
+    "y": 51.8,
+    "w": 1,
+    "h": 1,
+    "facing": "north"
+  }
+]

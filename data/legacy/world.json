@@ -1,0 +1,13 @@
+{
+  "width": 1680,
+  "height": 1120,
+  "spawnX": 780,
+  "spawnY": 610,
+  "corridor": {
+    "x": 60,
+    "y": 520,
+    "w": 1560,
+    "h": 80,
+    "color": "#F1F5F9"
+  }
+}

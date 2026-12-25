@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quản lý người chơi</title>
+<!-- ADMIN_REFRESH -->
+<style>/* ADMIN_CSS */</style></head><body>
+<main><header><small>TRỤ SỞ ĐẠI VIỆT</small><h1>Quản lý người chơi</h1><p id="mode"></p><button id="logout">Đăng xuất</button></header>
+<section id="import-area"><label>Chọn file dữ liệu game.json <input id="file" type="file" accept=".json,application/json"></label>
+<button id="download" disabled>Xuất dữ liệu đã sửa</button><p>Dừng máy chủ trước khi thay file dữ liệu bằng bản đã xuất.</p></section>
+<p id="message" role="status"></p>
+<section class="stats"><div><small>Đang chơi</small><strong id="online">—</strong></div><div><small>Tổng lượt</small><strong id="total">—</strong></div><div><small>Thời điểm dữ liệu</small><strong id="updated">—</strong></div></section>
+<section><h2>Người chơi</h2><label>Tìm người chơi <input id="player-search" placeholder="Tên hoặc mã lượt"></label>
+<label>Trạng thái <select id="player-status"><option value="">Tất cả</option><option value="online">Đang chơi</option><option value="offline">Ngoại tuyến</option></select></label>
+<p id="player-count"></p><div class="scroll"><table><thead><tr><th>Tên</th><th>Trạng thái</th><th>XP</th><th>Cập nhật</th><th>Thao tác</th></tr></thead><tbody id="players"></tbody></table></div></section>
+<section id="detail" hidden><h2>Chi tiết lượt chơi</h2><dl id="detail-fields"></dl><button id="export-player">Xuất bản lưu người chơi</button><button id="close-detail">Đóng</button></section>
+<section id="editor" hidden><h2>Sửa lượt chơi</h2><form id="edit-form"><label>Tên <input id="edit-name" required minlength="2" maxlength="24"></label>
+<label>XP <input id="edit-xp" type="number" min="0" step="1" required></label><button type="submit">Lưu thay đổi</button><button id="cancel-edit" type="button">Hủy</button></form></section>
+<section><h2>Nhật ký hoạt động</h2><label>Lọc người chơi <select id="filter"><option value="">Tất cả</option></select></label>
+<label>Loại <select id="event-type"><option value="">Tất cả</option><option value="join">Vào phòng</option><option value="leave">Rời phòng</option><option value="chat">Chat</option><option value="progress">Cập nhật XP</option><option value="result">Kết quả nghiệp vụ</option></select></label>
+<label>Tìm nhật ký <input id="log-search" placeholder="Tên hoặc nội dung"></label><button id="export-logs">Xuất nhật ký đang lọc</button><p id="log-count"></p>
+<div class="scroll"><table><thead><tr><th>Thời gian</th><th>Người chơi</th><th>Hoạt động</th><th>Chi tiết</th></tr></thead><tbody id="logs"></tbody></table></div></section>
+</main><script id="snapshot" type="application/json">null</script><script>/* ADMIN_JS */</script></body></html>

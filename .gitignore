@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+node_modules/
+server-data/
+.env
+.env.*
+!.env.example
+docs/office-audit/
+assets/office-characters/*/
+assets/cozy-iso-office/sprites/
+assets/cozy-iso-office/previews/
+assets/outdoors/tree_1.png
+assets/outdoors/tree_2.png
+assets/outdoors/tree_3.png
+assets/thirdangle-office/

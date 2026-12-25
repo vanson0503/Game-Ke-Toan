@@ -1,0 +1,41 @@
+{
+  "enabled": true,
+  "firstDelay": 10,
+  "intervalMin": 28,
+  "intervalMax": 48,
+  "restMin": 18,
+  "restMax": 32,
+  "speed": 1.8,
+  "maxVisitors": 3,
+  "gameRewardEnergy": 5,
+  "games": [
+    { "id": "tic", "name": "Cờ ba ô", "icon": "✕", "description": "Đấu X và O với đồng nghiệp." },
+    { "id": "memory", "name": "Lật thẻ tìm đôi", "icon": "▦", "description": "Ghi nhớ vị trí và ghép 6 cặp thẻ." },
+    { "id": "slide", "name": "Xếp số", "icon": "▤", "description": "Trượt các ô để xếp số từ 1 đến 8." },
+    { "id": "rps", "name": "Oẳn tù tì", "icon": "✊", "description": "Ai thắng 3 hiệp trước sẽ thắng ván." },
+    { "id": "sequence", "name": "Nhớ chuỗi", "icon": "◆", "description": "Ghi nhớ và lặp lại ba chuỗi ký hiệu." }
+  ],
+  "eligible": ["linh", "ha", "son", "an", "nam", "mai", "bao", "duc", "lan", "vy"],
+  "spots": [
+    { "x": 30.5, "y": 53.5, "activity": "coffee" },
+    { "x": 34.5, "y": 52.5, "activity": "chess" },
+    { "x": 39.5, "y": 52.5, "activity": "chat" },
+    { "x": 33.5, "y": 55.5, "activity": "reading" },
+    { "x": 52.5, "y": 15.5, "activity": "walk" },
+    { "x": 61.5, "y": 15.5, "activity": "garden" },
+    { "x": 67.5, "y": 15.5, "activity": "walk" },
+    { "x": 73.5, "y": 20.5, "activity": "garden" },
+    { "x": 90.5, "y": 30.5, "activity": "play" },
+    { "x": 90.5, "y": 45.5, "activity": "play" },
+    { "x": 90.5, "y": 48.5, "activity": "garden" }
+  ],
+  "activities": {
+    "walk": { "label": "Dạo sân", "bubbles": ["Ra ngoài hít thở chút nhé!", "Sân hôm nay mát thật."] },
+    "garden": { "label": "Ngắm công viên", "bubbles": ["Hoa lá giúp mình tỉnh táo hơn.", "Nghe tiếng nước vui ghê!"] },
+    "play": { "label": "Dạo sân vui chơi", "bubbles": ["Xích đu trông vui quá!", "Nghỉ một chút ngoài sân nào!"] },
+    "coffee": { "label": "Uống cà phê", "bubbles": ["Cà phê thơm quá!", "Nạp lại năng lượng thôi."] },
+    "chess": { "label": "Chơi ở bàn giải trí", "bubbles": ["Ghép đôi nào!", "Ai làm một ván xếp số?"] },
+    "chat": { "label": "Trò chuyện", "bubbles": ["Kể chuyện ca sáng nhé!", "Nghỉ một chút nào."] },
+    "reading": { "label": "Đọc sách", "bubbles": ["Đọc thêm vài trang.", "Cuốn này hay ghê."] }
+  }
+}

@@ -1,0 +1,432 @@
+[
+  {
+    "dept": "general",
+    "level": "Cơ bản",
+    "q": "Rút tiền gửi ngân hàng về nhập quỹ tiền mặt: 50.000.000đ.",
+    "debit": [
+      "111"
+    ],
+    "credit": [
+      "112"
+    ],
+    "distractors": [
+      "131",
+      "331",
+      "411"
+    ],
+    "explain": "Tiền mặt (111) tăng ghi Nợ; Tiền gửi ngân hàng (112) giảm ghi Có."
+  },
+  {
+    "dept": "general",
+    "level": "Cơ bản",
+    "q": "Chủ sở hữu góp thêm vốn kinh doanh bằng chuyển khoản: 500.000.000đ.",
+    "debit": [
+      "112"
+    ],
+    "credit": [
+      "411"
+    ],
+    "distractors": [
+      "111",
+      "341",
+      "511"
+    ],
+    "explain": "Tiền gửi NH (112) tăng ghi Nợ; Vốn đầu tư CSH (411) tăng ghi Có."
+  },
+  {
+    "dept": "sales",
+    "level": "Cơ bản",
+    "q": "Chi tiền mặt tạm ứng cho nhân viên Sales đi công tác: 10.000.000đ.",
+    "debit": [
+      "141"
+    ],
+    "credit": [
+      "111"
+    ],
+    "distractors": [
+      "334",
+      "641",
+      "112"
+    ],
+    "explain": "Tạm ứng (141 - Tài sản) tăng ghi Nợ; Tiền mặt (111) giảm ghi Có."
+  },
+  {
+    "dept": "sales",
+    "level": "Cơ bản",
+    "q": "Khách hàng chuyển khoản thanh toán nợ tiền hàng kỳ trước: 80.000.000đ.",
+    "debit": [
+      "112"
+    ],
+    "credit": [
+      "131"
+    ],
+    "distractors": [
+      "511",
+      "331",
+      "111"
+    ],
+    "explain": "Tiền gửi NH (112) tăng ghi Nợ; Phải thu khách hàng (131) giảm ghi Có."
+  },
+  {
+    "dept": "warehouse",
+    "level": "Cơ bản",
+    "q": "Chuyển khoản trả nợ cho nhà cung cấp nguyên vật liệu: 45.000.000đ.",
+    "debit": [
+      "331"
+    ],
+    "credit": [
+      "112"
+    ],
+    "distractors": [
+      "131",
+      "152",
+      "111"
+    ],
+    "explain": "Phải trả người bán (331) giảm ghi Nợ; Tiền gửi NH (112) giảm ghi Có."
+  },
+  {
+    "dept": "warehouse",
+    "level": "Cơ bản",
+    "q": "Xuất kho hàng hóa bán trực tiếp cho khách, ghi nhận giá vốn: 60.000.000đ.",
+    "debit": [
+      "632"
+    ],
+    "credit": [
+      "156"
+    ],
+    "distractors": [
+      "511",
+      "152",
+      "641"
+    ],
+    "explain": "Giá vốn hàng bán (632) tăng ghi Nợ; Hàng hóa (156) giảm ghi Có."
+  },
+  {
+    "dept": "sales",
+    "level": "Cơ bản",
+    "q": "Tính tiền lương phải trả cho nhân viên bộ phận bán hàng: 55.000.000đ.",
+    "debit": [
+      "641"
+    ],
+    "credit": [
+      "334"
+    ],
+    "distractors": [
+      "642",
+      "111",
+      "632"
+    ],
+    "explain": "Chi phí bán hàng (641) tăng ghi Nợ; Phải trả NLĐ (334) tăng ghi Có."
+  },
+  {
+    "dept": "general",
+    "level": "Cơ bản",
+    "q": "Chuyển khoản trả lương tháng cho cán bộ nhân viên: 120.000.000đ.",
+    "debit": [
+      "334"
+    ],
+    "credit": [
+      "112"
+    ],
+    "distractors": [
+      "642",
+      "3383",
+      "111"
+    ],
+    "explain": "Phải trả NLĐ (334) giảm ghi Nợ; Tiền gửi NH (112) giảm ghi Có."
+  },
+  {
+    "dept": "warehouse",
+    "level": "Trung bình",
+    "q": "Mua hàng hóa nhập kho chưa trả tiền người bán, giá chưa thuế 100tr, VAT 10%.",
+    "debit": [
+      "156",
+      "133"
+    ],
+    "credit": [
+      "331"
+    ],
+    "distractors": [
+      "152",
+      "3331",
+      "112"
+    ],
+    "explain": "Hàng hóa (156) và VAT đầu vào (133) tăng ghi Nợ; Phải trả người bán (331) tăng ghi Có."
+  },
+  {
+    "dept": "warehouse",
+    "level": "Trung bình",
+    "q": "Mua nguyên vật liệu nhập kho đã chuyển khoản, giá chưa thuế 40tr, VAT 10%.",
+    "debit": [
+      "152",
+      "133"
+    ],
+    "credit": [
+      "112"
+    ],
+    "distractors": [
+      "156",
+      "331",
+      "3331"
+    ],
+    "explain": "NVL (152) và Thuế GTGT khấu trừ (133) ghi Nợ; Tiền gửi NH (112) ghi Có."
+  },
+  {
+    "dept": "sales",
+    "level": "Trung bình",
+    "q": "Bán hàng hóa thu ngay qua chuyển khoản, doanh thu 200tr, thuế GTGT 10%.",
+    "debit": [
+      "112"
+    ],
+    "credit": [
+      "511",
+      "3331"
+    ],
+    "distractors": [
+      "131",
+      "133",
+      "632"
+    ],
+    "explain": "Tiền gửi NH (112) tăng ghi Nợ; Doanh thu (511) & VAT phải nộp (3331) tăng ghi Có."
+  },
+  {
+    "dept": "sales",
+    "level": "Trung bình",
+    "q": "Bán hàng hóa chưa thu tiền khách hàng, giá chưa thuế 150tr, VAT 10%.",
+    "debit": [
+      "131"
+    ],
+    "credit": [
+      "511",
+      "3331"
+    ],
+    "distractors": [
+      "112",
+      "133",
+      "331"
+    ],
+    "explain": "Phải thu KH (131) tăng ghi Nợ; Doanh thu (511) & VAT đầu ra (3331) tăng ghi Có."
+  },
+  {
+    "dept": "warehouse",
+    "level": "Trung bình",
+    "q": "Mua 1 xe tải phục vụ giao hàng thanh toán qua NH, giá 600tr, VAT 10%.",
+    "debit": [
+      "211",
+      "133"
+    ],
+    "credit": [
+      "112"
+    ],
+    "distractors": [
+      "156",
+      "214",
+      "331"
+    ],
+    "explain": "TSCĐ hữu hình (211) và VAT được khấu trừ (133) ghi Nợ; Tiền gửi NH (112) ghi Có."
+  },
+  {
+    "dept": "warehouse",
+    "level": "Trung bình",
+    "q": "Trích khấu hao TSCĐ dùng cho văn phòng quản lý: 15.000.000đ.",
+    "debit": [
+      "642"
+    ],
+    "credit": [
+      "214"
+    ],
+    "distractors": [
+      "211",
+      "641",
+      "242"
+    ],
+    "explain": "Chi phí QLDN (642) tăng ghi Nợ; Hao mòn TSCĐ (214) tăng ghi Có."
+  },
+  {
+    "dept": "warehouse",
+    "level": "Trung bình",
+    "q": "Phân bổ công cụ dụng cụ (chi phí trả trước) vào chi phí bán hàng: 4.000.000đ.",
+    "debit": [
+      "641"
+    ],
+    "credit": [
+      "242"
+    ],
+    "distractors": [
+      "153",
+      "214",
+      "642"
+    ],
+    "explain": "Chi phí bán hàng (641) tăng ghi Nợ; Chi phí trả trước (242) giảm ghi Có."
+  },
+  {
+    "dept": "sales",
+    "level": "Trung bình",
+    "q": "Nhân viên Sales hoàn ứng công tác phí bằng hóa đơn tiếp khách (không VAT): 6.000.000đ.",
+    "debit": [
+      "642"
+    ],
+    "credit": [
+      "141"
+    ],
+    "distractors": [
+      "111",
+      "334",
+      "131"
+    ],
+    "explain": "Chi phí QLDN (642) tăng ghi Nợ; Khoản tạm ứng (141) giảm ghi Có."
+  },
+  {
+    "dept": "tax",
+    "level": "Trung bình",
+    "q": "Chuyển khoản nộp thuế GTGT vào Ngân sách Nhà nước: 35.000.000đ.",
+    "debit": [
+      "3331"
+    ],
+    "credit": [
+      "112"
+    ],
+    "distractors": [
+      "133",
+      "3334",
+      "642"
+    ],
+    "explain": "Thuế GTGT phải nộp (3331) giảm ghi Nợ; Tiền gửi NH (112) giảm ghi Có."
+  },
+  {
+    "dept": "tax",
+    "level": "Trung bình",
+    "q": "Khấu trừ thuế TNCN vào lương tháng của người lao động: 12.000.000đ.",
+    "debit": [
+      "334"
+    ],
+    "credit": [
+      "3335"
+    ],
+    "distractors": [
+      "642",
+      "3334",
+      "112"
+    ],
+    "explain": "Giảm lương phải trả NLĐ (334 - Nợ) và tăng Thuế TNCN phải nộp (3335 - Có)."
+  },
+  {
+    "dept": "tax",
+    "level": "Nâng cao",
+    "q": "Cuối kỳ thực hiện bút toán khấu trừ thuế GTGT đầu vào với thuế GTGT đầu ra.",
+    "debit": [
+      "3331"
+    ],
+    "credit": [
+      "133"
+    ],
+    "distractors": [
+      "112",
+      "511",
+      "821"
+    ],
+    "explain": "Giảm thuế GTGT đầu ra phải nộp (Nợ 3331) đối ứng giảm thuế GTGT đầu vào (Có 133)."
+  },
+  {
+    "dept": "tax",
+    "level": "Nâng cao",
+    "q": "Bị phạt hành chính do chậm nộp tờ khai, đã nộp phạt bằng chuyển khoản: 3.500.000đ.",
+    "debit": [
+      "811"
+    ],
+    "credit": [
+      "112"
+    ],
+    "distractors": [
+      "642",
+      "3331",
+      "635"
+    ],
+    "explain": "Tiền phạt hành chính ghi Nợ TK 811 (Chi phí khác) / Có TK 112 (nhớ loại khi quyết toán TNDN)."
+  },
+  {
+    "dept": "tax",
+    "level": "Nâng cao",
+    "q": "Xác định chi phí thuế TNDN hiện hành phải nộp cuối quý: 40.000.000đ.",
+    "debit": [
+      "821"
+    ],
+    "credit": [
+      "3334"
+    ],
+    "distractors": [
+      "642",
+      "3331",
+      "911"
+    ],
+    "explain": "Chi phí thuế TNDN (821) tăng ghi Nợ; Thuế TNDN phải nộp (3334) tăng ghi Có."
+  },
+  {
+    "dept": "tax",
+    "level": "Nâng cao",
+    "q": "Cuối kỳ kết chuyển Doanh thu bán hàng thuần sang TK Xác định kết quả kinh doanh.",
+    "debit": [
+      "511"
+    ],
+    "credit": [
+      "911"
+    ],
+    "distractors": [
+      "421",
+      "632",
+      "515"
+    ],
+    "explain": "Kết chuyển doanh thu: Nợ TK 511 / Có TK 911."
+  },
+  {
+    "dept": "tax",
+    "level": "Nâng cao",
+    "q": "Cuối kỳ kết chuyển Giá vốn hàng bán sang TK Xác định kết quả kinh doanh.",
+    "debit": [
+      "911"
+    ],
+    "credit": [
+      "632"
+    ],
+    "distractors": [
+      "511",
+      "421",
+      "156"
+    ],
+    "explain": "Kết chuyển chi phí giá vốn: Nợ TK 911 / Có TK 632."
+  },
+  {
+    "dept": "tax",
+    "level": "Nâng cao",
+    "q": "Cuối năm kết chuyển LÃI sau thuế từ TK 911 sang Lợi nhuận sau thuế chưa phân phối.",
+    "debit": [
+      "911"
+    ],
+    "credit": [
+      "421"
+    ],
+    "distractors": [
+      "411",
+      "511",
+      "3334"
+    ],
+    "explain": "Có lãi làm Vốn CSH tăng -> Nợ TK 911 / Có TK 421."
+  },
+  {
+    "dept": "warehouse",
+    "level": "Nâng cao",
+    "q": "Kiểm kê kho phát hiện thiếu một lô hàng trị giá 15tr chưa rõ nguyên nhân chờ xử lý.",
+    "debit": [
+      "1381"
+    ],
+    "credit": [
+      "156"
+    ],
+    "distractors": [
+      "632",
+      "811",
+      "131"
+    ],
+    "explain": "Hàng thiếu chờ xử lý ghi Nợ TK 1381 / Có TK 156 (không đẩy thẳng vào 632 khi chưa có biên bản xử lý)."
+  }
+]

@@ -1,0 +1,554 @@
+{
+  "minh": {
+    "sourceName": "Sam",
+    "palette": "b",
+    "frame": {
+      "w": 84,
+      "h": 124
+    },
+    "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "anchor": {
+      "x": 42,
+      "y": 104
+    },
+    "scale": 1.25,
+    "portrait": "assets/office-characters/minh/portrait.png",
+    "clips": {
+      "idle": {
+        "src": "assets/office-characters/minh/idle.png",
+        "frames": 4,
+        "fps": 6
+      },
+      "walk": {
+        "src": "assets/office-characters/minh/walk.png",
+        "frames": 8,
+        "fps": 10
+      },
+      "drinking": {
+        "src": "assets/office-characters/minh/drinking.png",
+        "frames": 8,
+        "fps": 8
+      },
+      "waving": {
+        "src": "assets/office-characters/minh/waving.png",
+        "frames": 6,
+        "fps": 10
+      }
+    }
+  },
+  "linh": {
+    "sourceName": "Clara",
+    "palette": "a",
+    "frame": {
+      "w": 84,
+      "h": 124
+    },
+    "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "anchor": {
+      "x": 42,
+      "y": 104
+    },
+    "scale": 1.25,
+    "portrait": "assets/office-characters/linh/portrait.png",
+    "clips": {
+      "idle": {
+        "src": "assets/office-characters/linh/idle.png",
+        "frames": 4,
+        "fps": 6
+      },
+      "walk": {
+        "src": "assets/office-characters/linh/walk.png",
+        "frames": 8,
+        "fps": 10
+      },
+      "drinking": {
+        "src": "assets/office-characters/linh/drinking.png",
+        "frames": 8,
+        "fps": 8
+      },
+      "waving": {
+        "src": "assets/office-characters/linh/waving.png",
+        "frames": 6,
+        "fps": 10
+      }
+    }
+  },
+  "ha": {
+    "sourceName": "Jade",
+    "palette": "c",
+    "frame": {
+      "w": 84,
+      "h": 124
+    },
+    "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "anchor": {
+      "x": 42,
+      "y": 104
+    },
+    "scale": 1.25,
+    "portrait": "assets/office-characters/ha/portrait.png",
+    "clips": {
+      "idle": {
+        "src": "assets/office-characters/ha/idle.png",
+        "frames": 4,
+        "fps": 6
+      },
+      "walk": {
+        "src": "assets/office-characters/ha/walk.png",
+        "frames": 8,
+        "fps": 10
+      },
+      "drinking": {
+        "src": "assets/office-characters/ha/drinking.png",
+        "frames": 8,
+        "fps": 8
+      },
+      "waving": {
+        "src": "assets/office-characters/ha/waving.png",
+        "frames": 6,
+        "fps": 10
+      }
+    }
+  },
+  "son": {
+    "sourceName": "Theo",
+    "palette": "a",
+    "frame": {
+      "w": 84,
+      "h": 124
+    },
+    "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "anchor": {
+      "x": 42,
+      "y": 104
+    },
+    "scale": 1.25,
+    "portrait": "assets/office-characters/son/portrait.png",
+    "clips": {
+      "idle": {
+        "src": "assets/office-characters/son/idle.png",
+        "frames": 4,
+        "fps": 6
+      },
+      "walk": {
+        "src": "assets/office-characters/son/walk.png",
+        "frames": 8,
+        "fps": 10
+      },
+      "drinking": {
+        "src": "assets/office-characters/son/drinking.png",
+        "frames": 8,
+        "fps": 8
+      },
+      "waving": {
+        "src": "assets/office-characters/son/waving.png",
+        "frames": 6,
+        "fps": 10
+      }
+    }
+  },
+  "an": {
+    "sourceName": "Otto",
+    "palette": "b",
+    "frame": {
+      "w": 84,
+      "h": 124
+    },
+    "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "anchor": {
+      "x": 42,
+      "y": 104
+    },
+    "scale": 1.25,
+    "portrait": "assets/office-characters/an/portrait.png",
+    "clips": {
+      "idle": {
+        "src": "assets/office-characters/an/idle.png",
+        "frames": 4,
+        "fps": 6
+      },
+      "walk": {
+        "src": "assets/office-characters/an/walk.png",
+        "frames": 8,
+        "fps": 10
+      },
+      "drinking": {
+        "src": "assets/office-characters/an/drinking.png",
+        "frames": 8,
+        "fps": 8
+      },
+      "waving": {
+        "src": "assets/office-characters/an/waving.png",
+        "frames": 6,
+        "fps": 10
+      }
+    }
+  },
+  "nam": {
+    "sourceName": "Victor",
+    "palette": "a",
+    "frame": {
+      "w": 84,
+      "h": 124
+    },
+    "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "anchor": {
+      "x": 42,
+      "y": 104
+    },
+    "scale": 1.25,
+    "portrait": "assets/office-characters/nam/portrait.png",
+    "clips": {
+      "idle": {
+        "src": "assets/office-characters/nam/idle.png",
+        "frames": 4,
+        "fps": 6
+      },
+      "walk": {
+        "src": "assets/office-characters/nam/walk.png",
+        "frames": 8,
+        "fps": 10
+      },
+      "drinking": {
+        "src": "assets/office-characters/nam/drinking.png",
+        "frames": 8,
+        "fps": 8
+      },
+      "waving": {
+        "src": "assets/office-characters/nam/waving.png",
+        "frames": 6,
+        "fps": 10
+      }
+    }
+  },
+  "mai": {
+    "sourceName": "Maya",
+    "palette": "b",
+    "frame": {
+      "w": 84,
+      "h": 124
+    },
+    "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "anchor": {
+      "x": 42,
+      "y": 104
+    },
+    "scale": 1.25,
+    "portrait": "assets/office-characters/mai/portrait.png",
+    "clips": {
+      "idle": {
+        "src": "assets/office-characters/mai/idle.png",
+        "frames": 4,
+        "fps": 6
+      },
+      "walk": {
+        "src": "assets/office-characters/mai/walk.png",
+        "frames": 8,
+        "fps": 10
+      },
+      "drinking": {
+        "src": "assets/office-characters/mai/drinking.png",
+        "frames": 8,
+        "fps": 8
+      },
+      "waving": {
+        "src": "assets/office-characters/mai/waving.png",
+        "frames": 6,
+        "fps": 10
+      }
+    }
+  },
+  "bao": {
+    "sourceName": "Hugo",
+    "palette": "c",
+    "frame": {
+      "w": 84,
+      "h": 124
+    },
+    "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "anchor": {
+      "x": 42,
+      "y": 104
+    },
+    "scale": 1.25,
+    "portrait": "assets/office-characters/bao/portrait.png",
+    "clips": {
+      "idle": {
+        "src": "assets/office-characters/bao/idle.png",
+        "frames": 4,
+        "fps": 6
+      },
+      "walk": {
+        "src": "assets/office-characters/bao/walk.png",
+        "frames": 8,
+        "fps": 10
+      },
+      "drinking": {
+        "src": "assets/office-characters/bao/drinking.png",
+        "frames": 8,
+        "fps": 8
+      },
+      "waving": {
+        "src": "assets/office-characters/bao/waving.png",
+        "frames": 6,
+        "fps": 10
+      }
+    }
+  },
+  "duc": {
+    "sourceName": "Leo",
+    "palette": "a",
+    "frame": {
+      "w": 84,
+      "h": 124
+    },
+    "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "anchor": {
+      "x": 42,
+      "y": 104
+    },
+    "scale": 1.25,
+    "portrait": "assets/office-characters/duc/portrait.png",
+    "clips": {
+      "idle": {
+        "src": "assets/office-characters/duc/idle.png",
+        "frames": 4,
+        "fps": 6
+      },
+      "walk": {
+        "src": "assets/office-characters/duc/walk.png",
+        "frames": 8,
+        "fps": 10
+      },
+      "drinking": {
+        "src": "assets/office-characters/duc/drinking.png",
+        "frames": 8,
+        "fps": 8
+      },
+      "waving": {
+        "src": "assets/office-characters/duc/waving.png",
+        "frames": 6,
+        "fps": 10
+      }
+    }
+  },
+  "lan": {
+    "sourceName": "Rosa",
+    "palette": "a",
+    "frame": {
+      "w": 84,
+      "h": 124
+    },
+    "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "anchor": {
+      "x": 42,
+      "y": 104
+    },
+    "scale": 1.25,
+    "portrait": "assets/office-characters/lan/portrait.png",
+    "clips": {
+      "idle": {
+        "src": "assets/office-characters/lan/idle.png",
+        "frames": 4,
+        "fps": 6
+      },
+      "walk": {
+        "src": "assets/office-characters/lan/walk.png",
+        "frames": 8,
+        "fps": 10
+      },
+      "drinking": {
+        "src": "assets/office-characters/lan/drinking.png",
+        "frames": 8,
+        "fps": 8
+      },
+      "waving": {
+        "src": "assets/office-characters/lan/waving.png",
+        "frames": 6,
+        "fps": 10
+      }
+    }
+  },
+  "vy": {
+    "sourceName": "Nina",
+    "palette": "b",
+    "frame": {
+      "w": 84,
+      "h": 124
+    },
+    "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "anchor": {
+      "x": 42,
+      "y": 104
+    },
+    "scale": 1.25,
+    "portrait": "assets/office-characters/vy/portrait.png",
+    "clips": {
+      "idle": {
+        "src": "assets/office-characters/vy/idle.png",
+        "frames": 4,
+        "fps": 6
+      },
+      "walk": {
+        "src": "assets/office-characters/vy/walk.png",
+        "frames": 8,
+        "fps": 10
+      },
+      "drinking": {
+        "src": "assets/office-characters/vy/drinking.png",
+        "frames": 8,
+        "fps": 8
+      },
+      "waving": {
+        "src": "assets/office-characters/vy/waving.png",
+        "frames": 6,
+        "fps": 10
+      }
+    }
+  },
+  "nhi": {
+    "sourceName": "Lia",
+    "palette": "c",
+    "frame": {
+      "w": 84,
+      "h": 124
+    },
+    "rows": [
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE",
+      "E",
+      "SE"
+    ],
+    "anchor": {
+      "x": 42,
+      "y": 104
+    },
+    "scale": 1.25,
+    "portrait": "assets/office-characters/nhi/portrait.png",
+    "clips": {
+      "idle": {
+        "src": "assets/office-characters/nhi/idle.png",
+        "frames": 4,
+        "fps": 6
+      },
+      "walk": {
+        "src": "assets/office-characters/nhi/walk.png",
+        "frames": 8,
+        "fps": 10
+      },
+      "drinking": {
+        "src": "assets/office-characters/nhi/drinking.png",
+        "frames": 8,
+        "fps": 8
+      },
+      "waving": {
+        "src": "assets/office-characters/nhi/waving.png",
+        "frames": 6,
+        "fps": 10
+      }
+    }
+  }
+}

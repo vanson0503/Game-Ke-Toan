@@ -1,0 +1,30 @@
+[
+  {
+    "id": "coffee",
+    "name": "Cà phê sữa đá Sài Gòn",
+    "icon": "☕",
+    "price": 100,
+    "desc": "Đặt ly cà phê lên bàn làm việc 2.5D & +15 giây mọi chế độ đua giờ."
+  },
+  {
+    "id": "casio",
+    "name": "Máy tính Casio huyền thoại",
+    "icon": "🧮",
+    "price": 180,
+    "desc": "Xuất hiện trên bàn làm việc 2.5D & Tăng vĩnh viễn +25% Xu KPI nhận được."
+  },
+  {
+    "id": "magnifier",
+    "name": "Kính lúp Kiểm toán",
+    "icon": "🔎",
+    "price": 160,
+    "desc": "Mở khóa nút Gợi ý soi lỗi miễn phí (1 lần/ca) khi Soi Hóa Đơn."
+  },
+  {
+    "id": "aiSoftware",
+    "name": "Màn hình đôi Kế toán AI",
+    "icon": "🖥️",
+    "price": 240,
+    "desc": "Nâng cấp bàn làm việc 2 màn hình 2.5D & Miễn phạt 1 lần định khoản sai mỗi ca."
+  }
+]

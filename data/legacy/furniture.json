@@ -1,0 +1,227 @@
+[
+  {
+    "id": "rec_desk",
+    "type": "reception_desk",
+    "x": 200,
+    "y": 230,
+    "w": 160,
+    "h": 55,
+    "label": "Quầy Lễ Tân",
+    "action": "invoice",
+    "prompt": "Nhận & Soi Hóa Đơn GTGT"
+  },
+  {
+    "id": "audit_table",
+    "type": "meeting_table",
+    "x": 130,
+    "y": 380,
+    "w": 150,
+    "h": 70,
+    "label": "Bàn Tiếp Đoàn Thuế",
+    "action": "tax_audit",
+    "prompt": "Giải trình Thanh tra Thuế"
+  },
+  {
+    "id": "rec_plant1",
+    "type": "plant",
+    "x": 95,
+    "y": 140,
+    "w": 36,
+    "h": 36
+  },
+  {
+    "id": "rec_sofa",
+    "type": "sofa",
+    "x": 380,
+    "y": 160,
+    "w": 110,
+    "h": 50
+  },
+  {
+    "id": "player_desk",
+    "type": "player_desk",
+    "x": 750,
+    "y": 250,
+    "w": 150,
+    "h": 65,
+    "label": "Bàn Kế Toán Trưởng (Bạn)",
+    "action": "workstation",
+    "prompt": "Ngồi vào Máy tính Kế toán"
+  },
+  {
+    "id": "tt200_cabinet",
+    "type": "filing_cabinet",
+    "x": 600,
+    "y": 145,
+    "w": 120,
+    "h": 48,
+    "label": "Tủ Sổ Cái & TT200",
+    "action": "handbook",
+    "prompt": "Tra cứu Sổ tay Thông tư 200"
+  },
+  {
+    "id": "printer_einv",
+    "type": "printer",
+    "x": 980,
+    "y": 150,
+    "w": 85,
+    "h": 50,
+    "label": "Máy In HĐĐT",
+    "action": "invoice",
+    "prompt": "Kiểm tra Hóa đơn mới in"
+  },
+  {
+    "id": "acc_desk_sub",
+    "type": "staff_desk",
+    "x": 610,
+    "y": 380,
+    "w": 120,
+    "h": 55
+  },
+  {
+    "id": "acc_plant",
+    "type": "plant",
+    "x": 1060,
+    "y": 440,
+    "w": 36,
+    "h": 36
+  },
+  {
+    "id": "ceo_desk",
+    "type": "ceo_desk",
+    "x": 1340,
+    "y": 230,
+    "w": 170,
+    "h": 70,
+    "label": "Bàn Tổng Giám Đốc",
+    "action": "survival",
+    "prompt": "Họp Chiến lược Mùa Quyết Toán"
+  },
+  {
+    "id": "ceo_sofa",
+    "type": "sofa_red",
+    "x": 1190,
+    "y": 380,
+    "w": 130,
+    "h": 55
+  },
+  {
+    "id": "ceo_shelf",
+    "type": "bookshelf",
+    "x": 1240,
+    "y": 140,
+    "w": 140,
+    "h": 45
+  },
+  {
+    "id": "ceo_bonsai",
+    "type": "plant_gold",
+    "x": 1545,
+    "y": 155,
+    "w": 42,
+    "h": 42
+  },
+  {
+    "id": "coffee_bar",
+    "type": "coffee_machine",
+    "x": 130,
+    "y": 675,
+    "w": 140,
+    "h": 52,
+    "label": "Quầy Pha Cà Phê",
+    "action": "coffee_heal",
+    "prompt": "Pha Cà phê hồi Tinh thần"
+  },
+  {
+    "id": "vending_shop",
+    "type": "vending_machine",
+    "x": 330,
+    "y": 670,
+    "w": 90,
+    "h": 58,
+    "label": "Cửa Hàng Tiện Ích KPI",
+    "action": "shop",
+    "prompt": "Mua Trang bị Văn phòng"
+  },
+  {
+    "id": "pantry_table",
+    "type": "round_table",
+    "x": 220,
+    "y": 870,
+    "w": 90,
+    "h": 75
+  },
+  {
+    "id": "water_cooler",
+    "type": "water_cooler",
+    "x": 465,
+    "y": 675,
+    "w": 40,
+    "h": 42
+  },
+  {
+    "id": "sales_desk1",
+    "type": "staff_desk",
+    "x": 640,
+    "y": 730,
+    "w": 130,
+    "h": 58,
+    "label": "Bàn Công Nợ & Sales",
+    "action": "journal_sales",
+    "prompt": "Định khoản Doanh thu & Công nợ"
+  },
+  {
+    "id": "sales_desk2",
+    "type": "staff_desk",
+    "x": 880,
+    "y": 730,
+    "w": 130,
+    "h": 58
+  },
+  {
+    "id": "sales_board",
+    "type": "whiteboard",
+    "x": 760,
+    "y": 655,
+    "w": 130,
+    "h": 35,
+    "label": "Bảng KPI Doanh Số",
+    "action": "badges",
+    "prompt": "Xem Bảng Thành Tích KPI"
+  },
+  {
+    "id": "sales_plant",
+    "type": "plant",
+    "x": 575,
+    "y": 970,
+    "w": 36,
+    "h": 36
+  },
+  {
+    "id": "wh_rack1",
+    "type": "warehouse_rack",
+    "x": 1190,
+    "y": 680,
+    "w": 150,
+    "h": 62
+  },
+  {
+    "id": "wh_rack2",
+    "type": "warehouse_rack",
+    "x": 1410,
+    "y": 680,
+    "w": 150,
+    "h": 62
+  },
+  {
+    "id": "wh_boxes",
+    "type": "pallet_boxes",
+    "x": 1440,
+    "y": 900,
+    "w": 110,
+    "h": 65,
+    "label": "Khu Kiểm Kê Hàng Tồn",
+    "action": "journal_warehouse",
+    "prompt": "Kiểm kê Kho & Giá vốn (90s)"
+  }
+]

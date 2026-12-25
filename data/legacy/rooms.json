@@ -1,0 +1,156 @@
+[
+  {
+    "id": "reception",
+    "name": "Sảnh Lễ Tân & Tiếp Đoàn Thuế",
+    "x": 60,
+    "y": 80,
+    "w": 480,
+    "h": 440,
+    "floorType": "marble",
+    "floorColor": "#EEF2F6",
+    "accentColor": "#CBD5E1",
+    "wallColor": "#334155",
+    "doors": [
+      {
+        "side": "right",
+        "offset": 220,
+        "size": 90
+      },
+      {
+        "side": "bottom",
+        "offset": 240,
+        "size": 100
+      }
+    ]
+  },
+  {
+    "id": "accounting",
+    "name": "Phòng Kế Toán - Tài Chính",
+    "x": 540,
+    "y": 80,
+    "w": 580,
+    "h": 440,
+    "floorType": "carpet_teal",
+    "floorColor": "#E6F4F1",
+    "accentColor": "#CCE8E1",
+    "wallColor": "#1B365D",
+    "doors": [
+      {
+        "side": "left",
+        "offset": 220,
+        "size": 90
+      },
+      {
+        "side": "right",
+        "offset": 220,
+        "size": 90
+      },
+      {
+        "side": "bottom",
+        "offset": 260,
+        "size": 110
+      }
+    ]
+  },
+  {
+    "id": "ceo",
+    "name": "Phòng Tổng Giám Đốc (CEO)",
+    "x": 1120,
+    "y": 80,
+    "w": 500,
+    "h": 440,
+    "floorType": "wood_oak",
+    "floorColor": "#EAD7C0",
+    "accentColor": "#DEC3A3",
+    "wallColor": "#451A03",
+    "doors": [
+      {
+        "side": "left",
+        "offset": 220,
+        "size": 90
+      },
+      {
+        "side": "bottom",
+        "offset": 220,
+        "size": 90
+      }
+    ]
+  },
+  {
+    "id": "pantry",
+    "name": "Khu Pantry & Cà Phê Công Sở",
+    "x": 60,
+    "y": 600,
+    "w": 480,
+    "h": 440,
+    "floorType": "checker",
+    "floorColor": "#FEF3C7",
+    "accentColor": "#FDE68A",
+    "wallColor": "#0F766E",
+    "doors": [
+      {
+        "side": "top",
+        "offset": 240,
+        "size": 100
+      },
+      {
+        "side": "right",
+        "offset": 200,
+        "size": 90
+      }
+    ]
+  },
+  {
+    "id": "sales",
+    "name": "Phòng Kinh Doanh & Công Nợ",
+    "x": 540,
+    "y": 600,
+    "w": 580,
+    "h": 440,
+    "floorType": "carpet_blue",
+    "floorColor": "#E8EEF9",
+    "accentColor": "#D5E1F5",
+    "wallColor": "#1E40AF",
+    "doors": [
+      {
+        "side": "top",
+        "offset": 260,
+        "size": 110
+      },
+      {
+        "side": "left",
+        "offset": 200,
+        "size": 90
+      },
+      {
+        "side": "right",
+        "offset": 200,
+        "size": 90
+      }
+    ]
+  },
+  {
+    "id": "warehouse",
+    "name": "Kho Hàng Hóa & Vật Tư",
+    "x": 1120,
+    "y": 600,
+    "w": 500,
+    "h": 440,
+    "floorType": "concrete",
+    "floorColor": "#E2E8F0",
+    "accentColor": "#CBD5E1",
+    "wallColor": "#475569",
+    "doors": [
+      {
+        "side": "top",
+        "offset": 220,
+        "size": 90
+      },
+      {
+        "side": "left",
+        "offset": 200,
+        "size": 90
+      }
+    ]
+  }
+]

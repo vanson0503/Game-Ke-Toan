@@ -1,0 +1,26 @@
+[
+  {
+    "id": "q_inv",
+    "title": "Hỗ trợ Lễ tân Linh soi đúng 3 Hóa đơn GTGT",
+    "target": 3,
+    "type": "invoice",
+    "rewardXp": 80,
+    "rewardCoins": 45
+  },
+  {
+    "id": "q_jrn",
+    "title": "Định khoản chuẩn TT200 cho 5 nghiệp vụ phát sinh",
+    "target": 5,
+    "type": "journal",
+    "rewardXp": 100,
+    "rewardCoins": 60
+  },
+  {
+    "id": "q_srv",
+    "title": "Họp với Sếp Hoàng xử lý 4 tháng điều hành tài chính",
+    "target": 4,
+    "type": "survival",
+    "rewardXp": 90,
+    "rewardCoins": 50
+  }
+]

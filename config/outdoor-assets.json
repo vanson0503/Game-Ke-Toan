@@ -1,0 +1,202 @@
+{
+  "courtyard_limestone": {
+    "src": "assets/outdoors/courtyard_limestone.png",
+    "width": 120,
+    "height": 60,
+    "anchorX": 60,
+    "anchorY": 0,
+    "kind": "ground"
+  },
+  "courtyard_limestone_worn": {
+    "src": "assets/outdoors/courtyard_limestone_worn.png",
+    "width": 120,
+    "height": 60,
+    "anchorX": 60,
+    "anchorY": 0,
+    "kind": "ground"
+  },
+  "park_gravel": {
+    "src": "assets/outdoors/park_gravel.png",
+    "width": 120,
+    "height": 60,
+    "anchorX": 60,
+    "anchorY": 0,
+    "kind": "ground"
+  },
+  "park_lawn": {
+    "src": "assets/outdoors/park_lawn.png",
+    "width": 120,
+    "height": 60,
+    "anchorX": 60,
+    "anchorY": 0,
+    "kind": "ground"
+  },
+  "clay_paving": {
+    "src": "assets/outdoors/clay_paving.png",
+    "width": 120,
+    "height": 60,
+    "anchorX": 60,
+    "anchorY": 0,
+    "kind": "ground"
+  },
+  "lawn_path_u": {
+    "src": "assets/outdoors/lawn_path_u.png",
+    "width": 120,
+    "height": 60,
+    "anchorX": 60,
+    "anchorY": 0,
+    "kind": "ground"
+  },
+  "lawn_path_v": {
+    "src": "assets/outdoors/lawn_path_v.png",
+    "width": 120,
+    "height": 60,
+    "anchorX": 60,
+    "anchorY": 0,
+    "kind": "ground"
+  },
+  "courtyard_bench_u": {
+    "src": "assets/outdoors/courtyard_bench_u.png",
+    "width": 76,
+    "height": 77,
+    "anchorX": 37.031,
+    "anchorY": 30.938,
+    "kind": "tile"
+  },
+  "courtyard_bench_v": {
+    "src": "assets/outdoors/courtyard_bench_v.png",
+    "width": 76,
+    "height": 77,
+    "anchorX": 38.906,
+    "anchorY": 30.938,
+    "kind": "tile"
+  },
+  "raised_planter_u": {
+    "src": "assets/outdoors/raised_planter_u.png",
+    "width": 78,
+    "height": 60,
+    "anchorX": 17.812,
+    "anchorY": 20.625,
+    "kind": "tile"
+  },
+  "raised_planter_v": {
+    "src": "assets/outdoors/raised_planter_v.png",
+    "width": 78,
+    "height": 60,
+    "anchorX": 60.0,
+    "anchorY": 20.625,
+    "kind": "tile"
+  },
+  "clipped_hedge_u": {
+    "src": "assets/outdoors/clipped_hedge_u.png",
+    "width": 73,
+    "height": 70,
+    "anchorX": 12.188,
+    "anchorY": 33.75,
+    "kind": "tile"
+  },
+  "clipped_hedge_v": {
+    "src": "assets/outdoors/clipped_hedge_v.png",
+    "width": 73,
+    "height": 70,
+    "anchorX": 60.0,
+    "anchorY": 33.75,
+    "kind": "tile"
+  },
+  "stone_fountain_basin": {
+    "src": "assets/outdoors/stone_fountain_basin.png",
+    "width": 108,
+    "height": 70,
+    "anchorX": 53.906,
+    "anchorY": 12.188,
+    "kind": "tile"
+  },
+  "fountain_pedestal": {
+    "src": "assets/outdoors/fountain_pedestal.png",
+    "width": 42,
+    "height": 50,
+    "anchorX": 20.625,
+    "anchorY": 23.906,
+    "kind": "tile"
+  },
+  "pergola_post": {
+    "src": "assets/outdoors/pergola_post.png",
+    "width": 9,
+    "height": 107,
+    "anchorX": 4.219,
+    "anchorY": 105.0,
+    "kind": "tile"
+  },
+  "stone_boundary_pillar": {
+    "src": "assets/outdoors/stone_boundary_pillar.png",
+    "width": 16,
+    "height": 55,
+    "anchorX": 7.969,
+    "anchorY": 50.625,
+    "kind": "tile"
+  },
+  "asphalt_plain": {
+    "src": "assets/outdoors/asphalt_plain.png",
+    "width": 120,
+    "height": 60,
+    "anchorX": 60,
+    "anchorY": 0,
+    "kind": "ground"
+  },
+  "wall_plaster_v": {
+    "src": "assets/outdoors/wall_plaster_v.png",
+    "width": 60,
+    "height": 151,
+    "anchorX": 60.0,
+    "anchorY": 126.094,
+    "kind": "tile"
+  },
+  "storefront_window_v": {
+    "src": "assets/outdoors/storefront_window_v.png",
+    "width": 60,
+    "height": 151,
+    "anchorX": 60.0,
+    "anchorY": 126.094,
+    "kind": "tile"
+  },
+  "storefront_open_doorway_v": {
+    "src": "assets/outdoors/storefront_open_doorway_v.png",
+    "width": 60,
+    "height": 151,
+    "anchorX": 60.0,
+    "anchorY": 126.094,
+    "kind": "tile"
+  },
+  "tree_1": {
+    "src": "assets/outdoors/tree_1.png",
+    "width": 141,
+    "height": 234,
+    "anchorX": 70.5,
+    "anchorY": 232,
+    "kind": "point"
+  },
+  "tree_2": {
+    "src": "assets/outdoors/tree_2.png",
+    "width": 128,
+    "height": 138,
+    "anchorX": 64.0,
+    "anchorY": 136,
+    "kind": "point"
+  },
+  "tree_3": {
+    "src": "assets/outdoors/tree_3.png",
+    "width": 96,
+    "height": 120,
+    "anchorX": 48.0,
+    "anchorY": 118,
+    "kind": "point"
+  },
+  "jail_concrete": {
+    "src": "assets/outdoors/jail_concrete.png",
+    "width": 120,
+    "height": 60,
+    "anchorX": 60,
+    "anchorY": 0,
+    "kind": "ground"
+  }
+}

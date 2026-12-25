@@ -1,0 +1,23 @@
+{
+  "levels": {
+    "1": { "name":"Cảnh cáo bằng sticker", "rounds":0, "coins":5, "lines":["Máy in nhả ra một sticker mặt buồn. Sổ KPI ghi một lời nhắc.","Sếp nhìn bảng tính, thở dài đúng một ô Excel.","Chiếc máy tính bấm ra chữ 'hmm' và tặng bạn một sticker cần cẩn thận."] },
+    "2": { "name":"Lao động công ích văn phòng", "rounds":2, "coins":12, "lines":["Bạn được giao phân loại cả núi chứng từ biết nói. Mỗi câu ôn đúng giúp dọn một chồng.","Hội đồng KPI cử bạn làm tình nguyện viên sắp xếp thư mục. Máy in xin được nghỉ phép.","Bạn phải dạy máy photocopy phân biệt Nợ và Có. Nó chỉ chịu nghe khi bạn trả lời đúng.","Ca công ích hôm nay là gỡ nhãn dán khỏi ống bút của phòng kế toán."] },
+    "3": { "name":"Nhà tù KPI", "rounds":4, "coins":25, "lines":["Hội đồng KPI đưa bạn đến nhà tù giấy A4 trong 5 phút.","Bạn được nghỉ bắt buộc tại nhà tù KPI. Một hóa đơn biết nói đang chờ trong phòng.","Máy in đã đóng dấu án 5 phút. Bạn có thể đi lại trong khu nhà tù."] }
+  },
+  "invoiceSeverity": { "math":1, "mst":2, "signature":2, "personal":2, "cash20":2, "blacklist":3 },
+  "reactions": {
+    "invoice":["Hóa đơn tự cuộn lại và xin gặp kiểm toán viên.","Máy quét phát tiếng bíp đầy thất vọng."],
+    "journal":["Hai tài khoản Nợ và Có giận nhau, nhất quyết không chịu cân.","Sổ cái dựng bảng 'xin hãy đọc kỹ' bằng giấy nhớ."],
+    "survival":["Sếp Nam mở cuộc họp khẩn với chiếc cốc cà phê.","Hội đồng KPI gõ bút lên bàn. Chiếc bút cũng có vẻ lo lắng."]
+  },
+  "review": [
+    { "q":"Khi số tiền trên hóa đơn lệch tổng chi tiết, bước phù hợp là gì?", "options":["Đối chiếu số lượng, đơn giá và phép tính","Sửa tổng cho đẹp","Bỏ qua chênh lệch"], "answer":0, "why":"Đối chiếu từng dòng giúp tìm nguyên nhân chênh lệch." },
+    { "q":"Khi mã số thuế khác hồ sơ đối chiếu, bạn nên làm gì?", "options":["Xác minh thông tin bên liên quan","Đoán mã số gần nhất","Xóa mã số thuế"], "answer":0, "why":"Thông tin nhận diện cần được xác minh trước khi xử lý." },
+    { "q":"Khi ghi sổ có sai sót, cách xử lý nào giúp truy vết?", "options":["Lập điều chỉnh có căn cứ và lưu hồ sơ","Xóa mọi dấu vết","Đổi số tùy ý"], "answer":0, "why":"Hồ sơ điều chỉnh giúp người đọc theo dõi nguyên nhân và cách sửa." },
+    { "q":"Khoản tiền vào ngân hàng chưa rõ người gửi cần được xử lý thế nào?", "options":["Xác minh nguồn tiền trước khi đối trừ","Gán cho khách bất kỳ","Ghi doanh thu ngay"], "answer":0, "why":"Xác minh giúp tránh đối trừ sai công nợ." },
+    { "q":"Vì sao tổng Nợ và tổng Có của một bút toán phải cân bằng?", "options":["Để bảo đảm nguyên tắc ghi sổ kép","Để bảng trông đối xứng","Chỉ để in đẹp"], "answer":0, "why":"Mỗi nghiệp vụ ghi sổ kép phải có tổng phát sinh Nợ bằng tổng phát sinh Có." },
+    { "q":"Trước khi chi tạm ứng, hồ sơ nào hữu ích?", "options":["Đề nghị và phê duyệt phù hợp","Một lời đoán","Chỉ tên người nhận"], "answer":0, "why":"Hồ sơ phê duyệt giúp xác định mục đích và trách nhiệm." },
+    { "q":"Khi kiểm kê thiếu hàng so với sổ, bước đầu là gì?", "options":["Lập biên bản và đối chiếu chứng từ","Sửa số tồn ngay","Bỏ qua vì số nhỏ"], "answer":0, "why":"Đối chiếu chứng từ và biên bản giúp tìm nguyên nhân." },
+    { "q":"Khách hàng trả nợ bằng chuyển khoản, tài khoản tiền gửi biến động thế nào?", "options":["Tăng bên Nợ","Tăng bên Có","Không thay đổi"], "answer":0, "why":"Tiền gửi ngân hàng là tài sản, tăng ghi Nợ." }
+  ]
+}

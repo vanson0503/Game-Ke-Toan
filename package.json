@@ -1,0 +1,20 @@
+{
+  "name": "chief-accountant-online",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "npm run build:multiplayer",
+    "start": "npm run start:multiplayer",
+    "build:multiplayer": "node tools/run_python.mjs tools/build_multiplayer.py && node server/admin-report.js",
+    "start:multiplayer": "npm run build:multiplayer && node server/game-server.js",
+    "records": "node server/records.js",
+    "create-admin": "node server/create-admin.js",
+    "test": "node --test tests/*.test.js",
+    "assets": "node tools/run_python.mjs tools/generate_assets.py"
+  },
+  "dependencies": {
+    "ws": "^8.23.4"
+  },
+  "engines": {"node": ">=24"}
+}

@@ -1,0 +1,20 @@
+{
+  "enabled": true,
+  "legacyRooms": ["warehouse", "shop", "pantry"],
+  "oakRooms": ["reception", "director", "hr", "tax"],
+  "furniture": {
+    "desk": {"id": "straight-office-desk", "view": "sw", "onTop": "desktop-computer-with-monitor"},
+    "executive": {"id": "straight-office-desk", "view": "sw", "onTop": "desktop-computer-with-monitor"},
+    "executive_north": {"id": "straight-office-desk", "view": "ne", "onTop": "desktop-computer-with-monitor"},
+    "counter": {"id": "straight-office-desk", "view": "sw", "repeat": 2, "onTop": "desktop-computer-with-monitor"},
+    "kiosk": {"id": "lateral-filing-cabinet", "view": "sw"},
+    "sofa": {"id": "visitor-chair", "view": "sw", "repeat": 2},
+    "chair": {"id": "mesh-task-chair", "view": "sw"},
+    "plant": {"id": "large-plant-in-a-planter-box", "view": "sw"},
+    "cabinet": {"id": "lateral-filing-cabinet", "view": "sw"},
+    "cabinet_north": {"id": "lateral-filing-cabinet", "view": "ne"},
+    "shelf": {"id": "open-shelf-with-binders", "view": "sw"},
+    "roundtable": {"id": "small-round-meeting-table", "view": "sw", "onTop": "coffee-mug-and-thermos"},
+    "conference": {"id": "straight-office-desk", "view": "sw", "repeat": 3, "rows": 2}
+  }
+}

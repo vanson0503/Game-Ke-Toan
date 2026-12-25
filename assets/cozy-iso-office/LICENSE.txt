@@ -1,0 +1,17 @@
+Cozy Iso Office: Free Work and Meeting Room Set - License
+
+Copyright (c) 2026 Ternkiln Studio. All rights reserved except as granted below.
+
+This license covers the files in this free set. The full pack is sold separately under its own license with the same terms.
+
+1. You may use the files in this free set, as they are or modified, in commercial and non-commercial games, including
+   games you sell, and in the trailers, screenshots and store pages of those games.
+2. You may modify the files in any way for use in those games.
+3. You may not resell, redistribute, sublicense or share the files themselves, original or modified, whether alone,
+   as part of another asset pack, tileset, template or library, or through any marketplace or download site. Shipping
+   them inside a compiled or packaged game is allowed; making them available as standalone files is not.
+4. Credit is appreciated but not required.
+5. THE FILES ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. IN NO EVENT SHALL THE COPYRIGHT
+   HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE USE OF THE FILES.
+
+Questions: ternkilnstudio@gmail.com

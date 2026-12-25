@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tài khoản · Kế Toán Trưởng Đại Chiến</title>
+  <style>
+    :root{font-family:"Segoe UI",system-ui,sans-serif;color:#edf4ed;background:#0b1820;--panel:#1a3038;--line:#3b5a5c;--mint:#9bd4b7;--gold:#e2c18a;--green:#2c896f}
+    *{box-sizing:border-box}body{min-height:100vh;margin:0;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 18% 5%,#2b4c52,#10232b 45%,#09141c)}
+    main{width:min(440px,100%);border:1px solid #466561;border-radius:20px;background:linear-gradient(145deg,#213d43,#152a33);box-shadow:0 20px 70px #020a0f99;padding:28px}
+    .mark{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:#2b514e;border:1px solid #638575;color:var(--gold);font-size:27px;margin-bottom:15px}
+    h1{font-size:25px;margin:0 0 7px;letter-spacing:-.7px}p{color:#abc0bd;line-height:1.5;margin:0 0 20px}.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:0 -4px 22px;padding:0 4px}.tabs button{flex:1;border:0;border-bottom:2px solid transparent;border-radius:7px 7px 0 0;background:transparent;color:#abc0bd;padding:11px;cursor:pointer;font:inherit;font-weight:700}.tabs button.active{color:var(--mint);border-color:var(--mint);background:#29484a66}
+    form{display:grid;gap:13px}label{display:grid;gap:6px;color:#dbe8df;font-size:13px;font-weight:650}input{width:100%;border:1px solid #557273;border-radius:9px;padding:11px 12px;background:#10252d;color:#f2f5ec;font:inherit}input:focus{outline:2px solid var(--mint);outline-offset:1px}button.submit{border:1px solid #4ba487;border-radius:9px;padding:11px 14px;background:var(--green);color:#fff;font:inherit;font-weight:750;cursor:pointer;margin-top:4px}.submit:hover{background:#369b7d}button:disabled{opacity:.6;cursor:wait}.message{min-height:24px;margin:3px 0 0;color:#f0c795;font-size:13px}.back{display:inline-block;margin-top:22px;color:var(--mint);text-decoration:none;font-size:13px}.back:hover{text-decoration:underline}.account{border:1px solid #496965;border-radius:10px;padding:12px;background:#163139;margin-bottom:16px;color:#d9e9dd;font-size:14px}.account strong{color:var(--gold)}[hidden]{display:none!important}
+  </style>
+</head>
+<body>
+  <main>
+    <div class="mark" aria-hidden="true">✦</div>
+    <h1>Tài khoản người chơi</h1>
+    <p>Đăng nhập để tiếp tục trò chơi hoặc mở khu vực quản trị nếu bạn có quyền admin.</p>
+    <div id="account" class="account" hidden></div>
+    <div class="tabs" role="tablist">
+      <button id="login-tab" class="active" type="button" role="tab">Đăng nhập</button>
+      <button id="register-tab" type="button" role="tab">Đăng ký</button>
+    </div>
+    <form id="auth-form">
+      <label>Tên tài khoản<input id="username" name="username" required minlength="3" maxlength="32" autocomplete="username"></label>
+      <label id="display-name-field" hidden>Tên hiển thị<input id="displayName" name="displayName" minlength="2" maxlength="24" autocomplete="nickname"></label>
+      <label>Mật khẩu<input id="password" name="password" required minlength="8" type="password" autocomplete="current-password"></label>
+      <label id="confirm-field" hidden>Xác nhận mật khẩu<input id="confirm" name="confirm" minlength="8" type="password" autocomplete="new-password"></label>
+      <button class="submit" id="submit" type="submit">Đăng nhập</button>
+      <p class="message" id="message" role="status" aria-live="polite"></p>
+    </form>
+    <a class="back" href="/">← Quay lại game</a>
+  </main>
+  <script>
+    (() => {
+      const $=id=>document.getElementById(id), query=new URLSearchParams(location.search);
+      let mode=location.pathname==='/register'?'register':'login';
+      const next=query.get('next') || '';
+      function setMode(value){
+        mode=value;$('login-tab').classList.toggle('active',mode==='login');$('register-tab').classList.toggle('active',mode==='register');
+        $('display-name-field').hidden=mode!=='register';$('confirm-field').hidden=mode!=='register';
+        $('displayName').required=mode==='register';$('confirm').required=mode==='register';
+        $('password').autocomplete=mode==='register'?'new-password':'current-password';$('submit').textContent=mode==='register'?'Tạo tài khoản':'Đăng nhập';$('message').textContent='';
+      }
+      $('login-tab').onclick=()=>setMode('login');$('register-tab').onclick=()=>setMode('register');setMode(mode);
+      $('auth-form').onsubmit=async event=>{
+        event.preventDefault();$('message').textContent='';$('submit').disabled=true;
+        const body={username:$('username').value,password:$('password').value,next};
+        if(mode==='register'){
+          if($('password').value!==$('confirm').value){$('message').textContent='Mật khẩu xác nhận không khớp.';$('submit').disabled=false;return;}
+          body.displayName=$('displayName').value;
+        }
+        try{
+          const response=await fetch('/api/auth/'+mode,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+          const data=await response.json();
+          if(!response.ok)throw Error(data.error || 'Không thể xử lý yêu cầu.');
+          location.assign(data.redirect || '/');
+        }catch(error){$('message').textContent=error.message;$('submit').disabled=false;}
+      };
+      fetch('/api/auth/me').then(response=>response.json()).then(data=>{
+        if(!data.authenticated)return;
+        const user=data.user;$('account').hidden=false;$('account').textContent='Đang đăng nhập với '+user.username+' · '+user.role;
+        if(user.role==='admin'){
+          const link=document.createElement('a');link.href='/admin';link.textContent=' Mở trang quản trị →';link.style.color='var(--mint)';$('account').append(link);
+        }
+      }).catch(()=>{});
+    })();
+  </script>
+</body>
+</html>

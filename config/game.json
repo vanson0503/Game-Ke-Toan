@@ -1,0 +1,18 @@
+{
+  "title": "Kế Toán Trưởng Đại Chiến",
+  "subtitle": "Hành trình văn phòng 2.5D",
+  "version": "2.0.0",
+  "tileWidth": 80,
+  "tileHeight": 40,
+  "playerSpeed": 4.0,
+  "interactionDistance": 1.45,
+  "saveKey": "chief-office-offline-v2",
+  "defaultAvatar": "linh",
+  "companyName": "CÔNG TY TNHH CÔNG NGHỆ ĐẠI VIỆT",
+  "companyMst": "0108245679",
+  "challengeSeconds": 45,
+  "chatBubbleSeconds": 5,
+  "tasksPerDay": 3,
+  "workdaysPerMonth": 20,
+  "initial": { "xp": 0, "coins": 60, "cash": 100, "tax": 70, "boss": 70, "sanity": 80 }
+}

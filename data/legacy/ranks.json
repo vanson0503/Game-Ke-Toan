@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Thực tập sinh",
+    "minXp": 0
+  },
+  {
+    "name": "Kế toán viên",
+    "minXp": 200
+  },
+  {
+    "name": "Kế toán công nợ",
+    "minXp": 500
+  },
+  {
+    "name": "Kế toán tổng hợp",
+    "minXp": 1000
+  },
+  {
+    "name": "Kế toán trưởng",
+    "minXp": 2000
+  },
+  {
+    "name": "Giám đốc Tài chính CFO",
+    "minXp": 3500
+  }
+]

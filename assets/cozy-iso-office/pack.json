@@ -1,0 +1,803 @@
+{
+ "name": "Cozy Iso Office (free work and meeting room set)",
+ "version": "1.1.1",
+ "tile_px": [
+  80,
+  40
+ ],
+ "units": "1 tile = 1 metre",
+ "size_cm": "[width, depth, height] of the real object",
+ "anchor": "floor corner of the footprint nearest the viewer, in sprite pixel coordinates; anchor_y can be below the last pixel row (round or legged objects)",
+ "footprint_cm": "[cm along the floor edge left of the anchor, cm along the edge right of it], as drawn",
+ "views": {
+  "sw": "front view, faces lower left",
+  "se": "front view, faces lower right",
+  "ne": "back view, faces upper right",
+  "nw": "back view, faces upper left"
+ },
+ "kind": "what the object is, for choosing its layer: wall, wall_decor, floor and rug have layers of their own; half_wall, furniture and prop are drawn back to front",
+ "sample": "21 of the 98 objects; atlas and atlas_rect fields are left out because the atlases are part of the full pack",
+ "objects": [
+  {
+   "id": "straight-office-desk",
+   "name": "straight office desk",
+   "category": "desks_tables",
+   "kind": "furniture",
+   "size_cm": [
+    160,
+    80,
+    75
+   ],
+   "views": {
+    "sw": {
+     "file": "sprites/straight-office-desk_sw.png",
+     "w": 96,
+     "h": 84,
+     "anchor_x": 64,
+     "anchor_y": 83,
+     "footprint_cm": [
+      160,
+      80
+     ]
+    },
+    "se": {
+     "file": "sprites/straight-office-desk_se.png",
+     "w": 96,
+     "h": 84,
+     "anchor_x": 31,
+     "anchor_y": 83,
+     "footprint_cm": [
+      80,
+      160
+     ]
+    },
+    "ne": {
+     "file": "sprites/straight-office-desk_ne.png",
+     "w": 96,
+     "h": 84,
+     "anchor_x": 64,
+     "anchor_y": 83,
+     "footprint_cm": [
+      160,
+      80
+     ]
+    },
+    "nw": {
+     "file": "sprites/straight-office-desk_nw.png",
+     "w": 96,
+     "h": 84,
+     "anchor_x": 31,
+     "anchor_y": 83,
+     "footprint_cm": [
+      80,
+      160
+     ]
+    }
+   }
+  },
+  {
+   "id": "mesh-task-chair",
+   "name": "mesh task chair",
+   "category": "seating",
+   "kind": "furniture",
+   "size_cm": [
+    65,
+    65,
+    110
+   ],
+   "views": {
+    "sw": {
+     "file": "sprites/mesh-task-chair_sw.png",
+     "w": 52,
+     "h": 88,
+     "anchor_x": 25,
+     "anchor_y": 91,
+     "footprint_cm": [
+      65,
+      65
+     ]
+    },
+    "se": {
+     "file": "sprites/mesh-task-chair_se.png",
+     "w": 51,
+     "h": 89,
+     "anchor_x": 25,
+     "anchor_y": 92,
+     "footprint_cm": [
+      65,
+      65
+     ]
+    },
+    "ne": {
+     "file": "sprites/mesh-task-chair_ne.png",
+     "w": 52,
+     "h": 81,
+     "anchor_x": 26,
+     "anchor_y": 84,
+     "footprint_cm": [
+      65,
+      65
+     ]
+    },
+    "nw": {
+     "file": "sprites/mesh-task-chair_nw.png",
+     "w": 52,
+     "h": 81,
+     "anchor_x": 25,
+     "anchor_y": 84,
+     "footprint_cm": [
+      65,
+      65
+     ]
+    }
+   }
+  },
+  {
+   "id": "desktop-computer-with-monitor",
+   "name": "desktop computer with monitor",
+   "category": "props_desk",
+   "kind": "prop",
+   "size_cm": [
+    60,
+    30,
+    50
+   ],
+   "views": {
+    "sw": {
+     "file": "sprites/desktop-computer-with-monitor_sw.png",
+     "w": 36,
+     "h": 44,
+     "anchor_x": 15,
+     "anchor_y": 43,
+     "footprint_cm": [
+      30,
+      60
+     ]
+    }
+   }
+  },
+  {
+   "id": "small-desk-plant-in-a-square-pot",
+   "name": "small desk plant in a square pot",
+   "category": "props_desk",
+   "kind": "prop",
+   "size_cm": [
+    14,
+    14,
+    25
+   ],
+   "views": {
+    "sw": {
+     "file": "sprites/small-desk-plant-in-a-square-pot_sw.png",
+     "w": 12,
+     "h": 18,
+     "anchor_x": 6,
+     "anchor_y": 17,
+     "footprint_cm": [
+      14,
+      14
+     ]
+    }
+   }
+  },
+  {
+   "id": "stack-of-paper",
+   "name": "stack of paper",
+   "category": "props_desk",
+   "kind": "prop",
+   "size_cm": [
+    30,
+    22,
+    10
+   ],
+   "views": {
+    "sw": {
+     "file": "sprites/stack-of-paper_sw.png",
+     "w": 21,
+     "h": 15,
+     "anchor_x": 9,
+     "anchor_y": 14,
+     "footprint_cm": [
+      22,
+      30
+     ]
+    }
+   }
+  },
+  {
+   "id": "open-shelf-with-binders",
+   "name": "open shelf with binders",
+   "category": "storage",
+   "kind": "furniture",
+   "size_cm": [
+    100,
+    40,
+    180
+   ],
+   "views": {
+    "sw": {
+     "file": "sprites/open-shelf-with-binders_sw.png",
+     "w": 56,
+     "h": 106,
+     "anchor_x": 38,
+     "anchor_y": 105,
+     "footprint_cm": [
+      100,
+      40
+     ]
+    },
+    "se": {
+     "file": "sprites/open-shelf-with-binders_se.png",
+     "w": 56,
+     "h": 106,
+     "anchor_x": 17,
+     "anchor_y": 105,
+     "footprint_cm": [
+      40,
+      100
+     ]
+    },
+    "ne": {
+     "file": "sprites/open-shelf-with-binders_ne.png",
+     "w": 56,
+     "h": 106,
+     "anchor_x": 38,
+     "anchor_y": 105,
+     "footprint_cm": [
+      100,
+      40
+     ]
+    },
+    "nw": {
+     "file": "sprites/open-shelf-with-binders_nw.png",
+     "w": 56,
+     "h": 106,
+     "anchor_x": 17,
+     "anchor_y": 105,
+     "footprint_cm": [
+      40,
+      100
+     ]
+    }
+   }
+  },
+  {
+   "id": "lateral-filing-cabinet",
+   "name": "lateral filing cabinet",
+   "category": "storage",
+   "kind": "furniture",
+   "size_cm": [
+    100,
+    50,
+    105
+   ],
+   "views": {
+    "sw": {
+     "file": "sprites/lateral-filing-cabinet_sw.png",
+     "w": 60,
+     "h": 79,
+     "anchor_x": 39,
+     "anchor_y": 78,
+     "footprint_cm": [
+      100,
+      50
+     ]
+    },
+    "se": {
+     "file": "sprites/lateral-filing-cabinet_se.png",
+     "w": 60,
+     "h": 78,
+     "anchor_x": 20,
+     "anchor_y": 77,
+     "footprint_cm": [
+      50,
+      100
+     ]
+    },
+    "ne": {
+     "file": "sprites/lateral-filing-cabinet_ne.png",
+     "w": 60,
+     "h": 78,
+     "anchor_x": 40,
+     "anchor_y": 77,
+     "footprint_cm": [
+      100,
+      50
+     ]
+    },
+    "nw": {
+     "file": "sprites/lateral-filing-cabinet_nw.png",
+     "w": 60,
+     "h": 78,
+     "anchor_x": 19,
+     "anchor_y": 77,
+     "footprint_cm": [
+      50,
+      100
+     ]
+    }
+   }
+  },
+  {
+   "id": "large-plant-in-a-planter-box",
+   "name": "large plant in a planter box",
+   "category": "props_equipment",
+   "kind": "prop",
+   "size_cm": [
+    100,
+    40,
+    150
+   ],
+   "views": {
+    "sw": {
+     "file": "sprites/large-plant-in-a-planter-box_sw.png",
+     "w": 56,
+     "h": 77,
+     "anchor_x": 36,
+     "anchor_y": 76,
+     "footprint_cm": [
+      100,
+      40
+     ]
+    }
+   }
+  },
+  {
+   "id": "rug-office-warmgrey-2x3",
+   "name": "office rug 2x3 tiles, warm grey, plain border",
+   "category": "rugs",
+   "kind": "rug",
+   "size_cm": [
+    200,
+    300,
+    1
+   ],
+   "views": {
+    "sw": {
+     "file": "sprites/rug-office-warmgrey-2x3_sw.png",
+     "w": 200,
+     "h": 100,
+     "anchor_x": 80,
+     "anchor_y": 100,
+     "footprint_cm": [
+      200,
+      300
+     ]
+    },
+    "se": {
+     "file": "sprites/rug-office-warmgrey-2x3_se.png",
+     "w": 200,
+     "h": 100,
+     "anchor_x": 120,
+     "anchor_y": 100,
+     "footprint_cm": [
+      300,
+      200
+     ]
+    }
+   }
+  },
+  {
+   "id": "small-round-meeting-table",
+   "name": "small round meeting table",
+   "category": "desks_tables",
+   "kind": "furniture",
+   "size_cm": [
+    100,
+    100,
+    75
+   ],
+   "views": {
+    "sw": {
+     "file": "sprites/small-round-meeting-table_sw.png",
+     "w": 80,
+     "h": 78,
+     "anchor_x": 39,
+     "anchor_y": 81,
+     "footprint_cm": [
+      100,
+      100
+     ]
+    },
+    "se": {
+     "file": "sprites/small-round-meeting-table_se.png",
+     "w": 80,
+     "h": 78,
+     "anchor_x": 39,
+     "anchor_y": 81,
+     "footprint_cm": [
+      100,
+      100
+     ]
+    },
+    "ne": {
+     "file": "sprites/small-round-meeting-table_ne.png",
+     "w": 80,
+     "h": 78,
+     "anchor_x": 39,
+     "anchor_y": 81,
+     "footprint_cm": [
+      100,
+      100
+     ]
+    },
+    "nw": {
+     "file": "sprites/small-round-meeting-table_nw.png",
+     "w": 80,
+     "h": 78,
+     "anchor_x": 39,
+     "anchor_y": 81,
+     "footprint_cm": [
+      100,
+      100
+     ]
+    }
+   }
+  },
+  {
+   "id": "visitor-chair",
+   "name": "visitor chair",
+   "category": "seating",
+   "kind": "furniture",
+   "size_cm": [
+    55,
+    55,
+    85
+   ],
+   "views": {
+    "sw": {
+     "file": "sprites/visitor-chair_sw.png",
+     "w": 44,
+     "h": 66,
+     "anchor_x": 22,
+     "anchor_y": 65,
+     "footprint_cm": [
+      55,
+      55
+     ]
+    },
+    "se": {
+     "file": "sprites/visitor-chair_se.png",
+     "w": 44,
+     "h": 66,
+     "anchor_x": 21,
+     "anchor_y": 65,
+     "footprint_cm": [
+      55,
+      55
+     ]
+    },
+    "ne": {
+     "file": "sprites/visitor-chair_ne.png",
+     "w": 44,
+     "h": 58,
+     "anchor_x": 21,
+     "anchor_y": 57,
+     "footprint_cm": [
+      55,
+      55
+     ]
+    },
+    "nw": {
+     "file": "sprites/visitor-chair_nw.png",
+     "w": 44,
+     "h": 58,
+     "anchor_x": 21,
+     "anchor_y": 57,
+     "footprint_cm": [
+      55,
+      55
+     ]
+    }
+   }
+  },
+  {
+   "id": "coffee-mug-and-thermos",
+   "name": "coffee mug and thermos",
+   "category": "props_desk",
+   "kind": "prop",
+   "size_cm": [
+    22,
+    12,
+    25
+   ],
+   "views": {
+    "sw": {
+     "file": "sprites/coffee-mug-and-thermos_sw.png",
+     "w": 14,
+     "h": 15,
+     "anchor_x": 5,
+     "anchor_y": 14,
+     "footprint_cm": [
+      12,
+      22
+     ]
+    }
+   }
+  },
+  {
+   "id": "office-wall-white-window",
+   "name": "office white wall with window",
+   "category": "office_room_kit",
+   "kind": "wall",
+   "size_cm": [
+    100,
+    15,
+    240
+   ],
+   "views": {
+    "sw": {
+     "file": "sprites/office-wall-white-window_sw.png",
+     "w": 45,
+     "h": 127,
+     "anchor_x": 40,
+     "anchor_y": 127,
+     "footprint_cm": [
+      100,
+      15
+     ]
+    },
+    "se": {
+     "file": "sprites/office-wall-white-window_se.png",
+     "w": 45,
+     "h": 127,
+     "anchor_x": 5,
+     "anchor_y": 127,
+     "footprint_cm": [
+      15,
+      100
+     ]
+    }
+   }
+  },
+  {
+   "id": "office-wall-white-plain",
+   "name": "office white wall",
+   "category": "office_room_kit",
+   "kind": "wall",
+   "size_cm": [
+    100,
+    15,
+    240
+   ],
+   "views": {
+    "sw": {
+     "file": "sprites/office-wall-white-plain_sw.png",
+     "w": 45,
+     "h": 127,
+     "anchor_x": 40,
+     "anchor_y": 127,
+     "footprint_cm": [
+      100,
+      15
+     ]
+    },
+    "se": {
+     "file": "sprites/office-wall-white-plain_se.png",
+     "w": 45,
+     "h": 127,
+     "anchor_x": 5,
+     "anchor_y": 127,
+     "footprint_cm": [
+      15,
+      100
+     ]
+    }
+   }
+  },
+  {
+   "id": "wall-clock",
+   "name": "wall clock (wall overlay)",
+   "category": "wall_decor",
+   "kind": "wall_decor",
+   "size_cm": [
+    42,
+    5,
+    42
+   ],
+   "views": {
+    "sw": {
+     "file": "sprites/wall-clock_sw.png",
+     "w": 19,
+     "h": 21,
+     "anchor_x": 31,
+     "anchor_y": 91,
+     "footprint_cm": [
+      100,
+      15
+     ]
+    },
+    "se": {
+     "file": "sprites/wall-clock_se.png",
+     "w": 19,
+     "h": 21,
+     "anchor_x": -12,
+     "anchor_y": 91,
+     "footprint_cm": [
+      15,
+      100
+     ]
+    }
+   },
+   "mount": "wall overlay: put its anchor on the anchor of a plain office-wall-* sprite of the same view and draw it after all back walls; anchor and footprint_cm are the wall piece's"
+  },
+  {
+   "id": "office-wall-white-door",
+   "name": "office white wall with door",
+   "category": "office_room_kit",
+   "kind": "wall",
+   "size_cm": [
+    100,
+    15,
+    240
+   ],
+   "views": {
+    "sw": {
+     "file": "sprites/office-wall-white-door_sw.png",
+     "w": 45,
+     "h": 127,
+     "anchor_x": 40,
+     "anchor_y": 127,
+     "footprint_cm": [
+      100,
+      15
+     ]
+    },
+    "se": {
+     "file": "sprites/office-wall-white-door_se.png",
+     "w": 45,
+     "h": 127,
+     "anchor_x": 5,
+     "anchor_y": 127,
+     "footprint_cm": [
+      15,
+      100
+     ]
+    }
+   }
+  },
+  {
+   "id": "office-floor-oak-laminate",
+   "name": "light oak laminate floor",
+   "category": "office_room_kit",
+   "kind": "floor",
+   "size_cm": [
+    100,
+    100,
+    0
+   ],
+   "views": {
+    "sw": {
+     "file": "sprites/office-floor-oak-laminate_sw.png",
+     "w": 80,
+     "h": 40,
+     "anchor_x": 40,
+     "anchor_y": 40,
+     "footprint_cm": [
+      100,
+      100
+     ]
+    }
+   }
+  },
+  {
+   "id": "wall-picture-landscape",
+   "name": "framed landscape picture (wall overlay)",
+   "category": "wall_decor",
+   "kind": "wall_decor",
+   "size_cm": [
+    70,
+    5,
+    50
+   ],
+   "views": {
+    "sw": {
+     "file": "sprites/wall-picture-landscape_sw.png",
+     "w": 30,
+     "h": 37,
+     "anchor_x": 36,
+     "anchor_y": 89,
+     "footprint_cm": [
+      100,
+      15
+     ]
+    },
+    "se": {
+     "file": "sprites/wall-picture-landscape_se.png",
+     "w": 30,
+     "h": 37,
+     "anchor_x": -6,
+     "anchor_y": 89,
+     "footprint_cm": [
+      15,
+      100
+     ]
+    }
+   },
+   "mount": "wall overlay: put its anchor on the anchor of a plain office-wall-* sprite of the same view and draw it after all back walls; anchor and footprint_cm are the wall piece's"
+  },
+  {
+   "id": "office-floor-blue-carpet-tiles",
+   "name": "blue carpet tile floor",
+   "category": "office_room_kit",
+   "kind": "floor",
+   "size_cm": [
+    100,
+    100,
+    0
+   ],
+   "views": {
+    "sw": {
+     "file": "sprites/office-floor-blue-carpet-tiles_sw.png",
+     "w": 80,
+     "h": 40,
+     "anchor_x": 40,
+     "anchor_y": 40,
+     "footprint_cm": [
+      100,
+      100
+     ]
+    }
+   }
+  },
+  {
+   "id": "office-wall-corner-cap",
+   "name": "wall corner cap",
+   "category": "office_room_kit",
+   "kind": "wall",
+   "size_cm": [
+    15,
+    15,
+    240
+   ],
+   "views": {
+    "sw": {
+     "file": "sprites/office-wall-corner-cap_sw.png",
+     "w": 10,
+     "h": 6,
+     "anchor_x": 5,
+     "anchor_y": 110,
+     "footprint_cm": [
+      15,
+      15
+     ]
+    }
+   }
+  },
+  {
+   "id": "office-wall-end",
+   "name": "wall end",
+   "category": "office_room_kit",
+   "kind": "wall",
+   "size_cm": [
+    15,
+    15,
+    240
+   ],
+   "views": {
+    "sw": {
+     "file": "sprites/office-wall-end_sw.png",
+     "w": 6,
+     "h": 107,
+     "anchor_x": 0,
+     "anchor_y": 107,
+     "footprint_cm": [
+      0,
+      15
+     ]
+    },
+    "se": {
+     "file": "sprites/office-wall-end_se.png",
+     "w": 6,
+     "h": 107,
+     "anchor_x": 6,
+     "anchor_y": 107,
+     "footprint_cm": [
+      15,
+      0
+     ]
+    }
+   }
+  }
+ ]
+}
