@@ -148,7 +148,12 @@ function show(title,kicker,html,handler) {
 }
 function close() { clearTimer(); if($('modal').open) $('modal').close(); }
 $('modal-close').onclick=close;
-$('modal').addEventListener('close',()=>{clearTimer();pantryGames.stop();playgroundGames.stop();if(!$('creator').open)$('office').focus({preventScroll:true});});
+$('modal').addEventListener('close',()=>{
+  // A queued close event can arrive after another interaction reopened the dialog.
+  if($('modal').open)return;
+  clearTimer();pantryGames.stop();playgroundGames.stop();
+  if(!$('creator').open)$('office').focus({preventScroll:true});
+});
 function countdown(seconds,expire) {
   const end=Date.now()+seconds*1000;
   const tick=()=>{
@@ -263,10 +268,10 @@ const ui={show,close,save,finish,countdown,byId:$,penalty:()=>challenges.penalty
 const challenges=new OfficeChallenges(config,data,profile,ui);
 const quiz=new OfficeQuiz(quizBank,()=>profile,ui);
 const pantryGames=new PantryGames(config.leisure,{show,close,reward:rewardPantryGame});
-const playgroundGames=new PlaygroundGames({show,close,complete:station=>{
+const playgroundGames=new PlaygroundGames(config.playgroundGames,{show,close,complete:station=>{
   const before=rewardSnapshot(profile,data);
   if(profile.playgroundDay!==profile.day) {
-    profile.sanity=Math.min(100,profile.sanity+5);profile.playgroundDay=profile.day;save();
+    profile.sanity=Math.min(100,profile.sanity+config.playgroundGames.rewardEnergy);profile.playgroundDay=profile.day;save();
   }
   const reward=describeRewards(before,profile,data);
   show('Hoàn thành trò chơi','SÂN VUI CHƠI','<p>Bạn đã hoàn thành '+escapeText(station.title)+'.</p>'+

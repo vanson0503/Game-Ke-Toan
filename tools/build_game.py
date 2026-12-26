@@ -30,9 +30,10 @@ def build_game_page():
             return fallback
         raise FileNotFoundError(f'Missing asset {path}. Restore the asset or use the packaged game.')
 
-    names = ['game','world','characters','furniture','assets','events','penalties','leisure','cozy-style','exterior']
+    names = ['game','world','characters','furniture','assets','events','penalties','leisure','cozy-style','exterior','playground-games']
     config = {name:read_json(ROOT/'config'/f'{name}.json') for name in names}
     config['cozyStyle'] = config.pop('cozy-style')
+    config['playgroundGames'] = config.pop('playground-games')
     outdoor = read_json(ROOT/'config'/'outdoor-assets.json')
     for key,asset in outdoor.items():
         asset['src'] = image_data(asset['src'],packaged_config.get('outdoorAssets',{}).get(key,{}).get('src'))

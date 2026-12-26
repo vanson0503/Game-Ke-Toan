@@ -75,7 +75,8 @@ Game văn phòng 2.5D dành cho nhiều người chơi, kết hợp giải trí 
 ### Khuôn viên và nhà tù KPI
 
 - Công viên mở rộng có sân vui chơi và vườn dã ngoại. Đến gần cầu trượt, xích đu, bãi cát, mô hình leo núi, bập bênh hoặc mâm xoay rồi nhấn **E** để chơi. Có thể chọn từng đồ chơi trong **Bản đồ** để tự đi đến đó.
-- Hoàn thành ba lượt canh nhịp giúp hồi tối đa 5 năng lượng mỗi ngày, dùng chung cho sân vui chơi. Vườn dã ngoại có bàn và mái nghỉ.
+- Vườn dã ngoại có bàn và mái nghỉ cạnh sân vui chơi.
+- Mỗi điểm trong công viên mở một trò chơi riêng. Cầu trượt đổi làn né vật cản và gom sao, xích đu nhớ chuỗi hướng, bãi cát xây lâu đài theo mẫu, khu leo núi tìm đường qua các mấu bám, bập bênh cân bằng khối lượng và khoảng cách, mâm xoay dừng kim trong vùng xanh. Đường trượt, chuỗi hướng, mẫu lâu đài và đường leo thay đổi giữa các lượt chơi. Mỗi ngày hoàn thành trò chơi được hồi tối đa 5 năng lượng, dùng chung cho cả sáu trò. Tham số và mẫu nằm trong `config/playground-games.json`.
 - Cầu trượt, xích đu và bập bênh dùng model CC0 của tevy, được dựng thành sprite 2.5D nhúng trong HTML. Nguồn [cầu trượt](https://tevy.dev/models/playground-slide-tower), [xích đu](https://tevy.dev/models/playground-two-seat-swing) và [bập bênh](https://tevy.dev/models/playground-seesaw). Model và nguồn tải được lưu tại `assets/playground`.
 - Bãi cát, mâm xoay, khung leo, bàn dã ngoại và mái nghỉ được tạo riêng. Ánh xạ sprite ở `config/playground-assets.json`. Muốn dựng lại sprite, cài Pillow, NumPy, trimesh, chạy `npm install --prefix tools/playground-build` rồi chạy `python tools/render_playground.py`.
 - Công viên có hàng rào, hai lối vào, đường đi vòng, ghế nghỉ và đài phun nước. Các đoạn hàng rào gần nhân vật tự mờ để giữ tầm nhìn.

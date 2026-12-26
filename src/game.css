@@ -265,9 +265,76 @@ input[type=checkbox]{accent-color:var(--green)}
 .jail-status {position:absolute;top:12px;right:12px;z-index:4;display:flex;align-items:center;gap:10px;padding:8px 12px;background:#563d32;color:#fff1d3;border:1px solid #a47753;border-radius:10px;font-size:14px}
 .jail-status[hidden] {display:none}
 .jail-status b {font-variant-numeric:tabular-nums;font-size:20px;margin-left:8px}
-.play-meter {position:relative;height:30px;margin:20px 8px;background:#d7dfd2;border:2px solid #617d72;border-radius:8px;overflow:hidden}
-.play-target {position:absolute;top:0;bottom:0;width:24%;background:#65ad87}
-.play-head {position:absolute;top:0;bottom:0;width:4px;background:#8c3e2c;transform:translateX(-50%)}
+.park-game{font-size:14px;line-height:1.5}
+#modal:has(.park-game) .modal-head{position:sticky;top:0;z-index:2}
+.park-game button{min-height:44px;touch-action:manipulation}
+.park-game .park-intro{color:var(--mint);font-size:13px;padding:8px 11px;border-left:3px solid #7bb99d;background:#192f36;border-radius:0 8px 8px 0}
+.park-game h3{font-size:14px;color:var(--gold)}
+.park-game .park-status{min-height:42px;display:flex;align-items:center;justify-content:center;text-align:center;padding:7px 10px;margin:12px 0!important;background:#172e36;border:1px solid #3e5b59;border-radius:9px;color:#d8e8dd;font-size:13px;font-variant-numeric:tabular-nums}
+.park-game button[aria-pressed="true"]{background:#396b59;border-color:#b1d9aa;color:#fff4ce;box-shadow:inset 0 0 0 1px #b1d9aa}
+.park-start{display:block;width:100%;margin-top:11px}
+.park-footer{border-top:1px solid #46605b;padding-top:12px;justify-content:space-between}
+.park-footer button{font-size:12px}
+.park-result{text-align:center;padding:30px 12px;font-size:19px;color:var(--gold)}
+.park-lanes,.park-swing-controls,.park-choice-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.park-slide-track{position:relative;width:min(100%,340px);height:210px;margin:14px auto;border:5px solid #a0ba9c;border-radius:36px 36px 18px 18px;background:linear-gradient(#365d66,#28434b);box-shadow:inset 0 0 0 4px #24424a,0 6px 0 #142a32;overflow:hidden}
+.park-slide-divider{position:absolute;top:0;bottom:0;border-left:2px dashed #b1d7c25c}.park-slide-divider.first{left:33.333%}.park-slide-divider.second{left:66.666%}
+.park-slide-obstacle,.park-slide-star,.park-slide-rider{position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);width:38px;height:35px;font-size:27px;font-weight:800;line-height:1}
+.park-slide-obstacle{background:#b95149;border:2px solid #f3a281;border-radius:7px;color:#ffe2be;box-shadow:0 3px 0 #6e3432}
+.park-slide-star{color:#ffe394;text-shadow:0 2px #99753a,0 0 12px #ffdd8e55}
+.park-slide-rider{top:82%;border-radius:50%;background:#a9d1c0;border:2px solid #edf2d2;color:#234d51;transition:left .09s ease;box-shadow:0 4px 0 #1b323a}
+.park-swing-stage{height:145px;max-width:300px;margin:15px auto 0;position:relative;overflow:hidden;border-bottom:5px solid #5c8d76;border-radius:12px;background:radial-gradient(ellipse at 50% 80%,#446757,#203f47 75%)}
+.park-swing-stage:before{content:"";position:absolute;top:7px;left:16%;right:16%;height:9px;border-radius:5px;background:#cfb17c;box-shadow:0 3px #856c4b}
+.park-swing-rope{position:absolute;top:15px;left:calc(50% - 26px);height:101px;width:52px;border-left:3px solid #e5d6b3;border-right:3px solid #e5d6b3;transform-origin:50% 0;transition:transform .25s ease}
+.park-swing-rope span{position:absolute;bottom:-4px;left:-7px;right:-7px;border-radius:5px;border-bottom:8px solid #dcaa70;color:#b2dacc;text-align:center;font-size:38px;line-height:1}
+.park-swing-pulse{text-align:center;min-height:47px;padding:5px;color:#ffe1a0;font-weight:750;font-size:24px;letter-spacing:1px}
+.park-swing-controls button{font-size:25px}
+.park-sand-layout{display:grid;grid-template-columns:1fr 1.2fr;gap:18px;text-align:center;align-items:start}
+.park-sand-grid{display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr));gap:5px;padding:9px;background:#b69a6c;border:3px solid #dfc48c;border-radius:12px;box-shadow:0 4px 0 #806d53;margin:0 auto;max-width:286px}
+.park-sand-grid button,.park-sand-grid span{aspect-ratio:1;min-width:0;min-height:44px;border-radius:5px;display:grid;place-items:center;padding:0;font-size:27px;font-weight:800;line-height:1}
+.park-sand-grid.preview{max-width:230px}
+.park-sand-grid.preview span{min-height:0;opacity:.95}
+.park-sand-grid .sand-0{background:#d2b881;border:1px dashed #8b764d;color:#8b764d}
+.park-sand-grid .sand-1{background:#f1d494;border:1px solid #a88b55;border-bottom:5px solid #b3945d;color:#9c783f}
+.park-sand-grid .sand-2{background:#ffe6b0;border:1px solid #b79559;border-bottom:5px solid #b3945d;color:#8b6334}
+.park-sand-grid .sand-3{background:#d99666;border:1px solid #f6cd91;border-bottom:5px solid #ad704d;color:#70482d}
+.park-sand-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:18px}
+.park-sand-tools button{font-size:13px}
+.park-climb-grid{display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr));gap:7px;width:min(100%,320px);margin:14px auto;padding:12px;background:repeating-linear-gradient(120deg,#9c8a6d 0 32px,#948467 33px 35px);border:3px solid #c8b491;border-radius:14px;box-shadow:0 5px 0 #554f46}
+.park-climb-grid button{aspect-ratio:1;min-width:0;padding:0;background:#7c7764;border-color:transparent;font-size:25px}
+.park-climb-grid button:disabled{opacity:1}
+.park-climb-grid .hold{background:#466667;border-color:#a3bbb0;color:#d0e5dc;box-shadow:0 3px 0 #475451}
+.park-climb-grid .hold:not(:disabled){outline:2px solid #f3d691;outline-offset:0;background:#527e70;color:#fff0c4}
+.park-climb-grid .visited{background:#6e7361;color:#dce6c9}
+.park-climb-grid .current{color:#223e40;background:#e7c786;border-color:#fff0c2;box-shadow:0 0 14px #ffe3a166}
+.park-seesaw{position:relative;height:118px;width:min(100%,420px);margin:10px auto 0;border-bottom:4px solid #4a7361;overflow:hidden}
+.park-seesaw-beam{position:absolute;top:67px;left:5%;right:5%;height:10px;border-radius:5px;background:#dda77c;box-shadow:0 3px 0 #916e55;transition:transform .25s ease;transform-origin:center}
+.park-seesaw-beam span{position:absolute;bottom:10px;transform:translateX(-50%);display:grid;place-items:center;width:41px;height:34px;border:2px solid #b4d5c1;border-radius:8px 8px 3px 3px;background:#3a6c63;color:#f7efd0;font-size:12px;font-weight:750}
+.park-seesaw-beam span+span{background:#b58050;border-color:#f1ce96}
+.park-seesaw>i{position:absolute;top:77px;left:calc(50% - 21px);width:42px;height:35px;clip-path:polygon(50% 0,100% 100%,0 100%);background:#8fb69e}
+.park-equation{text-align:center;font-size:13px;font-variant-numeric:tabular-nums;color:#e0d3ae}
+.park-spinner{position:relative;width:min(64vw,218px);aspect-ratio:1;margin:22px auto;border:10px solid #b9b49a;border-radius:50%;background:conic-gradient(#2f4d55 0deg var(--target-start),#8bc8a2 var(--target-start) var(--target-end),#2f4d55 var(--target-end) 360deg);box-shadow:0 6px 0 #40534d,inset 0 0 0 4px #19343d}
+.park-spinner:before{content:"";position:absolute;inset:22%;border:1px dashed #b8d2bd66;border-radius:50%}
+.park-spinner-needle{position:absolute;top:4%;left:calc(50% - 3px);width:6px;height:46%;background:#f5cc83;border-radius:4px;transform-origin:50% 100%;box-shadow:0 0 0 1px #2b3f43}
+.park-spinner-needle:before{content:"";position:absolute;top:-3px;left:-5px;width:16px;height:18px;background:#ffe8ae;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.park-spinner>span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#ffdda1;font-size:30px;line-height:1}
+@media(max-width:540px){
+  .park-game{font-size:13px}.modal-head h2{font-size:20px}
+  .park-sand-layout{grid-template-columns:1fr;gap:10px}.park-sand-grid{max-width:220px}.park-sand-grid.preview{max-width:120px;padding:5px;gap:3px}.park-sand-grid.preview span{font-size:17px}
+  .park-climb-grid{gap:5px;padding:8px}.park-climb-grid button{min-height:0}
+  .park-lanes,.park-swing-controls,.park-choice-row{gap:5px}.park-choice-row button{font-size:12px;padding:8px 5px}
+}
+@media(max-height:650px){
+  #modal:has(.park-game) .modal-head{padding:9px 14px}#modal:has(.park-game) .modal-head h2{font-size:18px}
+  #modal:has(.park-game) #modal-body{padding:10px 14px}
+  #modal-body .park-game p{font-size:12px;line-height:1.4;margin-bottom:8px}
+  .park-game:is([data-park-game="slide"],[data-park-game="swing"],[data-park-game="roundabout"])>.park-intro{display:none}
+  .park-game .park-status{min-height:32px;margin:8px 0!important;padding:6px 8px}
+  .park-slide-track{height:125px;margin:8px auto}.park-slide-obstacle,.park-slide-star,.park-slide-rider{width:29px;height:27px;font-size:21px}
+  .park-swing-stage{height:75px;margin-top:8px}.park-swing-rope{height:44px}.park-swing-rope span{font-size:25px}.park-swing-pulse{min-height:32px;font-size:20px;padding:2px}
+  .park-spinner{width:145px;margin:8px auto;border-width:7px}
+}
+@media(prefers-reduced-motion:reduce){.park-slide-rider,.park-swing-rope,.park-seesaw-beam{transition:none}}
 
 /* Compact controls and a dedicated information sheet for touch-sized screens. */
 #mobile-hud-open,.sidebar-header{display:none}
