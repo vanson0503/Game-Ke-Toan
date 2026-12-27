@@ -157,7 +157,6 @@ aside{min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px;scro
   .reward-fx,.reward-chip,.reward-sparks i,.reward-pulse{animation:none!important}
   .reward-sparks{display:none}
 }
-footer{flex:none;font-size:10px;color:#829b98;padding:0 4px 1px;line-height:1.3}
 dialog{width:min(630px,94vw);max-height:90dvh;overflow:auto;border:1px solid #526b62;border-radius:16px;background:#203840;color:var(--ink);padding:0;box-shadow:0 20px 70px #08151b80;scrollbar-width:thin}
 dialog::backdrop{background:#09171c9c;backdrop-filter:blur(3px)}
 .modal-head{padding:15px 19px 12px;border-bottom:1px solid var(--line);justify-content:space-between;background:#233e44}
@@ -253,7 +252,7 @@ input[type=checkbox]{accent-color:var(--green)}
   .scene-head{left:6px;top:6px;padding:5px 8px}.scene-head h1{font-size:15px}
   .scene-foot{padding:5px 6px}.scene-foot span{font-size:9px}.scene-foot button{font-size:11px;padding:5px 7px}
   .camera{bottom:6px;right:6px}.camera button{font-size:10px;padding:4px 5px}
-  footer{display:none}.field-grid,.account-picker{grid-template-columns:1fr}
+  .field-grid,.account-picker{grid-template-columns:1fr}
 }
 @media(max-width:420px){
   .top{flex-wrap:wrap}.top-actions{width:100%;justify-content:space-between}
@@ -264,7 +263,7 @@ input[type=checkbox]{accent-color:var(--green)}
 @media(max-height:500px) and (min-width:761px){
   body{padding:3px}.top{min-height:44px;padding:3px 10px}.mark{width:32px;height:32px}
   .mark svg{width:29px;height:29px}.dashboard{min-height:43px}.profile,.metric{padding:3px 7px}
-  .profile img{width:30px;height:35px}main{padding:5px;gap:5px}footer{display:none}
+  .profile img{width:30px;height:35px}main{padding:5px;gap:5px}
 }
 .jail-status {position:absolute;top:12px;right:12px;z-index:4;display:flex;align-items:center;gap:10px;padding:8px 12px;background:#563d32;color:#fff1d3;border:1px solid #a47753;border-radius:10px;font-size:14px}
 .jail-status[hidden] {display:none}
@@ -379,7 +378,6 @@ input[type=checkbox]{accent-color:var(--green)}
   #multi-form input,#multi-form button{min-height:44px;font-size:16px}
   #multi-chat{height:clamp(110px,22vh,190px)}
   #toast{bottom:90px;text-align:center}
-  footer{display:none}
 }
 @media (max-height:500px) and (max-width:950px){
   .top{grid-template-columns:minmax(120px,1fr) auto;gap:3px;padding:4px 7px}
