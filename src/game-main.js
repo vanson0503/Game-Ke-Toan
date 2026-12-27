@@ -18,15 +18,20 @@ const fmt=n=>Number(n).toLocaleString('vi-VN');
 const labels={invoice:'Soi hóa đơn',journal:'Định khoản',survival:'Sự kiện văn phòng',
   quests:'Bảng nhiệm vụ',shop:'Cửa hàng KPI',rest:'Nghỉ ngơi',game:'Bàn giải trí',quiz:'Luyện tập'};
 const config=GAME_DATA.config, data=GAME_DATA.legacy;
-const pinkToneKey='ke-toan-chill-pink-tone';
-let pinkTone=false;
-try {pinkTone=localStorage.getItem(pinkToneKey)==='true';} catch {}
+let pinkTone=window.GAME_WORLD_THEME?.pinkTone===true;
+let developerTools=window.GAME_ACCOUNT?.user?.developer===true;
+function setDeveloperTools(enabled) {
+  developerTools=enabled===true;
+  $('pink-tone').hidden=!developerTools;$('developer-map').hidden=!developerTools;
+}
 function applyPinkTone() {
   renderer?.setPinkTone?.(pinkTone);
   const button=$('pink-tone');button.textContent=pinkTone?'↩ Màu gốc':'🌸 Tông hồng';
   button.setAttribute('aria-pressed',String(pinkTone));
   button.title=pinkTone?'Trở về màu gốc':'Đổi cảnh vật và đồ vật sang tông hồng';
 }
+window.setDeveloperTools=setDeveloperTools;
+window.applyWorldPinkTone=enabled=>{pinkTone=enabled===true;applyPinkTone();};
 applyMapLayout(config,window.GAME_MAP_LAYOUT);
 const quizBank=GAME_DATA.quiz;
 config.world=withExterior(config.world,config.exterior);
@@ -596,7 +601,17 @@ $('zoom-fit').onclick=()=>renderer.zoom=0;
 $('zoom-follow').onclick=()=>renderer.zoom=1;
 $('zoom-in').onclick=()=>renderer.zoom=Math.min(2,renderer.zoom ? renderer.zoom+.25 : 1);
 $('zoom-out').onclick=()=>renderer.zoom=Math.max(.65,(renderer.zoom || 1)-.25);
-$('pink-tone').onclick=()=>{pinkTone=!pinkTone;try {localStorage.setItem(pinkToneKey,String(pinkTone));} catch {}applyPinkTone();};
+$('pink-tone').onclick=async()=>{
+  if(!developerTools)return;
+  const button=$('pink-tone');button.disabled=true;
+  try {
+    const response=await fetch('/api/world/pink-tone',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({enabled:!pinkTone})});
+    const result=await response.json();if(!response.ok)throw Error(result.error || 'Không đổi được tông màu.');
+    window.applyWorldPinkTone(result.pinkTone);
+  } catch(error){toast(error.message);} finally {button.disabled=false;}
+};
+setDeveloperTools(developerTools);
 window.addEventListener('keydown',e=>{
   if($('creator').open)return;
   if(!$('sheet-view').hidden){if(e.key==='Escape')closeSheet();return;}

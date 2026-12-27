@@ -4,16 +4,25 @@ import {join} from 'node:path';
 import {once} from 'node:events';
 import assert from 'node:assert/strict';
 import {createGameServer} from '../server/game-server.js';
+import {createAuthService} from '../server/auth.js';
 import {withBrowser} from './browser-chill.mjs';
 
 const dir=await mkdtemp(join(tmpdir(),'chill-pink-'));let game;
 try {
+  const auth=await createAuthService({accountFile:join(dir,'accounts.sqlite')});
+  await auth.createAdmin({username:'pinkadmin',password:'admin-preview-123'});auth.close();
   game=await createGameServer({dataFile:join(dir,'game.json'),accountFile:join(dir,'accounts.sqlite')});
   game.server.listen(0,'127.0.0.1');await once(game.server,'listening');
   const origin='http://127.0.0.1:'+game.server.address().port;process.env.PORT=String(game.server.address().port);
   const registration=await fetch(origin+'/api/auth/register',{method:'POST',headers:{'content-type':'application/json'},
     body:JSON.stringify({username:'pinkpreview',password:'pink-preview-123'})});
-  const cookie=registration.headers.get('set-cookie').split(';')[0];
+  const cookie=registration.headers.get('set-cookie').split(';')[0],user=(await registration.json()).user;
+  const login=await fetch(origin+'/api/auth/login',{method:'POST',headers:{'content-type':'application/json'},
+    body:JSON.stringify({username:'pinkadmin',password:'admin-preview-123'})});
+  const adminCookie=login.headers.get('set-cookie').split(';')[0];
+  const grant=await fetch(origin+'/api/admin/accounts/'+user.id+'/developer',{method:'POST',
+    headers:{cookie:adminCookie,'content-type':'application/json'},body:JSON.stringify({developer:true})});
+  assert.equal(grant.status,200);
   await withBrowser(async({call,evaluate,wait,screenshot,errors,sleep})=>{
     await call('Network.enable');await call('Network.setCookie',{url:origin,name:'sid',value:cookie.slice(4)});
     await call('Page.navigate',{url:origin+'/'});
@@ -24,10 +33,11 @@ try {
       if(o.isMesh && o.userData.originalThemeMaterial && o.material!==o.userData.originalThemeMaterial)changed++});
       return {changed,background:renderer.scene.background.getHexString(),
         pressed:document.getElementById('pink-tone').getAttribute('aria-pressed'),
-        saved:localStorage.getItem('ke-toan-chill-pink-tone')};})()`);
+        visible:!document.getElementById('pink-tone').hidden && !document.getElementById('developer-map').hidden};})()`);
     const original=await read();
+    assert.equal(original.visible,true);
     await evaluate("document.getElementById('pink-tone').click()");await sleep(300);
-    const pink=await read();assert.equal(pink.pressed,'true');assert.equal(pink.saved,'true');
+    const pink=await read();assert.equal(pink.pressed,'true');
     assert.notEqual(pink.background,original.background);
     assert.ok(pink.changed>100,pink.changed);
     if(process.argv.includes('--preview'))await screenshot('docs/pink-tone-preview.png');

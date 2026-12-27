@@ -58,7 +58,10 @@
         const reload=document.createElement('button');reload.textContent='Tải bản đồ mới';
         reload.onclick=()=>location.reload();status.append(document.createTextNode(' '),reload);
       }
-      if(m.type==='welcome'){log.replaceChildren();m.chat.forEach(addChat);drawRank(m.ranking);}
+      if(m.type==='welcome'){log.replaceChildren();m.chat.forEach(addChat);drawRank(m.ranking);
+        window.applyWorldPinkTone?.(m.pinkTone);window.setDeveloperTools?.(m.developer);}
+      if(m.type==='world-theme')window.applyWorldPinkTone?.(m.pinkTone);
+      if(m.type==='developer-updated')window.setDeveloperTools?.(m.developer);
       if(m.type==='joined') {
         joined=m.id;joining=false;revision=m.revision;lastMove='';setStatus('Đang chơi · '+m.profile.displayName);
         clearTimeout(saveTimer);window.applyMultiplayerProfile(m.profile);

@@ -1,6 +1,6 @@
 # Chỉnh bản đồ trong trang quản trị
 
-Đăng nhập bằng tài khoản quản trị, mở **Quản lý người chơi** rồi chọn **Mở trình chỉnh bản đồ**.
+Quản trị viên mở **Quản lý người chơi** rồi chọn **Mở trình chỉnh bản đồ**. Quản trị viên có thể cấp **quyền nhà phát triển** cho từng tài khoản trong danh sách tài khoản. Người được cấp quyền sẽ thấy nút **Chỉnh bản đồ** và **Tông hồng** trong game.
 Trang chỉnh sửa có đường dẫn `/admin/map`.
 
 Trình chỉnh hiển thị cảnh 2.5D bằng bộ dựng của game. Cảnh cập nhật theo bản nháp khi thay đổi đồ hoặc phòng. Cuộn để phóng to và kéo bằng chuột phải hoặc Shift để xem khu vực khác. Nếu WebGL không khởi tạo được, trang sẽ báo và dùng sơ đồ dự phòng.
@@ -14,6 +14,8 @@ Trình chỉnh hiển thị cảnh 2.5D bằng bộ dựng của game. Cảnh c�
 - **Hoàn tác** khôi phục bước sửa trước đó. **Về bố cục gốc** chuẩn bị khôi phục toàn bộ đồ và sàn, cần bấm **Lưu bản đồ** để áp dụng.
 
 Bố cục được lưu trong `map-layout.json` cạnh tệp `game.json` của máy chủ. Sao lưu tệp này cùng dữ liệu trò chơi. Người đang chơi nhận thông báo tải lại khi quản trị viên lưu.
+
+Tông hồng là cài đặt chung của máy chủ, lưu trong `game.json`. Khi nhà phát triển bật hoặc tắt, mọi người đang chơi nhận màu mới ngay. Người chơi thông thường thấy màu hiện tại và không thấy nút đổi màu.
 
 Hồ koi, nhà tù và các trạm chơi cố định không thuộc công cụ chỉnh sửa này. Sàn đổi hình hiển thị và không thay đổi vùng đi được. Hãy kiểm tra lối đi sau khi đặt các vật có chặn đường hoặc đổi vị trí cửa.
 

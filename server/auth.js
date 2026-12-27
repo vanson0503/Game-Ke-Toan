@@ -6,7 +6,7 @@ import { promisify } from 'node:util';
 
 const scrypt=promisify(scryptCallback), TTL=8*60*60*1000;
 const normalize=value=>String(value ?? '').trim().toLowerCase();
-const publicUser=row=>({id:row.id,username:row.username,displayName:row.display_name,role:row.role});
+const publicUser=row=>({id:row.id,username:row.username,displayName:row.display_name,role:row.role,developer:!!row.developer});
 export function parseCookies(header='') {
   return Object.fromEntries(String(header).split(';').map(part=>part.trim().split(/=(.*)/s)).filter(parts=>parts.length>=2).map(([key,value])=>[key,decodeURIComponent(value)]));
 }
@@ -19,6 +19,7 @@ export async function createAuthService({accountFile}={}) {
   db.exec(`CREATE TABLE IF NOT EXISTS users (id TEXT PRIMARY KEY, username TEXT UNIQUE NOT NULL, display_name TEXT NOT NULL, role TEXT NOT NULL, password_hash TEXT NOT NULL, salt TEXT NOT NULL, created_at TEXT NOT NULL);`);
   const columns=db.prepare('PRAGMA table_info(users)').all().map(column=>column.name);
   if(!columns.includes('locked'))db.exec('ALTER TABLE users ADD COLUMN locked INTEGER NOT NULL DEFAULT 0');
+  if(!columns.includes('developer'))db.exec('ALTER TABLE users ADD COLUMN developer INTEGER NOT NULL DEFAULT 0');
   const get=db.prepare('SELECT * FROM users WHERE username = ?');
   const byId=db.prepare('SELECT * FROM users WHERE id = ?');
   const insert=db.prepare('INSERT INTO users (id,username,display_name,role,password_hash,salt,created_at) VALUES (?,?,?,?,?,?,?)');
@@ -62,8 +63,13 @@ export async function createAuthService({accountFile}={}) {
     if(!row || row.role!=='user')throw Object.assign(Error('Không tìm thấy tài khoản người chơi.'),{status:404});
     return row;
   }
-  const listPlayers=()=>db.prepare("SELECT id,username,display_name,locked,created_at FROM users WHERE role='user' ORDER BY username")
-    .all().map(row=>({id:row.id,username:row.username,displayName:row.display_name,locked:!!row.locked,createdAt:row.created_at}));
+  const listPlayers=()=>db.prepare("SELECT id,username,display_name,locked,developer,created_at FROM users WHERE role='user' ORDER BY username")
+    .all().map(row=>({id:row.id,username:row.username,displayName:row.display_name,locked:!!row.locked,developer:!!row.developer,createdAt:row.created_at}));
+  const setDeveloper=(id,developer)=>{
+    getPlayer(id);
+    if(typeof developer!=='boolean')throw Object.assign(Error('Quyền nhà phát triển không hợp lệ.'),{status:400});
+    db.prepare('UPDATE users SET developer=? WHERE id=?').run(developer ? 1 : 0,id);
+  };
   const setLocked=(id,locked)=>{
     getPlayer(id);
     if(typeof locked!=='boolean')throw Object.assign(Error('Trạng thái khóa không hợp lệ.'),{status:400});
@@ -79,5 +85,5 @@ export async function createAuthService({accountFile}={}) {
     revokeUserSessions(id);
   };
   return {register,login,userForRequest,revokeRequest,createAdmin:input=>create({...input,role:'admin'}),
-    listPlayers,setLocked,resetPassword,sessionTtlSeconds:TTL/1000,close:()=>db.close()};
+    listPlayers,setLocked,setDeveloper,resetPassword,sessionTtlSeconds:TTL/1000,close:()=>db.close()};
 }

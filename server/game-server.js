@@ -80,6 +80,7 @@ export async function createGameServer({dataFile=resolve(defaultDataDir,'game.js
   let stored={players:[],chat:[]};
   try {stored=JSON.parse(await readFile(dataFile,'utf8'));}catch(error){if(error.code!=='ENOENT')throw error;}
   const players=Array.isArray(stored.players) ? stored.players : [];
+  let pinkTone=stored.appearance?.pinkTone===true;
   const chat=Array.isArray(stored.chat) ? stored.chat.slice(-100) : [];
   const activity=Array.isArray(stored.activity) ? stored.activity.slice(-1000) : [];
   const live=new Map();
@@ -90,7 +91,7 @@ export async function createGameServer({dataFile=resolve(defaultDataDir,'game.js
   let timer=null,writing=Promise.resolve();
   const currentState=()=>{
     const online=[...live.values()].filter(c=>c.record).map(c=>c.record.id);
-    return {players,chat,activity,online:{count:online.length,playerIds:online,at:new Date().toISOString()}};
+    return {players,chat,activity,appearance:{pinkTone},online:{count:online.length,playerIds:online,at:new Date().toISOString()}};
   };
   const persist=()=>{
     clearTimeout(timer);timer=null;
@@ -189,7 +190,7 @@ export async function createGameServer({dataFile=resolve(defaultDataDir,'game.js
       }
       if(path==='/api/auth/me' && req.method==='GET') {
         const user=auth.userForRequest(req);
-        sendJson(res,200,{authenticated:!!user,user:user ? {id:user.id,username:user.username,displayName:user.displayName,role:user.role} : null});
+        sendJson(res,200,{authenticated:!!user,user:user ? {id:user.id,username:user.username,displayName:user.displayName,role:user.role,developer:user.developer} : null});
         return;
       }
       if(path==='/api/auth/logout' && req.method==='POST') {
@@ -213,10 +214,18 @@ export async function createGameServer({dataFile=resolve(defaultDataDir,'game.js
           onlineAccounts:[...live.values()].filter(client=>client.record && !client.revoked).map(client=>client.userId)},{online:true});
         res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});res.end(report);return;
       }
+      if(path==='/api/world/pink-tone' && req.method==='POST') {
+        const user=auth.userForRequest(req);
+        if(!user || (user.role!=='admin' && !user.developer)){sendJson(res,403,{error:'Bạn chưa có quyền nhà phát triển.'});return;}
+        const body=await readJsonBody(req);
+        if(typeof body.enabled!=='boolean'){sendJson(res,400,{error:'Trạng thái màu không hợp lệ.'});return;}
+        pinkTone=body.enabled;await persist();broadcast('world-theme',{pinkTone});
+        sendJson(res,200,{ok:true,pinkTone});return;
+      }
       if(path==='/admin/map' || path==='/admin/map/' || path==='/admin/map/editor.js' || path==='/admin/map/editor.css' ||
         path==='/admin/map/layout.js' || path==='/admin/map/world.js' || path==='/admin/map/scene.js' || path==='/api/admin/map') {
         const user=auth.userForRequest(req);
-        if(!user || user.role!=='admin'){sendJson(res,403,{ok:false,error:'Bạn không có quyền quản trị.'});return;}
+        if(!user || (user.role!=='admin' && !user.developer)){sendJson(res,403,{ok:false,error:'Bạn chưa có quyền chỉnh bản đồ.'});return;}
         if(path==='/api/admin/map') {
           if(req.method==='GET'){sendJson(res,200,mapEditor.snapshot());return;}
           if(req.method==='PUT'){
@@ -229,11 +238,13 @@ export async function createGameServer({dataFile=resolve(defaultDataDir,'game.js
             path.endsWith('.js') ? 'map-editor.js' : path.endsWith('.css') ? 'map-editor.css' : 'map-editor.html';
           const type=name.endsWith('.js') ? 'text/javascript' : name.endsWith('.css') ? 'text/css' : 'text/html';
           res.writeHead(200,{'Content-Type':type+'; charset=utf-8','Cache-Control':'no-store'});
-          res.end(await readFile(resolve(root,'src',name)));return;
+          const content=await readFile(resolve(root,'src',name));
+          res.end(name==='map-editor.html' && user.role!=='admin' ?
+            content.toString().replace('href="/admin">← Quản trị','href="/">← Trở lại game') : content);return;
         }
         res.writeHead(405);res.end();return;
       }
-      const accountAction=path.match(/^\/api\/admin\/accounts\/([^/]+)\/(lock|password)$/);
+      const accountAction=path.match(/^\/api\/admin\/accounts\/([^/]+)\/(lock|password|developer)$/);
       if(accountAction && req.method==='POST') {
         const user=auth.userForRequest(req);
         if(!user || user.role!=='admin'){sendJson(res,403,{error:'Bạn không có quyền quản trị.'});return;}
@@ -247,6 +258,10 @@ export async function createGameServer({dataFile=resolve(defaultDataDir,'game.js
           auth.setLocked(id,body.locked);
           if(body.locked)disconnectAccount(id,4003,'Account locked');
           logActivity(body.locked ? 'account-lock' : 'account-unlock',record,{accountId:id,actor:user.username});
+        } else if(accountAction[2]==='developer') {
+          auth.setDeveloper(id,body.developer);
+          for(const [ws,client] of live)if(client.userId===id)send(ws,'developer-updated',{developer:body.developer});
+          logActivity('developer-access',record,{accountId:id,actor:user.username,developer:body.developer});
         } else {
           await auth.resetPassword(id,body.password);disconnectAccount(id,4004,'Password changed');
           logActivity('password-reset',record,{accountId:id,actor:user.username});
@@ -278,7 +293,7 @@ export async function createGameServer({dataFile=resolve(defaultDataDir,'game.js
       const bootstrap=JSON.stringify({user,profile:saved ? {...saved.progress,displayName:saved.name,created:true} : null})
         .replace(/</g,'\\u003c');
       const map=JSON.stringify(mapEditor.current()).replace(/</g,'\\u003c');
-      const html=(await getGamePage()).html.replace('</head>',()=>'<script>window.GAME_ACCOUNT='+bootstrap+';window.GAME_MAP_LAYOUT='+map+';</script></head>');
+      const html=(await getGamePage()).html.replace('</head>',()=>'<script>window.GAME_ACCOUNT='+bootstrap+';window.GAME_MAP_LAYOUT='+map+';window.GAME_WORLD_THEME='+JSON.stringify({pinkTone})+';</script></head>');
       const raw=Buffer.from(html,'utf8'),compressed=acceptsGzip(req),body=compressed ? await gzip(raw,{level:6}) : raw;
       const headers={'Content-Type':'text/html; charset=utf-8','Content-Length':body.length,'Cache-Control':'no-store','Vary':'Accept-Encoding'};
       if(compressed)headers['Content-Encoding']='gzip';
@@ -297,7 +312,7 @@ export async function createGameServer({dataFile=resolve(defaultDataDir,'game.js
     const user=auth.userForRequest(req);
     if(!user || user.role!=='user'){ws.close(1008,'Login required');return;}
     const client={userId:user.id,record:null,position:null,facing:'south',moving:false};live.set(ws,client);
-    send(ws,'welcome',{chat,ranking:ranking()});
+    send(ws,'welcome',{chat,ranking:ranking(),pinkTone,developer:user.developer});
     ws.on('message',bytes=>{
       if(client.revoked)return;
       let m;try{m=JSON.parse(bytes.toString());}catch{return;}

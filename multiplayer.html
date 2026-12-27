@@ -79,6 +79,7 @@ h1,h2,h3,p{margin:0}
 .chill-labels{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .camera{position:absolute;bottom:10px;right:10px;display:flex;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 20px);gap:2px;background:#172d35ee;border:1px solid #45615e;padding:4px;border-radius:10px;box-shadow:0 3px 12px #08182040}
 .camera button{border:0;background:transparent;padding:5px 8px;font-size:11px;color:#e3ead9}
+.camera a{border:1px solid #658b7a;border-radius:6px;background:#234e47;color:#e4f6ec;padding:5px 8px;font-size:11px;text-decoration:none}
 #pink-tone{background:#684457;border:1px solid #a57385;color:#fff0f3}
 #pink-tone[aria-pressed="true"]{background:#9e5270;border-color:#e7a7bd;color:#fff}
 .scene-foot{flex:none;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:6px 9px 6px 12px;background:#1b3239;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
@@ -443,7 +444,7 @@ input[type=checkbox]{accent-color:var(--green)}
       <div class="scene">
         <div id="loading-banner" role="status" aria-live="polite">Đang tải dữ liệu game…</div>
         <canvas id="office" tabindex="0" aria-label="Bản đồ văn phòng. Di chuyển bằng WASD hoặc nhấp sàn."></canvas>
-        <div class="camera"><button id="pink-tone" type="button" aria-pressed="false" title="Đổi màu cảnh vật và đồ vật">🌸 Tông hồng</button><button id="click-move" aria-pressed="true" title="Bật hoặc tắt nhấp sàn để đi">Nhấp để đi: Bật</button><button id="zoom-out" title="Thu nhỏ">−</button><button id="zoom-fit">Toàn cảnh</button><button id="zoom-in" title="Phóng to">+</button><button id="zoom-follow">Theo bạn</button></div>
+        <div class="camera"><a id="developer-map" href="/admin/map" title="Chỉnh bản đồ hiện tại" hidden>Chỉnh bản đồ</a><button id="pink-tone" type="button" aria-pressed="false" title="Đổi màu cảnh vật và đồ vật" hidden>🌸 Tông hồng</button><button id="click-move" aria-pressed="true" title="Bật hoặc tắt nhấp sàn để đi">Nhấp để đi: Bật</button><button id="zoom-out" title="Thu nhỏ">−</button><button id="zoom-fit">Toàn cảnh</button><button id="zoom-in" title="Phóng to">+</button><button id="zoom-follow">Theo bạn</button></div>
       </div>
       <div class="scene-foot"><span id="movement-hint">WASD / ↑↓←→ di chuyển · E tương tác</span><button id="stop-route" hidden>Dừng tự đi</button><button id="mobile-hud-open" type="button" aria-controls="game-sidebar" aria-expanded="false">Chat &amp; thông tin</button><button id="interact" class="primary">Tương tác <kbd>E</kbd></button></div>
     </section>
@@ -2480,15 +2481,20 @@ const fmt=n=>Number(n).toLocaleString('vi-VN');
 const labels={invoice:'Soi hóa đơn',journal:'Định khoản',survival:'Sự kiện văn phòng',
   quests:'Bảng nhiệm vụ',shop:'Cửa hàng KPI',rest:'Nghỉ ngơi',game:'Bàn giải trí',quiz:'Luyện tập'};
 const config=GAME_DATA.config, data=GAME_DATA.legacy;
-const pinkToneKey='ke-toan-chill-pink-tone';
-let pinkTone=false;
-try {pinkTone=localStorage.getItem(pinkToneKey)==='true';} catch {}
+let pinkTone=window.GAME_WORLD_THEME?.pinkTone===true;
+let developerTools=window.GAME_ACCOUNT?.user?.developer===true;
+function setDeveloperTools(enabled) {
+  developerTools=enabled===true;
+  $('pink-tone').hidden=!developerTools;$('developer-map').hidden=!developerTools;
+}
 function applyPinkTone() {
   renderer?.setPinkTone?.(pinkTone);
   const button=$('pink-tone');button.textContent=pinkTone?'↩ Màu gốc':'🌸 Tông hồng';
   button.setAttribute('aria-pressed',String(pinkTone));
   button.title=pinkTone?'Trở về màu gốc':'Đổi cảnh vật và đồ vật sang tông hồng';
 }
+window.setDeveloperTools=setDeveloperTools;
+window.applyWorldPinkTone=enabled=>{pinkTone=enabled===true;applyPinkTone();};
 applyMapLayout(config,window.GAME_MAP_LAYOUT);
 const quizBank=GAME_DATA.quiz;
 config.world=withExterior(config.world,config.exterior);
@@ -3058,7 +3064,17 @@ $('zoom-fit').onclick=()=>renderer.zoom=0;
 $('zoom-follow').onclick=()=>renderer.zoom=1;
 $('zoom-in').onclick=()=>renderer.zoom=Math.min(2,renderer.zoom ? renderer.zoom+.25 : 1);
 $('zoom-out').onclick=()=>renderer.zoom=Math.max(.65,(renderer.zoom || 1)-.25);
-$('pink-tone').onclick=()=>{pinkTone=!pinkTone;try {localStorage.setItem(pinkToneKey,String(pinkTone));} catch {}applyPinkTone();};
+$('pink-tone').onclick=async()=>{
+  if(!developerTools)return;
+  const button=$('pink-tone');button.disabled=true;
+  try {
+    const response=await fetch('/api/world/pink-tone',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({enabled:!pinkTone})});
+    const result=await response.json();if(!response.ok)throw Error(result.error || 'Không đổi được tông màu.');
+    window.applyWorldPinkTone(result.pinkTone);
+  } catch(error){toast(error.message);} finally {button.disabled=false;}
+};
+setDeveloperTools(developerTools);
 window.addEventListener('keydown',e=>{
   if($('creator').open)return;
   if(!$('sheet-view').hidden){if(e.key==='Escape')closeSheet();return;}
@@ -3396,7 +3412,10 @@ boot().catch(error=>{console.error(error);const text='Không tải được hìn
         const reload=document.createElement('button');reload.textContent='Tải bản đồ mới';
         reload.onclick=()=>location.reload();status.append(document.createTextNode(' '),reload);
       }
-      if(m.type==='welcome'){log.replaceChildren();m.chat.forEach(addChat);drawRank(m.ranking);}
+      if(m.type==='welcome'){log.replaceChildren();m.chat.forEach(addChat);drawRank(m.ranking);
+        window.applyWorldPinkTone?.(m.pinkTone);window.setDeveloperTools?.(m.developer);}
+      if(m.type==='world-theme')window.applyWorldPinkTone?.(m.pinkTone);
+      if(m.type==='developer-updated')window.setDeveloperTools?.(m.developer);
       if(m.type==='joined') {
         joined=m.id;joining=false;revision=m.revision;lastMove='';setStatus('Đang chơi · '+m.profile.displayName);
         clearTimeout(saveTimer);window.applyMultiplayerProfile(m.profile);

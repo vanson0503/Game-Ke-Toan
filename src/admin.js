@@ -17,7 +17,8 @@
   }
   const date=v=>v && Number.isFinite(Date.parse(v)) ? new Date(v).toLocaleString('vi-VN') : '—';
   const kinds={join:'Vào phòng',leave:'Rời phòng',chat:'Chat',progress:'Cập nhật XP',result:'Kết quả nghiệp vụ','admin-edit':'Quản trị chỉnh sửa',
-    'account-lock':'Khóa tài khoản','account-unlock':'Mở khóa tài khoản','password-reset':'Cấp lại mật khẩu'};
+    'account-lock':'Khóa tài khoản','account-unlock':'Mở khóa tài khoản','password-reset':'Cấp lại mật khẩu',
+    'developer-access':'Quyền nhà phát triển'};
   const cell=(row,value)=>{const td=document.createElement('td');td.textContent=String(value ?? '');row.append(td);return td;};
   function filteredLogs() {
     const selected=$('filter').value,type=$('event-type').value,query=searchText($('log-search').value);
@@ -71,7 +72,19 @@
       const row=document.createElement('tr');row.dataset.accountId=account.id;
       cell(row,account.username);cell(row,account.displayName);
       cell(row,account.locked ? 'Đã khóa' : online.has(account.id) ? 'Đang chơi' : 'Ngoại tuyến');
-      const action=cell(row,''),reset=document.createElement('button'),lock=document.createElement('button');
+      cell(row,account.developer ? 'Nhà phát triển' : 'Người chơi');
+      const action=cell(row,''),reset=document.createElement('button'),lock=document.createElement('button'),developer=document.createElement('button');
+      developer.type='button';developer.textContent=account.developer ? 'Thu hồi quyền' : 'Cấp quyền nhà phát triển';
+      developer.onclick=async()=>{
+        developer.disabled=true;
+        try {
+          const response=await fetch('/api/admin/accounts/'+encodeURIComponent(account.id)+'/developer',{
+            method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({developer:!account.developer})});
+          const result=await response.json();if(!response.ok)throw Error(result.error || 'Không thể đổi quyền.');
+          account.developer=!account.developer;$('message').textContent=(account.developer ? 'Đã cấp' : 'Đã thu hồi')+
+            ' quyền nhà phát triển cho '+account.username+'.';renderAccounts();
+        } catch(error){$('message').textContent=error.message;developer.disabled=false;}
+      };
       reset.type='button';reset.textContent='Cấp lại mật khẩu';reset.dataset.action='password';
       reset.onclick=()=>{selectedAccount=account; $('password-form').reset();$('password-error').textContent='';
         $('password-account').textContent='Tài khoản '+account.username;$('password-dialog').showModal();};
@@ -89,7 +102,7 @@
         } catch(error){$('message').textContent=error.message;lock.disabled=false;}
         finally {accountBusy=false;}
       };
-      action.append(reset,lock);$('accounts').append(row);
+      action.append(developer,reset,lock);$('accounts').append(row);
     }
   }
   function render() {
