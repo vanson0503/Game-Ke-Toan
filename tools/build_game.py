@@ -89,7 +89,7 @@ def build_game_page():
     quiz_dir = ROOT/'data'/'quiz'
     quiz = {'questions': read_json(quiz_dir/'questions.json'), 'sources': read_json(quiz_dir/'sources.json')}
     payload = json.dumps({'config':config,'legacy':legacy,'quiz':quiz}, ensure_ascii=False, separators=(',',':')).replace('<','\\u003c')
-    modules = ['world.js','map-layout.js','garden-care.js','jail.js','visibility.js','character-sprites.js','renderer.js','gameplay.js','challenges.js','leisure.js','npc-stories.js','office-meetings.js','movement-input.js','quiz.js','pantry-games.js','playground-games.js','game-main.js']
+    modules = ['world.js','map-layout.js','garden-care.js','jail.js','visibility.js','character-sprites.js','renderer.js','gameplay.js','challenges.js','leisure.js','npc-stories.js','office-meetings.js','movement-input.js','remote-motion.js','quiz.js','pantry-games.js','playground-games.js','game-main.js']
     parts = ['const GAME_DATA = '+payload+';']
     for name in modules:
         source = (ROOT/'src'/name).read_text(encoding='utf-8')

@@ -2110,6 +2110,43 @@ class MovementInput {
   clear() {this.held.clear();this.pending.clear();}
 }
 
+// Render remote players on a short delayed timeline to absorb network jitter.
+class RemoteMotion {
+  constructor(delay=150){this.delay=delay;this.tracks=new Map();}
+  clear(){this.tracks.clear();}
+  receive(players,now){
+    const present=new Set();
+    for(const player of players){
+      present.add(player.id);
+      let track=this.tracks.get(player.id);
+      if(!track){track=[];this.tracks.set(player.id,track);}
+      const last=track.at(-1);
+      // Respawns and area changes should appear immediately.
+      if(last && Math.hypot(player.x-last.player.x,player.y-last.player.y)>5)track.length=0;
+      else if(last && now-last.time>400)last.time=now-100;
+      const snapshot={time:now,player:{...player}};
+      if(track.at(-1)?.time===now)track[track.length-1]=snapshot;
+      else track.push(snapshot);
+      if(track.length>12)track.shift();
+    }
+    for(const id of this.tracks.keys())if(!present.has(id))this.tracks.delete(id);
+  }
+  sample(now){
+    const time=now-this.delay,players=[];
+    for(const track of this.tracks.values()){
+      while(track.length>2 && track[1].time<=time)track.shift();
+      const a=track[0],b=track[1];
+      if(!b || time<=a.time){players.push({...a.player,moving:a.player.moving && now-a.time<this.delay+400});continue;}
+      if(time>=b.time){players.push({...b.player,moving:b.player.moving && time-b.time<400});continue;}
+      const t=Math.max(0,Math.min(1,(time-a.time)/(b.time-a.time)));
+      const dx=b.player.x-a.player.x,dy=b.player.y-a.player.y;
+      players.push({...a.player,x:a.player.x+dx*t,y:a.player.y+dy*t,
+        facing:b.player.facing,moving:Math.hypot(dx,dy)>.001 || (a.player.moving && b.player.moving)});
+    }
+    return players;
+  }
+}
+
 
 const quizTypes={all:'Tất cả',theory:'Lý thuyết và bài tính',scenario:'Tình huống'};
 const quizLevels={all:'Tất cả',easy:'Dễ',medium:'Trung bình',hard:'Khó'};
@@ -3513,7 +3550,7 @@ function tick(time) {
     $('movement-hint').textContent=navigating ? 'Đang tự đi đến điểm đã chọn' : defaultMovementHint();
   }
   renderer.draw({player,npcs,moving,target:path.at(-1),jail:profile.jail,tetDecor:profile.tetDecor,
-    remotePlayers:window.remotePlayers || [],localPlayerId:window.getLocalPlayerId?.(),getChatBubble:window.getChatBubble},time);
+    remotePlayers:window.sampleRemotePlayers?.(time) || window.remotePlayers || [],localPlayerId:window.getLocalPlayerId?.(),getChatBubble:window.getChatBubble},time);
   if(time-miniAt>200){drawMini();miniAt=time;}
   if(time-leisureAt>700){updateLeisurePanel();leisureAt=time;}
   requestAnimationFrame(tick);
@@ -3577,6 +3614,8 @@ boot().catch(error=>{console.error(error);const text='Không tải được hìn
   const setStatus=(message,visible=false)=>{status.textContent=message;status.hidden=!visible;};
   let socket=null,joined=null,joining=false,retry=null,saveTimer=null,lastMove='',pending=profile,revision=0,serverOffset=0;
   const chatBubbles=new Map();
+  const remoteMotion=new RemoteMotion();
+  window.sampleRemotePlayers=time=>remoteMotion.sample(time);
   const bubbleDuration=Math.max(1,Number(config.game.chatBubbleSeconds) || 5)*1000;
   window.getChatBubble=id=>{
     const bubble=chatBubbles.get(id);
@@ -3651,10 +3690,11 @@ boot().catch(error=>{console.error(error);const text='Không tải được hìn
       if(m.type==='presence') {
         window.remotePlayers=m.players.filter(p=>p.id!==joined && config.sprites[p.avatar])
           .map(p=>({...p,asset:p.avatar}));
+        remoteMotion.receive(window.remotePlayers,performance.now());
       }
     };
     socket.onclose=event=>{
-      joined=null;joining=false;chatBubbles.clear();window.remotePlayers=[];setStatus('Mất kết nối. Đang kết nối lại…',true);
+      joined=null;joining=false;chatBubbles.clear();remoteMotion.clear();window.remotePlayers=[];setStatus('Mất kết nối. Đang kết nối lại…',true);
       if(event.code===4003 || event.code===4004) {
         location.assign('/auth?reason='+(event.code===4003 ? 'locked' : 'password-reset'));
         return;
@@ -3678,11 +3718,11 @@ boot().catch(error=>{console.error(error);const text='Không tải được hìn
   });
   setInterval(()=>{
     input.disabled=!joined;
-    if(!joined || !renderer)return;
+    if(!joined || !renderer || socket?.bufferedAmount>65536)return;
     const current=JSON.stringify({type:'move',x:player.x,y:player.y,facing:player.facing,moving,
       interaction:renderer.getFurnitureState?.() || null,action:renderer.getActionState?.() || null});
     if(current!==lastMove && send(JSON.parse(current)))lastMove=current;
-  },150);
+  },100);
   connect();
   if(profile.created)window.multiplayerSync(profile);
 })();

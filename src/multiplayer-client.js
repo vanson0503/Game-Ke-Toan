@@ -14,6 +14,8 @@
   const setStatus=(message,visible=false)=>{status.textContent=message;status.hidden=!visible;};
   let socket=null,joined=null,joining=false,retry=null,saveTimer=null,lastMove='',pending=profile,revision=0,serverOffset=0;
   const chatBubbles=new Map();
+  const remoteMotion=new RemoteMotion();
+  window.sampleRemotePlayers=time=>remoteMotion.sample(time);
   const bubbleDuration=Math.max(1,Number(config.game.chatBubbleSeconds) || 5)*1000;
   window.getChatBubble=id=>{
     const bubble=chatBubbles.get(id);
@@ -88,10 +90,11 @@
       if(m.type==='presence') {
         window.remotePlayers=m.players.filter(p=>p.id!==joined && config.sprites[p.avatar])
           .map(p=>({...p,asset:p.avatar}));
+        remoteMotion.receive(window.remotePlayers,performance.now());
       }
     };
     socket.onclose=event=>{
-      joined=null;joining=false;chatBubbles.clear();window.remotePlayers=[];setStatus('Mất kết nối. Đang kết nối lại…',true);
+      joined=null;joining=false;chatBubbles.clear();remoteMotion.clear();window.remotePlayers=[];setStatus('Mất kết nối. Đang kết nối lại…',true);
       if(event.code===4003 || event.code===4004) {
         location.assign('/auth?reason='+(event.code===4003 ? 'locked' : 'password-reset'));
         return;
@@ -115,11 +118,11 @@
   });
   setInterval(()=>{
     input.disabled=!joined;
-    if(!joined || !renderer)return;
+    if(!joined || !renderer || socket?.bufferedAmount>65536)return;
     const current=JSON.stringify({type:'move',x:player.x,y:player.y,facing:player.facing,moving,
       interaction:renderer.getFurnitureState?.() || null,action:renderer.getActionState?.() || null});
     if(current!==lastMove && send(JSON.parse(current)))lastMove=current;
-  },150);
+  },100);
   connect();
   if(profile.created)window.multiplayerSync(profile);
 })();

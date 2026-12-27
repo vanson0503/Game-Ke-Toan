@@ -126,7 +126,10 @@ export async function createGameServer({dataFile=resolve(defaultDataDir,'game.js
     id:p.record.id,name:p.record.name,avatar:p.record.progress.avatar, ...p.position,facing:p.facing,moving:p.moving,
     interaction:p.interaction || null,action:p.action || null
   }));
-  const publishPresence=()=>broadcast('presence',{players:presence()});
+  let presenceDirty=false;
+  const publishPresence=()=>{presenceDirty=false;broadcast('presence',{players:presence()});};
+  const presenceTimer=setInterval(()=>{if(presenceDirty)publishPresence();},100);
+  presenceTimer.unref();
   const disconnectAccount=(id,code,reason)=>{
     for(const [ws,client] of live)if(client.userId===id) {
       client.revoked=true;ws.close(code,reason);
@@ -365,7 +368,7 @@ export async function createGameServer({dataFile=resolve(defaultDataDir,'game.js
         const i=m.interaction;
         client.interaction=!client.moving && i && typeof i.id==='string' && i.id.length<=80 && Number.isInteger(i.index) && i.index>=0 && i.index<4
           ? {id:i.id,index:i.index,action:String(i.action || '').slice(0,24)} : null;
-        publishPresence();
+        presenceDirty=true;
       } else if(client.record && m.type==='chat') {
         const text=String(m.text || '').trim().slice(0,300);if(!text)return;
         const message={playerId:client.record.id,name:client.record.name,text,at:new Date().toISOString()};
@@ -375,6 +378,7 @@ export async function createGameServer({dataFile=resolve(defaultDataDir,'game.js
     ws.on('close',()=>{live.delete(ws);if(client.record){logActivity('leave',client.record);schedule();}publishPresence();});
   });
   const close=async()=>{
+    clearInterval(presenceTimer);
     for(const ws of live.keys())ws.close();
     await new Promise(resolve=>sockets.close(resolve));
     await new Promise(resolve=>server.close(resolve));

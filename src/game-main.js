@@ -893,7 +893,7 @@ function tick(time) {
     $('movement-hint').textContent=navigating ? 'Đang tự đi đến điểm đã chọn' : defaultMovementHint();
   }
   renderer.draw({player,npcs,moving,target:path.at(-1),jail:profile.jail,tetDecor:profile.tetDecor,
-    remotePlayers:window.remotePlayers || [],localPlayerId:window.getLocalPlayerId?.(),getChatBubble:window.getChatBubble},time);
+    remotePlayers:window.sampleRemotePlayers?.(time) || window.remotePlayers || [],localPlayerId:window.getLocalPlayerId?.(),getChatBubble:window.getChatBubble},time);
   if(time-miniAt>200){drawMini();miniAt=time;}
   if(time-leisureAt>700){updateLeisurePanel();leisureAt=time;}
   requestAnimationFrame(tick);
