@@ -1,0 +1,104 @@
+[
+  {
+    "id":"missing-invoice","title":"Hóa đơn biến mất","summary":"Hà cần tìm hóa đơn trước khi nhóm chốt hồ sơ.","npcs":["ha","linh","bao"],
+    "intro":"Hà vừa phát hiện thiếu một hóa đơn. Hãy hỏi đồng nghiệp và kiểm tra thiết bị trước khi kết luận.",
+    "steps":[
+      {"id":"ask-ha","label":"Hỏi Hà về hóa đơn","target":"npc:ha","requires":[],"clue":"Hà đã nhận hóa đơn từ nhà cung cấp vào đầu ca.","reply":"Mình nhớ đã đưa hóa đơn cho Linh kiểm tra. Đừng vội tạo bản mới nhé!"},
+      {"id":"ask-linh","label":"Hỏi Linh về chứng từ","target":"npc:linh","requires":["ask-ha"],"clue":"Linh đã chuyển bản giấy cho kho chứng từ, bản quét còn ở máy.","reply":"Mình đã chuyển bản giấy đi. Máy quét có thể còn bản điện tử đấy."},
+      {"id":"check-scanner","label":"Tìm bản điện tử","target":"object:invoices-0","alternates":["object:invoices-1","npc:ha"],"requires":[],"clue":"Bản điện tử còn lưu số hóa đơn và ngày lập rõ ràng.","reply":"Tìm thấy bản quét chưa được đưa vào hồ sơ."},
+      {"id":"check-archive","label":"Đối chiếu tại kho chứng từ","target":"npc:bao","requires":["ask-linh"],"clue":"Bảo tìm thấy bản giấy khớp số và ngày với bản quét.","reply":"Đây là bản giấy Hà gửi. Hãy so với bản quét trước khi kết luận."}
+    ],
+    "choices":[
+      {"id":"verify","label":"Đối chiếu hai bản rồi cập nhật hồ sơ","requires":["check-scanner","check-archive"],"correct":true,"reply":"Hà thở phào. Hồ sơ đã có đủ bản giấy và bản quét, không phát sinh hóa đơn trùng."},
+      {"id":"replace","label":"Tạo hóa đơn thay thế ngay","requires":[],"correct":false,"reply":"Linh nhắc bạn kiểm tra lại. Hóa đơn cũ vẫn tồn tại nên cách này có thể tạo hồ sơ trùng."},
+      {"id":"ignore","label":"Bỏ qua và báo hồ sơ đã đủ","requires":[],"correct":false,"reply":"Hùng yêu cầu kiểm tra chứng cứ. Chưa thể xác nhận hồ sơ khi còn thiếu tài liệu."}
+    ],
+    "lesson":"Trước khi xử lý chứng từ bị thất lạc, cần xác minh bản gốc, bản điện tử và thông tin đối chiếu. Không tự tạo chứng từ mới khi chưa kiểm tra bản cũ.",
+    "reward":{"xp":18,"coins":12}
+  },
+  {
+    "id":"duplicate-payment","title":"Lệnh chuyển khoản hai lần","summary":"Linh phát hiện hai dòng chi tiền có cùng số tham chiếu.","npcs":["linh","khoa","quynh"],
+    "intro":"Hai khoản chi trông giống nhau. Hãy kiểm tra sổ, đối chiếu chứng từ và hỏi người lập lệnh.",
+    "steps":[
+      {"id":"ask-linh","label":"Hỏi Linh về bút toán","target":"npc:linh","requires":[],"clue":"Linh thấy hai dòng chi cùng số tiền trong sổ.","reply":"Số tiền giống nhau, nhưng mình chưa biết đã chuyển thực tế mấy lần."},
+      {"id":"check-ledger","label":"Kiểm tra sổ kế toán","target":"object:accounting-0","alternates":["object:accounting-1","npc:linh"],"requires":[],"clue":"Hai dòng có cùng mã tham chiếu, một dòng là bản nháp.","reply":"Bút toán thứ hai đang ở trạng thái nháp, chưa ghi sổ."},
+      {"id":"ask-khoa","label":"Hỏi Khoa về lệnh chi","target":"npc:khoa","requires":["check-ledger"],"clue":"Khoa xác nhận chỉ gửi một lệnh chuyển khoản đã duyệt.","reply":"Mình chỉ gửi một lệnh đã duyệt. Dòng còn lại là bản chuẩn bị."},
+      {"id":"check-document","label":"Đối chiếu hồ sơ chi","target":"npc:quynh","requires":["ask-linh"],"clue":"Bộ hồ sơ chỉ có một chứng từ thanh toán hợp lệ.","reply":"Mình tìm được một bộ chứng từ ký duyệt, không có bộ thứ hai."}
+    ],
+    "choices":[
+      {"id":"reconcile","label":"Xác nhận một khoản chi và loại bản nháp","requires":["ask-khoa","check-document"],"correct":true,"reply":"Cả nhóm đối chiếu xong. Bản nháp được đánh dấu để tránh nhầm lần sau."},
+      {"id":"pay-again","label":"Gửi thêm một lệnh chuyển khoản","requires":[],"correct":false,"reply":"Khoa ngăn lại. Chưa có chứng cứ về khoản nợ thứ hai."},
+      {"id":"delete-both","label":"Xóa cả hai dòng chi","requires":[],"correct":false,"reply":"Linh nhắc bạn giữ dấu vết đối chiếu. Một khoản chi đã thực sự được duyệt."}
+    ],
+    "lesson":"Cần phân biệt bản nháp với giao dịch đã duyệt và đối chiếu với chứng từ trước khi sửa sổ hoặc chuyển thêm tiền.",
+    "reward":{"xp":20,"coins":13}
+  },
+  {
+    "id":"supplier-change","title":"Nhà cung cấp đổi tài khoản","summary":"Sơn nhận yêu cầu đổi thông tin nhận tiền sát giờ thanh toán.","npcs":["son","ha","hung"],
+    "intro":"Một tin nhắn yêu cầu đổi tài khoản nhận tiền. Hãy xác minh qua nguồn đã biết và kiểm tra hồ sơ trước khi xử lý.",
+    "steps":[
+      {"id":"ask-son","label":"Hỏi Sơn về yêu cầu","target":"npc:son","requires":[],"clue":"Yêu cầu đến qua tin nhắn mới, chưa được xác minh.","reply":"Khách nhắn gấp nhưng mình chưa gọi lại theo số liên hệ cũ."},
+      {"id":"check-contract","label":"Kiểm tra hợp đồng","target":"object:sales-0","alternates":["object:sales-9","npc:son"],"requires":[],"clue":"Hợp đồng vẫn ghi tài khoản nhận tiền cũ.","reply":"Thông tin trên hợp đồng khác với tin nhắn vừa nhận."},
+      {"id":"ask-ha","label":"Nhờ Hà đối chiếu hóa đơn","target":"npc:ha","requires":["check-contract"],"clue":"Hóa đơn hiện có cũng ghi tài khoản cũ.","reply":"Hóa đơn và hợp đồng đang khớp nhau. Mình sẽ giữ lại bản đối chiếu."},
+      {"id":"ask-hung","label":"Hỏi Hùng về bước xác minh","target":"npc:hung","requires":["ask-son"],"clue":"Hùng đề nghị gọi lại theo thông tin liên hệ đã lưu và xin xác nhận bằng văn bản.","reply":"Hãy xác minh qua kênh đã biết trước khi thay đổi thông tin nhận tiền."}
+    ],
+    "choices":[
+      {"id":"verify","label":"Tạm dừng chi và xác minh qua kênh đã biết","requires":["ask-ha","ask-hung"],"correct":true,"reply":"Sơn gọi lại và phát hiện tin nhắn không được người phụ trách gửi. Khoản chi được giữ an toàn."},
+      {"id":"change","label":"Sửa tài khoản theo tin nhắn ngay","requires":[],"correct":false,"reply":"Hùng yêu cầu tạm dừng. Một tin nhắn riêng chưa đủ để thay đổi thông tin thanh toán."},
+      {"id":"ignore","label":"Bỏ qua yêu cầu nhưng vẫn thanh toán","requires":[],"correct":false,"reply":"Sơn đề nghị xác minh trước. Chưa thể chắc thông tin cũ vẫn còn hiệu lực."}
+    ],
+    "lesson":"Khi thông tin nhận tiền thay đổi, cần xác minh qua kênh liên hệ đã biết, đối chiếu hồ sơ và lưu xác nhận trước khi thanh toán.",
+    "reward":{"xp":22,"coins":14}
+  },
+  {
+    "id":"travel-expense","title":"Chi phí chuyến công tác","summary":"Mai cần đối chiếu khoản tạm ứng với chứng từ sau chuyến đi.","npcs":["mai","linh","nam"],
+    "intro":"Một khoản tạm ứng còn treo sau chuyến công tác. Hãy thu thập chứng từ và xác nhận số tiền thực chi.",
+    "steps":[
+      {"id":"ask-mai","label":"Hỏi Mai về lịch công tác","target":"npc:mai","requires":[],"clue":"Lịch công tác xác nhận thời gian và địa điểm chuyến đi.","reply":"Mình có lịch đã duyệt và danh sách khoản cần đối chiếu."},
+      {"id":"check-advance","label":"Kiểm tra hồ sơ tạm ứng","target":"object:hr-2","alternates":["object:hr-6","npc:mai"],"requires":[],"clue":"Số tạm ứng lớn hơn tổng chi phí có chứng từ hiện tại.","reply":"Có khoản tiền chưa được giải trình bằng chứng từ."},
+      {"id":"ask-linh","label":"Nhờ Linh đối chiếu","target":"npc:linh","requires":["check-advance"],"clue":"Linh đã phân biệt khoản có chứng từ và khoản cần hoàn lại.","reply":"Mình sẽ ghi riêng khoản cần hoàn, chưa gộp vào chi phí."},
+      {"id":"ask-nam","label":"Xác nhận với Nam","target":"npc:nam","requires":["ask-mai"],"clue":"Nam xác nhận chuyến đi đã được phê duyệt, nhưng chi phí vẫn cần chứng từ phù hợp.","reply":"Lịch được duyệt rồi. Mình cần bảng đối chiếu trước khi chốt."}
+    ],
+    "choices":[
+      {"id":"settle","label":"Đối chiếu và yêu cầu hoàn phần chưa có chứng từ","requires":["ask-linh","ask-nam"],"correct":true,"reply":"Mai hoàn tất bảng đối chiếu và xử lý phần tạm ứng còn lại."},
+      {"id":"book-all","label":"Ghi toàn bộ tạm ứng thành chi phí","requires":[],"correct":false,"reply":"Linh đề nghị giữ lại phần chưa có chứng từ để kiểm tra thêm."},
+      {"id":"discard","label":"Bỏ khoản tạm ứng khỏi sổ","requires":[],"correct":false,"reply":"Mai nhắc bạn khoản tạm ứng đã phát sinh và cần được theo dõi đến khi quyết toán."}
+    ],
+    "lesson":"Tạm ứng và chi phí thực tế cần được đối chiếu riêng. Phần chưa có chứng từ phải được làm rõ hoặc hoàn lại theo quy trình của công ty.",
+    "reward":{"xp":18,"coins":12}
+  },
+  {
+    "id":"inventory-receipt","title":"Thùng hàng thiếu nhãn","summary":"Đức phát hiện một thùng hàng chưa khớp phiếu nhập kho.","npcs":["duc","bao","khoa"],
+    "intro":"Một thùng hàng nằm ở kho nhưng nhãn bị mờ. Hãy kiểm số lượng, tra phiếu giao và đối chiếu ghi nhận.",
+    "steps":[
+      {"id":"ask-duc","label":"Hỏi Đức về hàng nhận","target":"npc:duc","requires":[],"clue":"Đức ghi nhận số lượng thực đếm khác số trên nhãn mờ.","reply":"Mình đã đếm lại hai lần, bạn xem phiếu giao nhé."},
+      {"id":"check-warehouse","label":"Kiểm tra bàn kho","target":"object:warehouse-5","alternates":["object:warehouse-2","npc:duc"],"requires":[],"clue":"Sổ nhận hàng ghi số lượng thực đếm và thời điểm giao.","reply":"Bảng nhận hàng vẫn còn dữ liệu ca giao này."},
+      {"id":"ask-bao","label":"Tra phiếu giao với Bảo","target":"npc:bao","requires":["ask-duc"],"clue":"Phiếu giao ghi số lượng cao hơn số thực nhận.","reply":"Mình tìm được phiếu gốc. Số lượng chưa khớp."},
+      {"id":"ask-khoa","label":"Nhờ Khoa đối chiếu ghi nhận","target":"npc:khoa","requires":["check-warehouse","ask-bao"],"clue":"Khoa đề nghị ghi nhận chênh lệch và xin xác nhận của bên giao.","reply":"Mình sẽ để riêng phần chênh lệch, chưa ghi đủ theo phiếu."}
+    ],
+    "choices":[
+      {"id":"document-difference","label":"Lập ghi nhận chênh lệch và xác minh bên giao","requires":["ask-khoa"],"correct":true,"reply":"Đức dán lại nhãn và cả nhóm có số liệu thực nhận rõ ràng."},
+      {"id":"trust-label","label":"Ghi nhập theo nhãn mờ","requires":[],"correct":false,"reply":"Đức chỉ vào số lượng đã đếm. Nhãn mờ chưa đủ tin cậy."},
+      {"id":"ignore-box","label":"Bỏ thùng hàng ra khỏi hồ sơ","requires":[],"correct":false,"reply":"Bảo nhắc bạn thùng hàng đang có thật và cần được theo dõi."}
+    ],
+    "lesson":"Hàng thực nhận, phiếu giao và ghi nhận kho cần được đối chiếu. Khi có chênh lệch, cần giữ dấu vết và xác minh trước khi chốt số lượng.",
+    "reward":{"xp":20,"coins":13}
+  },
+  {
+    "id":"customer-refund","title":"Khách đòi hoàn tiền hai lần","summary":"Vy và Mỹ nhận hai yêu cầu hoàn tiền giống nhau.","npcs":["vy","my","son","ha"],
+    "intro":"Hai yêu cầu hoàn tiền xuất hiện gần nhau. Hãy kiểm tra mã đơn, trạng thái thanh toán và trao đổi với nhóm bán hàng.",
+    "steps":[
+      {"id":"ask-vy","label":"Hỏi Vy về khách hàng","target":"npc:vy","requires":[],"clue":"Hai yêu cầu cùng mã đơn nhưng gửi qua hai kênh khác nhau.","reply":"Mình thấy một yêu cầu ở quầy, một yêu cầu qua tin nhắn."},
+      {"id":"check-counter","label":"Kiểm tra quầy bán hàng","target":"object:shop-1","alternates":["object:shop-0","npc:my"],"requires":[],"clue":"Hệ thống ghi một lần thanh toán và chưa có khoản hoàn thành công.","reply":"Có một giao dịch gốc. Chưa thấy giao dịch hoàn tiền hoàn tất."},
+      {"id":"ask-son","label":"Nhờ Sơn xác nhận quy trình","target":"npc:son","requires":["ask-vy"],"clue":"Sơn đề nghị gộp hai yêu cầu vào một hồ sơ xử lý.","reply":"Đừng tạo hai lệnh hoàn tiền cho cùng một đơn."},
+      {"id":"ask-ha","label":"Đối chiếu chứng từ với Hà","target":"npc:ha","requires":["check-counter"],"clue":"Hà tìm thấy một bộ chứng từ cho giao dịch gốc.","reply":"Bộ chứng từ này khớp với một lần thanh toán."}
+    ],
+    "choices":[
+      {"id":"merge","label":"Gộp yêu cầu và xử lý một lần sau đối chiếu","requires":["ask-son","ask-ha"],"correct":true,"reply":"Vy báo khách một mã theo dõi duy nhất. Hồ sơ hoàn tiền được xử lý rõ ràng."},
+      {"id":"refund-twice","label":"Hoàn tiền cho cả hai yêu cầu","requires":[],"correct":false,"reply":"Mỹ dừng thao tác vì cả hai yêu cầu cùng một mã đơn."},
+      {"id":"reject-all","label":"Từ chối cả hai yêu cầu","requires":[],"correct":false,"reply":"Vy đề nghị xác minh giao dịch trước khi trả lời khách."}
+    ],
+    "lesson":"Các yêu cầu cùng mã đơn cần được hợp nhất và đối chiếu với giao dịch gốc để tránh hoàn tiền trùng hoặc từ chối sai.",
+    "reward":{"xp":19,"coins":12}
+  }
+]

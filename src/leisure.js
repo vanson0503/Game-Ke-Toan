@@ -92,7 +92,7 @@ export class OfficeLeisure {
     if(visitors.length>=this.settings.maxVisitors)return;
     const free=this.settings.spots.filter(s=>!visitors.some(p=>p.trip.spot===s) &&
       Math.hypot(s.x-player.x,s.y-player.y)>.7);
-    const candidates=people.filter(p=>!p.trip && !p.meeting && this.settings.eligible.includes(p.id));
+    const candidates=people.filter(p=>!p.trip && !p.meeting && !p.caseAssigned && this.settings.eligible.includes(p.id));
     if(!free.length || !candidates.length)return;
     const person=this.pick(candidates),spot=this.pick(free);
     this.startTrip(person,spot);

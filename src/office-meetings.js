@@ -47,7 +47,7 @@ export class OfficeMeetings {
     const topic=topics[((slot.cycle%topics.length)+topics.length)%topics.length],members=[];
     for(const [id,seatId] of topic.participants){
       const person=people.find(p=>p.id===id),seat=this.furniture.find(f=>f.id===seatId && f.asset==='chair');
-      if(!person || !seat)continue;
+      if(!person || person.caseAssigned || !seat)continue;
       const approach=this.seatTarget(person,seat);
       if(approach)members.push({person,seatId,...approach});
     }

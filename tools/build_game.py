@@ -30,13 +30,14 @@ def build_game_page():
             return fallback
         raise FileNotFoundError(f'Missing asset {path}. Restore the asset or use the packaged game.')
 
-    names = ['game','world','characters','furniture','room-decor','assets','events','penalties','leisure','cozy-style','exterior','playground-games','office-behavior','office-meetings','npc-stories']
+    names = ['game','world','characters','furniture','room-decor','assets','events','penalties','leisure','cozy-style','exterior','playground-games','office-behavior','office-meetings','npc-stories','case-scenarios']
     config = {name:read_json(ROOT/'config'/f'{name}.json') for name in names}
     config['cozyStyle'] = config.pop('cozy-style')
     config['playgroundGames'] = config.pop('playground-games')
     config['officeBehavior'] = config.pop('office-behavior')
     config['officeMeetings'] = config.pop('office-meetings')
     config['npcStories'] = config.pop('npc-stories')
+    config['caseScenarios'] = config.pop('case-scenarios')
     config['roomDecor'] = config.pop('room-decor')
     config['collectionCatalog'] = [dict(id=i,label=l,category=c,w=w,d=d,h=h)
         for name in ('collection','tet-collection','expansion-collection','feature-collection')

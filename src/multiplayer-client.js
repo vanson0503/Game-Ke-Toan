@@ -13,6 +13,7 @@
   const status=$('multi-status'),rank=$('multi-rank'),log=$('multi-chat'),form=$('multi-form'),input=$('multi-text');
   const setStatus=(message,visible=false)=>{status.textContent=message;status.hidden=!visible;};
   let socket=null,joined=null,joining=false,retry=null,saveTimer=null,lastMove='',pending=profile,revision=0,serverOffset=0;
+  window.caseServerNow=()=>Date.now()+serverOffset;
   const chatBubbles=new Map();
   const remoteMotion=new RemoteMotion();
   window.sampleRemotePlayers=time=>remoteMotion.sample(time);
@@ -26,6 +27,7 @@
   window.getLocalPlayerId=()=>joined;
   window.remotePlayers=[];
   const send=data=>{if(socket?.readyState===WebSocket.OPEN){socket.send(JSON.stringify(data));return true;}return false;};
+  window.sendCaseAction=(caseId,kind,id)=>joined && send({type:'case-action',caseId,kind,id});
   function drawRank(rows) {
     rank.replaceChildren();
     for(const row of rows) {
@@ -69,6 +71,7 @@
         reload.onclick=()=>location.reload();status.append(document.createTextNode(' '),reload);
       }
       if(m.type==='welcome'){serverOffset=Number.isFinite(m.serverNow) ? m.serverNow-Date.now() : 0;
+        window.sharedCase=m.sharedCase;
         log.replaceChildren();m.chat.forEach(addChat);drawRank(m.ranking);
         window.applyWorldPinkTone?.(m.pinkTone);window.setDeveloperTools?.(m.developer);}
       if(m.type==='world-theme')window.applyWorldPinkTone?.(m.pinkTone);
@@ -86,6 +89,15 @@
       if(m.type==='chat') {
         addChat(m.message);
         if(m.message.playerId)chatBubbles.set(m.message.playerId,{text:m.message.text,until:performance.now()+bubbleDuration});
+      }
+      if(m.type==='case-updated')window.handleCaseUpdate?.(m);
+      if(m.type==='case-reward')window.handleCaseReward?.(m);
+      if(m.type==='case-shared'){
+        const oldId=window.sharedCase?.id;window.sharedCase=m.sharedCase;
+        if(m.stepId)window.reactToCaseUpdate?.(m);
+        if(oldId && oldId!==m.sharedCase.id)window.notifyCaseEvent?.('Có hồ sơ mới trong văn phòng.');
+        else if(m.actorId && m.actorId!==joined && m.clue)
+          window.notifyCaseEvent?.(m.actorName+' vừa tìm thêm một manh mối.');
       }
       if(m.type==='presence') {
         window.remotePlayers=m.players.filter(p=>p.id!==joined && config.sprites[p.avatar])

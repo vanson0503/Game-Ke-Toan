@@ -1,5 +1,6 @@
 import { createServer } from 'node:http';
 import { readFile, writeFile, mkdir, rename, stat } from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { randomUUID, createHash } from 'node:crypto';
@@ -11,8 +12,12 @@ import { createAdminRenderer } from './admin-report.js';
 import { createAuthService, sessionCookie } from './auth.js';
 import { createMapEditor } from './map-editor.js';
 import { recentChat } from './chat-history.js';
+import {performCaseAction,caseScenarios} from './case-manager.js';
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
+const caseCharacters=JSON.parse(readFileSync(resolve(root,'config/characters.json'),'utf8'));
+const caseFurniture=JSON.parse(readFileSync(resolve(root,'config/furniture.json'),'utf8'));
+const caseRooms=JSON.parse(readFileSync(resolve(root,'config/world.json'),'utf8')).rooms;
 const defaultDataDir=resolve(process.env.GAME_DATA_DIR || resolve(root,'server-data'));
 const gzip=promisify(gzipCallback);
 const acceptsGzip=req=>String(req.headers['accept-encoding'] || '').split(',').some(part=>{
@@ -85,10 +90,34 @@ export async function createGameServer({dataFile=resolve(defaultDataDir,'game.js
   accountFile=resolve(dirname(dataFile),'accounts.sqlite')}={}) {
   const renderAdmin=await createAdminRenderer();
   const mapEditor=await createMapEditor(root,dirname(dataFile));
+  const caseMap=()=>{
+    const layout=mapEditor.current();
+    if(!layout?.objects?.length)return {characters:caseCharacters,furniture:caseFurniture};
+    const rooms=new Map((layout.rooms || []).map(room=>[room.id,room]));
+    const objects=new Map(layout.objects.map(item=>[item.id,item]));
+    const characters=caseCharacters.map(person=>{
+      const old=caseRooms.find(room=>room.id===person.roomId),room=rooms.get(person.roomId);
+      const roomDx=room && old ? room.x-old.x : 0,roomDy=room && old ? room.y-old.y : 0;
+      const seat=caseFurniture.find(item=>item.id===person.workSeat),edited=objects.get('furniture:'+person.workSeat);
+      return {...person,x:person.x+(edited && seat ? edited.x+edited.w/2-seat.x-seat.w/2 : roomDx),
+        y:person.y+(edited && seat ? edited.y+edited.h/2-seat.y-seat.h/2 : roomDy)};
+    });
+    const furniture=caseFurniture.flatMap(item=>{
+      const edited=objects.get('furniture:'+item.id);
+      return edited ? [{...item,x:edited.x,y:edited.y,w:edited.w,h:edited.h}] : [];
+    });
+    return {characters,furniture};
+  };
   const auth=await createAuthService({accountFile});
   let stored={players:[],chat:[]};
   try {stored=JSON.parse(await readFile(dataFile,'utf8'));}catch(error){if(error.code!=='ENOENT')throw error;}
   const players=Array.isArray(stored.players) ? stored.players : [];
+  let sharedCase=caseScenarios.some(item=>item.id===stored.sharedCase?.id) && stored.sharedCase?.state &&
+    Array.isArray(stored.sharedCase.state.clues) ? stored.sharedCase :
+    {id:caseScenarios[0].id,state:{clues:[],attempts:[],completed:false},contributors:[]};
+  if(!Array.isArray(sharedCase.contributors))sharedCase.contributors=[];
+  sharedCase.startedAt ||=Date.now();
+  const caseSessions=stored.caseSessions && typeof stored.caseSessions==='object' ? stored.caseSessions : {};
   let pinkTone=stored.appearance?.pinkTone===true;
   const chat=Array.isArray(stored.chat) ? recentChat(stored.chat) : [];
   const pruneChat=()=>{const recent=recentChat(chat);chat.splice(0,chat.length,...recent);};
@@ -102,7 +131,7 @@ export async function createGameServer({dataFile=resolve(defaultDataDir,'game.js
   const currentState=()=>{
     pruneChat();
     const online=[...live.values()].filter(c=>c.record).map(c=>c.record.id);
-    return {players,chat,activity,appearance:{pinkTone},online:{count:online.length,playerIds:online,at:new Date().toISOString()}};
+    return {players,chat,activity,sharedCase,caseSessions,appearance:{pinkTone},online:{count:online.length,playerIds:online,at:new Date().toISOString()}};
   };
   const persist=()=>{
     clearTimeout(timer);timer=null;
@@ -118,6 +147,18 @@ export async function createGameServer({dataFile=resolve(defaultDataDir,'game.js
   const schedule=()=>{if(!timer)timer=setTimeout(()=>persist().catch(console.error),300);};
   const send=(ws,type,data)=>{if(ws.readyState===WebSocket.OPEN)ws.send(JSON.stringify({type,...data}));};
   const broadcast=(type,data)=>{for(const ws of live.keys())send(ws,type,data);};
+  const caseTimer=setInterval(()=>{
+    const completed=sharedCase.state.completed;
+    if(completed ? Date.now()-(sharedCase.completedAt || 0)<90000 :
+      Date.now()-sharedCase.startedAt<30*60*1000)return;
+    if(!completed)caseSessions[sharedCase.id]=sharedCase;
+    const current=caseScenarios.findIndex(item=>item.id===sharedCase.id);
+    const nextId=caseScenarios[(current+1)%caseScenarios.length].id;
+    sharedCase=caseSessions[nextId] || {id:nextId,state:{clues:[],attempts:[],completed:false},contributors:[]};
+    delete caseSessions[nextId];sharedCase.startedAt=Date.now();
+    schedule();broadcast('case-shared',{sharedCase});
+  },5000);
+  caseTimer.unref();
   const ranking=()=>{
     return players.map(p=>({id:p.id,name:p.name,xp:p.progress?.xp || 0}))
       .sort((a,b)=>b.xp-a.xp || a.name.localeCompare(b.name,'vi') || a.id.localeCompare(b.id)).slice(0,50);
@@ -326,7 +367,7 @@ export async function createGameServer({dataFile=resolve(defaultDataDir,'game.js
     const user=auth.userForRequest(req);
     if(!user || user.role!=='user'){ws.close(1008,'Login required');return;}
     const client={userId:user.id,record:null,position:null,facing:'south',moving:false};live.set(ws,client);
-    pruneChat();send(ws,'welcome',{chat,serverNow:Date.now(),ranking:ranking(),pinkTone,developer:user.developer});
+    pruneChat();send(ws,'welcome',{chat,serverNow:Date.now(),ranking:ranking(),pinkTone,developer:user.developer,sharedCase});
     ws.on('message',bytes=>{
       if(client.revoked)return;
       let m;try{m=JSON.parse(bytes.toString());}catch{return;}
@@ -361,6 +402,50 @@ export async function createGameServer({dataFile=resolve(defaultDataDir,'game.js
           logActivity('result',client.record,{kind:note.kind,correct:note.correct,lesson:note.lesson});
         }
         client.record.updatedAt=new Date().toISOString();schedule();broadcast('ranking',{ranking:ranking()});
+      } else if(client.record && m.type==='case-action') {
+        if(m.caseId!==sharedCase.id){send(ws,'case-updated',{ok:false,error:'Hồ sơ chung đã chuyển sang tình huống khác.'});return;}
+        const progress=client.record.progress;
+        if(progress.jail?.until>Date.now() || progress.penalty){
+          send(ws,'case-updated',{ok:false,error:'Hãy hoàn thành thời gian xử lý KPI trước khi nhận hồ sơ.'});return;
+        }
+        progress.caseProgress ??={};progress.npcRelations ??={};
+        const {characters,furniture}=caseMap();
+        const sharedProgress={[sharedCase.id]:sharedCase.state};
+        const outcome=performCaseAction(sharedProgress,progress.npcRelations,m,client.position,characters,furniture);
+        if(!outcome.ok){send(ws,'case-updated',{ok:false,error:outcome.error});return;}
+        sharedCase.state=outcome.state;
+        if(m.kind==='clue' || outcome.completed)
+          sharedCase.contributors=[...new Set([...sharedCase.contributors,client.record.id])];
+        let actorReward=null;
+        if(outcome.completed){
+          sharedCase.completedAt=Date.now();
+          for(const playerRecord of players.filter(item=>sharedCase.contributors.includes(item.id))){
+            playerRecord.progress.caseProgress ??={};
+            const already=playerRecord.progress.caseProgress[sharedCase.id]?.completed;
+            playerRecord.progress.caseProgress[sharedCase.id]={...outcome.state};
+            if(playerRecord!==client.record){
+              playerRecord.progress.npcRelations ??={};
+              const scenario=caseScenarios.find(item=>item.id===sharedCase.id);
+              for(const npcId of scenario.npcs || [])playerRecord.progress.npcRelations[npcId]=
+                Math.min(100,(playerRecord.progress.npcRelations[npcId] || 0)+2);
+            }
+            if(!already){
+              playerRecord.progress.xp=(playerRecord.progress.xp || 0)+outcome.reward.xp;
+              playerRecord.progress.coins=(playerRecord.progress.coins || 0)+outcome.reward.coins;
+              if(playerRecord===client.record)actorReward=outcome.reward;
+            }
+            if(playerRecord!==client.record)for(const [peer,connected] of live)
+              if(connected.record===playerRecord)send(peer,'case-reward',{progress:playerRecord.progress.caseProgress,
+                relations:playerRecord.progress.npcRelations,xp:playerRecord.progress.xp,coins:playerRecord.progress.coins,
+                reward:already ? null : outcome.reward});
+          }
+        }
+        client.record.updatedAt=new Date().toISOString();schedule();
+        send(ws,'case-updated',{...outcome,reward:actorReward,kind:m.kind,stepId:m.id,
+          caseId:m.caseId,progress:progress.caseProgress,relations:progress.npcRelations,xp:progress.xp,coins:progress.coins});
+        broadcast('case-shared',{sharedCase,actorId:client.record.id,actorName:client.record.name,
+          clue:m.kind==='clue' ? outcome.clue : null,stepId:m.kind==='clue' ? m.id : null,reply:outcome.reply});
+        if(outcome.completed)broadcast('ranking',{ranking:ranking()});
       } else if(client.record && m.type==='move') {
         if(!Number.isFinite(m.x) || !Number.isFinite(m.y) || m.x<0 || m.x>136 || m.y<0 || m.y>60)return;
         client.position={x:m.x,y:m.y};client.facing=String(m.facing || 'south').slice(0,8);client.moving=!!m.moving;
@@ -379,6 +464,7 @@ export async function createGameServer({dataFile=resolve(defaultDataDir,'game.js
   });
   const close=async()=>{
     clearInterval(presenceTimer);
+    clearInterval(caseTimer);
     for(const ws of live.keys())ws.close();
     await new Promise(resolve=>sockets.close(resolve));
     await new Promise(resolve=>server.close(resolve));

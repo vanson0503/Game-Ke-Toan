@@ -53,6 +53,16 @@ function restore(raw) {
   for (const k of ['owned','claimed','badges']) if (Array.isArray(raw[k])) base[k]=raw[k].filter(v=>typeof v==='string');
   if(Array.isArray(raw.quizSeen))base.quizSeen=[...new Set(raw.quizSeen.filter(id=>typeof id==='string' && /^Q\d{4}$/.test(id)))].slice(0,1000);
   base.npcStories=restoreNpcStories(raw.npcStories,config.npcStories);
+  if(raw.caseProgress && typeof raw.caseProgress==='object')for(const scenario of config.caseScenarios || []){
+    const state=raw.caseProgress[scenario.id];
+    if(!state || typeof state!=='object')continue;
+    base.caseProgress[scenario.id]={clues:Array.isArray(state.clues) ? state.clues.filter(id=>scenario.steps.some(s=>s.id===id)) : [],
+      attempts:Array.isArray(state.attempts) ? state.attempts.filter(id=>scenario.choices.some(c=>c.id===id)) : [],
+      completed:state.completed===true,completedAt:state.completedAt};
+  }
+  if(raw.npcRelations && typeof raw.npcRelations==='object')for(const person of config.characters){
+    const value=raw.npcRelations[person.id];if(Number.isInteger(value))base.npcRelations[person.id]=Math.max(0,Math.min(100,value));
+  }
   if (Array.isArray(raw.notes)) base.notes=raw.notes.slice(0,100).filter(n=>n && typeof n.lesson==='string');
   if (raw.history && typeof raw.history==='object') {
     for (const k of ['invoice','journal','survival']) if(Array.isArray(raw.history[k])) base.history[k]=raw.history[k].filter(Number.isInteger).slice(-4);
@@ -119,6 +129,9 @@ function makePeople() {
     workMode:c.workSeat ? 'working' : null,
     workRemaining:schedule.workSecondsMin+Math.random()*(schedule.workSecondsMax-schedule.workSecondsMin),
     wait:3+Math.random()*8}));
+  const caseAtStart=config.caseScenarios?.find(item=>item.id===window.sharedCase?.id) || config.caseScenarios?.[0];
+  if(caseAtStart && !window.sharedCase?.state?.completed)for(const p of npcs)
+    p.caseAssigned=caseAtStart.npcs?.includes(p.id) || false;
   meetings.reset();meetings.update(0,Date.now(),performance.now(),npcs,player);
 }
 makePeople();
@@ -347,6 +360,99 @@ function openNpcStory(person) {
     (person.activity ? '<div class="actions"><button class="primary" data-story-work>'+escapeText(labels[person.activity])+'</button></div>' : ''),
     e=>{if(e.target.closest('[data-story-work]'))action(person.activity);});
 }
+const activeCase=()=>config.caseScenarios?.find(c=>c.id===window.sharedCase?.id) || config.caseScenarios?.[0];
+const activeCaseState=scenario=>window.sharedCase?.id===scenario?.id ? window.sharedCase.state :
+  profile.caseProgress?.[scenario?.id] || {clues:[],attempts:[],completed:false};
+function availableCaseSteps(target){
+  const scenario=activeCase(),state=activeCaseState(scenario);
+  return scenario && !state.completed ? scenario.steps.filter(step=>[step.target,...(step.alternates || [])].includes(target) &&
+    !state.clues.includes(step.id) && step.requires.every(id=>state.clues.includes(id))) : [];
+}
+function caseStepLocation(step){
+  const target=[step.target,...(step.alternates || [])].find(value=>{
+    const [kind,id]=value.split(':');return kind==='npc' ? config.characters.some(p=>p.id===id) : config.furniture.some(f=>f.id===id);
+  }) || step.target;
+  const [kind,id]=target.split(':');
+  if(kind==='npc'){const person=config.characters.find(p=>p.id===id);return person ? 'NPC · '+person.name : id;}
+  const roomId=id.split('-').slice(0,-1).join('-');
+  return config.world.rooms.find(room=>room.id===roomId)?.name || 'Thiết bị trong văn phòng';
+}
+function goToCaseStep(step){
+  const target=[step.target,...(step.alternates || [])].find(value=>{
+    const [kind,id]=value.split(':');return kind==='npc' ? npcs.some(p=>p.id===id) : config.furniture.some(f=>f.id===id);
+  });
+  if(!target)return toast('Địa điểm này đã bị thay đổi trên bản đồ.');
+  const [kind,id]=target.split(':');
+  if(kind==='npc'){
+    const person=npcs.find(p=>p.id===id) || config.characters.find(p=>p.id===id);
+    if(person){close();goTo({x:person.x,y:person.y});}return;
+  }
+  const item=config.furniture.find(f=>f.id===id);if(!item)return;
+  const center={x:item.x+item.w/2,y:item.y+item.h/2},candidates=[];
+  for(const radius of [1,1.35,1.7])for(let i=0;i<8;i++){
+    const angle=i*Math.PI/4,point={x:center.x+Math.cos(angle)*radius,y:center.y+Math.sin(angle)*radius};
+    if(!blocked(point.x,point.y))candidates.push(point);
+  }
+  const route=candidates.map(point=>({point,route:routeToPoint(player,point,config.world,walls,config.furniture)}))
+    .filter(item=>item.route.length).sort((a,b)=>a.route.length-b.route.length)[0];
+  if(!route)return toast('Chưa tìm được đường đến thiết bị.');
+  close();startRoute(route.route);toast('Đang đi đến '+caseStepLocation(step));
+}
+function openCaseFile(){
+  const scenario=activeCase();if(!scenario)return;
+  const state=activeCaseState(scenario);
+  const target=nearest?.person && !nearest.person.meeting && !nearest.person.trip ? 'npc:'+nearest.person.id :
+    nearest?.furnitureObject ? 'object:'+nearest.furnitureObject.id : '';
+  const nearby=availableCaseSteps(target);
+  const clues=scenario.steps.filter(step=>state.clues?.includes(step.id));
+  const next=scenario.steps.filter(step=>!state.clues?.includes(step.id));
+  const html='<p>'+escapeText(scenario.intro)+'</p><div class="box"><strong>Manh mối '+clues.length+'/'+scenario.steps.length+'</strong>'+
+    (clues.length ? '<ul>'+clues.map(step=>'<li>'+escapeText(step.clue)+'</li>').join('')+'</ul>' : '<p>Hãy gặp đồng nghiệp và kiểm tra thiết bị.</p>')+'</div>'+
+    (next.length ? '<p><strong>Cần tìm</strong></p><div class="options">'+next.map(step=>
+      '<button data-case-go="'+step.id+'" '+(step.requires.every(id=>state.clues?.includes(id)) ? '' : 'disabled')+'>'+escapeText(step.label)+' · '+
+      escapeText(caseStepLocation(step))+' ↗</button>').join('')+'</div>' : '')+
+    (nearby.length ? '<div class="actions">'+nearby.map(step=>'<button class="primary" data-case-step="'+step.id+'">'+escapeText(step.label)+'</button>').join('')+'</div>' : '')+
+    (state.completed ? '<div class="box">Đã hoàn thành. '+escapeText(scenario.lesson)+'</div>' :
+      '<h3>Kết luận</h3><div class="options">'+scenario.choices.map(choice=>'<button data-case-choice="'+choice.id+'" '+
+      (choice.requires.every(id=>state.clues?.includes(id)) ? '' : 'disabled')+'>'+escapeText(choice.label)+'</button>').join('')+'</div>');
+  show(scenario.title,'HỒ SƠ SỐNG',html,e=>{
+    const go=e.target.closest('[data-case-go]');if(go){const step=scenario.steps.find(item=>item.id===go.dataset.caseGo);if(step)goToCaseStep(step);return;}
+    const step=e.target.closest('[data-case-step]'),choice=e.target.closest('[data-case-choice]');
+    if(!step && !choice)return;
+    if(!window.sendCaseAction?.(scenario.id,step ? 'clue' : 'choice',(step || choice).dataset[step ? 'caseStep' : 'caseChoice']))
+      toast('Đang kết nối máy chủ. Hãy thử lại sau.');
+    else (step || choice).disabled=true;
+  });
+}
+window.handleCaseUpdate=outcome=>{
+  if(!outcome.ok){toast(outcome.error);openCaseFile();return;}
+  if(outcome.kind==='clue')renderer?.performAction?.('typing',1500);
+  const before=rewardSnapshot(profile,data);
+  profile.caseProgress=outcome.progress;profile.npcRelations=outcome.relations;
+  profile.xp=outcome.xp;profile.coins=outcome.coins;save();
+  show(outcome.completed ? 'Hồ sơ đã hoàn thành' : 'Đã cập nhật hồ sơ',outcome.completed ? 'KẾT QUẢ' : 'MANH MỐI',
+    '<div class="box">'+escapeText(outcome.reply)+'</div>'+
+    (outcome.clue ? '<p><strong>Ghi nhận</strong> · '+escapeText(outcome.clue)+'</p>' : '')+
+    (outcome.lesson ? '<p><strong>Bài học</strong> · '+escapeText(outcome.lesson)+'</p>' : '')+
+    '<div class="actions"><button class="primary" data-case-back>Mở hồ sơ</button></div>',
+    e=>{if(e.target.closest('[data-case-back]'))openCaseFile();});
+  if(outcome.reward)celebrate(describeRewards(before,profile,data),'Hồ sơ sống');
+};
+window.handleCaseReward=outcome=>{
+  const before=rewardSnapshot(profile,data);
+  profile.caseProgress=outcome.progress;profile.npcRelations=outcome.relations;
+  profile.xp=outcome.xp;profile.coins=outcome.coins;save();
+  if(outcome.reward)celebrate(describeRewards(before,profile,data),'Cùng hoàn thành hồ sơ');
+};
+window.notifyCaseEvent=message=>toast(message);
+window.reactToCaseUpdate=message=>{
+  const scenario=config.caseScenarios.find(item=>item.id===message.sharedCase?.id);
+  const step=scenario?.steps.find(item=>item.id===message.stepId);
+  if(!step?.target.startsWith('npc:'))return;
+  const person=npcs.find(item=>item.id===step.target.slice(4));
+  if(person && !person.meeting && !person.trip){person.bubble=message.reply;person.bubbleUntil=performance.now()+3600;}
+};
+$('case-open').onclick=openCaseFile;
 function interact() {
   if(renderer?.getFurnitureState?.() || nearest?.furniture)return openFurniture();
   if(profile.jail)return toast('Bạn có thể đi lại trong nhà tù khi chờ hết giờ.');
@@ -379,6 +485,7 @@ function interact() {
   }
   if(nearest.person) {
     const p=nearest.person;
+    if(!p.meeting && !p.trip && availableCaseSteps('npc:'+p.id).length)return openCaseFile();
     if(p.meeting) {
       const line=p.meeting.phase==='sit' ? config.npcStories[p.id]?.meetingLine || p.meeting.summary :
         p.meeting.phase==='back' ? 'Buổi họp vừa xong, mình về bàn làm việc đây.' : 'Mình đang đến phòng họp, lát nữa gặp nhé!';
@@ -392,7 +499,9 @@ function interact() {
     }
     if(p.trip)return show('NPC · '+p.name,'ĐANG ĐI NGHỈ','<div class="box">Mình đi nghỉ một chút nhé!</div>');
     const story=config.npcStories[p.id],heard=profile.npcStories?.[p.id]?.chapter || 0;
+    const relation=profile.npcRelations?.[p.id] || 0;
     return show('NPC · '+p.name,p.role,'<div class="box">'+escapeText(p.dialogue)+'</div>'+
+      '<p>Quan hệ · '+relation+'/100 · '+(relation>=60 ? 'Thân thiết' : relation>=30 ? 'Tin cậy' : 'Đang làm quen')+'</p>'+
       (story ? '<p>📖 '+escapeText(story.title)+' · '+heard+'/'+story.chapters.length+'</p>' : '')+
       '<div class="actions"><button class="primary" data-work>'+escapeText(labels[p.activity])+'</button>'+
       (story ? '<button data-story>Nghe chuyện</button>' : '')+'</div>',e=>{
@@ -400,6 +509,7 @@ function interact() {
         if(e.target.closest('[data-story]'))openNpcStory(p);
       });
   }
+  if(nearest.furnitureObject && availableCaseSteps('object:'+nearest.furnitureObject.id).length)return openCaseFile();
   action(nearest.kind);
 }
 function openFurniture() {
@@ -735,7 +845,7 @@ function findNearest() {
   for(const f of config.furniture) {
     if(!f.interaction)continue;
     const d=distanceToRect(player.x,player.y,f);
-    if(d<dist){dist=d;best={kind:f.interaction};}
+    if(d<dist){dist=d;best={kind:f.interaction,furnitureObject:f};}
   }
   for(const station of config.exterior.playStations) {
     const d=distanceToRect(player.x,player.y,station);
@@ -753,6 +863,13 @@ function defaultMovementHint(){return touchLayout() ? 'Chạm vào sàn để di
 $('movement-hint').textContent=defaultMovementHint();
 window.addEventListener('resize',()=>{if(!path.length)$('movement-hint').textContent=defaultMovementHint();});
 function updateLeisurePanel() {
+  const scenario=activeCase(),progress=activeCaseState(scenario);
+  const event=window.sharedCase,now=window.caseServerNow?.() || Date.now();
+  const remaining=event ? Math.max(0,Math.ceil(((progress?.completed ? (event.completedAt || now)+90000 :
+    event.startedAt+30*60*1000)-now)/60000)) : null;
+  $('case-status').textContent=scenario ? scenario.title+' · '+(progress?.completed ? 'Đã hoàn thành' :
+    (progress?.clues?.length || 0)+'/'+scenario.steps.length+' manh mối · '+
+    (event?.contributors?.length || 0)+' người tham gia')+(remaining!==null ? ' · Đổi hồ sơ sau khoảng '+remaining+' phút' : '') : 'Chưa có hồ sơ.';
   const meeting=meetings.status(Date.now());
   $('meeting-status').textContent=meeting.phase==='quiet' ? 'Cuộc họp tiếp theo sau khoảng '+Math.ceil(meeting.remaining/60)+' phút.' :
     meeting.title+' · '+(meeting.phase==='gather' ? 'Đồng nghiệp đang đến' : 'Đang thảo luận')+
@@ -823,6 +940,14 @@ function tick(time) {
       }
     }
     const previousMeeting=meetings.active?.cycle;
+    const scenario=activeCase(),assigned=new Set(activeCaseState(scenario).completed ? [] : scenario?.npcs || []);
+    for(const p of npcs){
+      p.caseAssigned=assigned.has(p.id);
+      if(p.caseAssigned && !p.meeting){p.trip=null;p.workMode='working';
+        if(Math.hypot(p.x-p.homeX,p.y-p.homeY)>.12){p.tx=p.homeX;p.ty=p.homeY;}
+        else {p.tx=undefined;p.ty=undefined;}
+      }
+    }
     meetings.update(dt,Date.now(),time,npcs,player);
     if(meetings.active && meetings.active.cycle!==previousMeeting && !profile.jail)
       toast('Phòng họp đang đón đồng nghiệp. Mở Lịch phòng họp để xem chủ đề.');
@@ -874,7 +999,9 @@ function tick(time) {
       const nearby=npcs.filter(p=>!p.trip && !p.meeting && Math.hypot(p.x-player.x,p.y-player.y)<5);
       if(nearby.length) {
         const p=nearby[Math.floor(Math.random()*nearby.length)];
-        const lines=p.id==='visitor' ? ['Mình đang chờ đến lượt.', 'Quầy lễ tân ở đây dễ tìm quá.'] : ambientLines;
+        const scenario=activeCase(),involved=scenario?.npcs?.includes(p.id) && !activeCaseState(scenario).completed;
+        const lines=involved ? ['Mình đang theo hồ sơ '+scenario.title+'.',scenario.summary] :
+          p.id==='visitor' ? ['Mình đang chờ đến lượt.', 'Quầy lễ tân ở đây dễ tìm quá.'] : ambientLines;
         p.bubble=lines[Math.floor(Math.random()*lines.length)];p.bubbleUntil=time+2800;
       }
     }
