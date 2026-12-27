@@ -1,11 +1,11 @@
-import * as THREE from './vendor/three.module.js?v=8fd9d6774fca3ca5';
-import {createCharacter} from './lib/characters.js?v=8fd9d6774fca3ca5';
-import {createProp} from './lib/props.js?v=8fd9d6774fca3ca5';
-import {pose} from './lib/animations.js?v=8fd9d6774fca3ca5';
-import {configureFurniture,FurnitureController,furnitureProfile} from './lib/furniture.js?v=8fd9d6774fca3ca5';
-import {shadow} from './lib/shapes.js?v=8fd9d6774fca3ca5';
-import {floorRegions,partitionFloor} from './chill-floor.js?v=8fd9d6774fca3ca5';
-import {chairTarget,roomDoorLabel} from './chill-layout.js?v=8fd9d6774fca3ca5';
+import * as THREE from './vendor/three.module.js?v=c774f00b1bbea479';
+import {createCharacter} from './lib/characters.js?v=c774f00b1bbea479';
+import {createProp} from './lib/props.js?v=c774f00b1bbea479';
+import {pose} from './lib/animations.js?v=c774f00b1bbea479';
+import {configureFurniture,FurnitureController,furnitureProfile} from './lib/furniture.js?v=c774f00b1bbea479';
+import {shadow} from './lib/shapes.js?v=c774f00b1bbea479';
+import {floorRegions,partitionFloor} from './chill-floor.js?v=c774f00b1bbea479';
+import {chairTarget,roomDoorLabel} from './chill-layout.js?v=c774f00b1bbea479';
 
 const PPU=40*Math.SQRT2;
 const facingYaw={S:Math.PI/4,SW:0,W:-Math.PI/4,NW:-Math.PI/2,N:-3*Math.PI/4,NE:Math.PI,E:3*Math.PI/4,SE:Math.PI/2,

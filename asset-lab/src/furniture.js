@@ -24,6 +24,9 @@ export class FurnitureController {
     const current=this.occupant(prop,index);if(!profile || !socket || current && current.actor!==actor)return false;
     if(this.bindings.has(actor))this.leave(actor,{exit:false});
     socket.add(actor.root);actor.root.position.set(0,-RIG.seatContactY,0);actor.root.rotation.set(0,0,0);
+    // Scaled furniture must not stretch a seated character along with it.
+    const socketScale=socket.getWorldScale(new THREE.Vector3());
+    actor.root.scale.set(1/socketScale.x,1/socketScale.y,1/socketScale.z);
     this.bindings.set(actor,{actor,prop,index,profile,action:action || profile.action});this.update(this.time);return true;
   }
   leave(actor,{exit=true,parent=this.parent}={}) {

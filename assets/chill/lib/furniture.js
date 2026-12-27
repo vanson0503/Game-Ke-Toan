@@ -1,6 +1,6 @@
-import * as THREE from '../vendor/three.module.js?v=8fd9d6774fca3ca5';
-import {pose} from './animations.js?v=8fd9d6774fca3ca5';
-import {RIG} from './rig.js?v=8fd9d6774fca3ca5';
+import * as THREE from '../vendor/three.module.js?v=c774f00b1bbea479';
+import {pose} from './animations.js?v=c774f00b1bbea479';
+import {RIG} from './rig.js?v=c774f00b1bbea479';
 
 let profiles=[];
 export function configureFurniture(values){profiles=values;}
@@ -24,6 +24,9 @@ export class FurnitureController {
     const current=this.occupant(prop,index);if(!profile || !socket || current && current.actor!==actor)return false;
     if(this.bindings.has(actor))this.leave(actor,{exit:false});
     socket.add(actor.root);actor.root.position.set(0,-RIG.seatContactY,0);actor.root.rotation.set(0,0,0);
+    // Scaled furniture must not stretch a seated character along with it.
+    const socketScale=socket.getWorldScale(new THREE.Vector3());
+    actor.root.scale.set(1/socketScale.x,1/socketScale.y,1/socketScale.z);
     this.bindings.set(actor,{actor,prop,index,profile,action:action || profile.action});this.update(this.time);return true;
   }
   leave(actor,{exit=true,parent=this.parent}={}) {

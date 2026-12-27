@@ -1,6 +1,6 @@
-import * as THREE from '../vendor/three.module.js?v=8fd9d6774fca3ca5';
-import {ball,box,cylinder,curve,group,mesh,rod,ring} from './shapes.js?v=8fd9d6774fca3ca5';
-import {expansionCatalog,expansionFinishes} from './expansion-data.js?v=8fd9d6774fca3ca5';
+import * as THREE from '../vendor/three.module.js?v=c774f00b1bbea479';
+import {ball,box,cylinder,curve,group,mesh,rod,ring} from './shapes.js?v=c774f00b1bbea479';
+import {expansionCatalog,expansionFinishes} from './expansion-data.js?v=c774f00b1bbea479';
 
 const ink='#3c4e4d',gold='#bd9a61',leaf='#56805a',paper='#f7eddd',glass='#94bec0';
 const fourLegs=(g,w,d,h,c)=>{for(const x of [-w/2,w/2])for(const z of [-d/2,d/2])box(g,.055,h,.055,c,x,h/2,z);};

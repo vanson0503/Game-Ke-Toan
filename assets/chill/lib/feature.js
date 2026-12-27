@@ -1,6 +1,6 @@
-import * as THREE from '../vendor/three.module.js?v=8fd9d6774fca3ca5';
-import {ball,box,cylinder,curve,group,label,material,mesh,ring,rod} from './shapes.js?v=8fd9d6774fca3ca5';
-import {featureCatalog} from './feature-data.js?v=8fd9d6774fca3ca5';
+import * as THREE from '../vendor/three.module.js?v=c774f00b1bbea479';
+import {ball,box,cylinder,curve,group,label,material,mesh,ring,rod} from './shapes.js?v=c774f00b1bbea479';
+import {featureCatalog} from './feature-data.js?v=c774f00b1bbea479';
 
 const D={wood:'#a87854',light:'#d1a979',jade:'#527e69',dark:'#354d47',cream:'#f3e8d4',gold:'#d5ae66',red:'#c76d57',leaf:'#638d59',water:'#80b8b6',metal:'#9da89d',paper:'#fff5e3'};
 const R={wood:'#b78986',light:'#e3b5b4',jade:'#bb8e9c',dark:'#755968',cream:'#f8e6e4',gold:'#ddb87c',red:'#df8e9d',leaf:'#73956b',water:'#a7c6c4',metal:'#c4aeb2',paper:'#fff3ee'};

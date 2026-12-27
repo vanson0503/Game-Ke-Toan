@@ -14,7 +14,7 @@ import {
 	Uint32BufferAttribute,
 	Vector3,
 	Vector4,
-} from './three.module.js?v=8fd9d6774fca3ca5';
+} from './three.module.js?v=c774f00b1bbea479';
 
 /**
  * @module BufferGeometryUtils

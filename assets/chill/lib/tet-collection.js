@@ -1,6 +1,6 @@
-import * as THREE from '../vendor/three.module.js?v=8fd9d6774fca3ca5';
-import {box,ball,cylinder,rod,ring,curve,mesh,group,label} from './shapes.js?v=8fd9d6774fca3ca5';
-import {tetCatalog} from './tet-data.js?v=8fd9d6774fca3ca5';
+import * as THREE from '../vendor/three.module.js?v=c774f00b1bbea479';
+import {box,ball,cylinder,rod,ring,curve,mesh,group,label} from './shapes.js?v=c774f00b1bbea479';
+import {tetCatalog} from './tet-data.js?v=c774f00b1bbea479';
 
 const red='#b83e34',vermilion='#d45b40',wine='#752f32',gold='#d6a64e',light='#f4d383',
   wood='#895739',jade='#47765a',leaf='#6f9764',cream='#f4dfb4',pink='#e98e9a',ink='#394e48';

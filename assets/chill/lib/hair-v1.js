@@ -1,6 +1,6 @@
-import * as THREE from '../vendor/three.module.js?v=8fd9d6774fca3ca5';
-import {group,material,mesh,ring} from './shapes.js?v=8fd9d6774fca3ca5';
-import {smoothBall} from './sculpt.js?v=8fd9d6774fca3ca5';
+import * as THREE from '../vendor/three.module.js?v=c774f00b1bbea479';
+import {group,material,mesh,ring} from './shapes.js?v=c774f00b1bbea479';
+import {smoothBall} from './sculpt.js?v=c774f00b1bbea479';
 
 // Preserve the first demo's shapes. The transform only fits them to the current head size.
 export function createClassicHair(parent,spec) {

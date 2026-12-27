@@ -1,12 +1,12 @@
-import * as THREE from '../vendor/three.module.js?v=8fd9d6774fca3ca5';
-import {ball,box,cube,cylinder,curve,group,label,material,mesh,ring,rod} from './shapes.js?v=8fd9d6774fca3ca5';
-import {attachSockets} from './furniture.js?v=8fd9d6774fca3ca5';
-import {mergeRigidMeshes,softBox} from './sculpt.js?v=8fd9d6774fca3ca5';
-import {collectionCatalog,createCollectionProp} from './collection.js?v=8fd9d6774fca3ca5';
-import {tetCatalog} from './tet-data.js?v=8fd9d6774fca3ca5';
-import {createTetProp} from './tet-collection.js?v=8fd9d6774fca3ca5';
-import {expansionCatalog,createExpansionProp} from './expansion.js?v=8fd9d6774fca3ca5';
-import {featureCatalog,createFeatureProp} from './feature.js?v=8fd9d6774fca3ca5';
+import * as THREE from '../vendor/three.module.js?v=c774f00b1bbea479';
+import {ball,box,cube,cylinder,curve,group,label,material,mesh,ring,rod} from './shapes.js?v=c774f00b1bbea479';
+import {attachSockets} from './furniture.js?v=c774f00b1bbea479';
+import {mergeRigidMeshes,softBox} from './sculpt.js?v=c774f00b1bbea479';
+import {collectionCatalog,createCollectionProp} from './collection.js?v=c774f00b1bbea479';
+import {tetCatalog} from './tet-data.js?v=c774f00b1bbea479';
+import {createTetProp} from './tet-collection.js?v=c774f00b1bbea479';
+import {expansionCatalog,createExpansionProp} from './expansion.js?v=c774f00b1bbea479';
+import {featureCatalog,createFeatureProp} from './feature.js?v=c774f00b1bbea479';
 
 const C={jade:'#507d68',dark:'#38554b',cream:'#f2e7d1',paper:'#fff5df',oak:'#c9955f',light:'#dfb77e',terra:'#c57659',navy:'#3c5063',metal:'#829189',grass:'#96b57d',leaf:'#5f8d60',lime:'#8fb16b',stone:'#bdc3b2',water:'#73b4b8',yellow:'#e6b75f'};
 const legs=(g,w,d,height,color=C.oak)=>{for(const x of [-w/2,w/2])for(const z of [-d/2,d/2])box(g,.085,height,.085,color,x,height/2,z);};
