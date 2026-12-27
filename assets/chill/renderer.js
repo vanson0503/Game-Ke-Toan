@@ -1,11 +1,11 @@
-import * as THREE from './vendor/three.module.js?v=e14f429351fdf059';
-import {createCharacter} from './lib/characters.js?v=e14f429351fdf059';
-import {createProp} from './lib/props.js?v=e14f429351fdf059';
-import {pose} from './lib/animations.js?v=e14f429351fdf059';
-import {configureFurniture,FurnitureController,furnitureProfile} from './lib/furniture.js?v=e14f429351fdf059';
-import {shadow} from './lib/shapes.js?v=e14f429351fdf059';
-import {floorRegions,partitionFloor} from './chill-floor.js?v=e14f429351fdf059';
-import {chairTarget,roomDoorLabel} from './chill-layout.js?v=e14f429351fdf059';
+import * as THREE from './vendor/three.module.js?v=03f74957bb058a72';
+import {createCharacter} from './lib/characters.js?v=03f74957bb058a72';
+import {createProp} from './lib/props.js?v=03f74957bb058a72';
+import {pose} from './lib/animations.js?v=03f74957bb058a72';
+import {configureFurniture,FurnitureController,furnitureProfile} from './lib/furniture.js?v=03f74957bb058a72';
+import {shadow} from './lib/shapes.js?v=03f74957bb058a72';
+import {floorRegions,partitionFloor} from './chill-floor.js?v=03f74957bb058a72';
+import {chairTarget,roomDoorLabel} from './chill-layout.js?v=03f74957bb058a72';
 
 const PPU=40*Math.SQRT2;
 const facingYaw={S:Math.PI/4,SW:0,W:-Math.PI/4,NW:-Math.PI/2,N:-3*Math.PI/4,NE:Math.PI,E:3*Math.PI/4,SE:Math.PI/2,
@@ -17,6 +17,14 @@ const inside=(p,r)=>p.x>=r.x && p.x<r.x+r.w && p.y>=r.y && p.y<r.y+r.h;
 const prison=(p,config)=>inside(p,config.exterior.prisonBounds);
 const rectDistance=(p,r)=>Math.hypot(Math.max(r.x-p.x,0,p.x-r.x-r.w),Math.max(r.y-p.y,0,p.y-r.y-r.h));
 const nextPaint=()=>new Promise(resolve=>requestAnimationFrame(resolve));
+
+function roseColor(source) {
+  const {h,s,l}=source.getHSL({},THREE.SRGBColorSpace);
+  if(l<.13 || (h>.47 && h<.58 && s>.32))return source.clone();
+  const hue=h<.13 || h>.89 ? .965 : h<.48 ? .935 : .905;
+  return new THREE.Color().setHSL(hue,Math.min(.55,Math.max(.19,s*.67)),
+    Math.min(.9,Math.max(.19,l)),THREE.SRGBColorSpace);
+}
 
 function floorMaterial(kind) {
   const colors={office:['#ded0b4','#c5b79e','#e8dcc6'],courtyard:['#c8c6b5','#adae9e','#d3d1c1'],
@@ -52,7 +60,8 @@ function floorMaterial(kind) {
   }
   const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;
   texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.anisotropy=4;
-  return new THREE.MeshStandardMaterial({map:texture,roughness:1});
+  const material=new THREE.MeshStandardMaterial({map:texture,roughness:1});
+  material.userData.floorKind=kind;return material;
 }
 
 function buildFloorSurface(parent,regions) {
@@ -128,6 +137,42 @@ export class ChillRenderer {
     const hit=this.ray.ray.intersectPlane(this.plane,new THREE.Vector3());return hit ? {x:hit.x,y:hit.z} : {x:0,y:0};
   }
   template(id){if(!this.templates.has(id))this.templates.set(id,createProp(id));return this.templates.get(id).clone(true);}
+  setPinkTone(enabled) {
+    if(this.pinkTone===enabled)return;
+    this.pinkTone=enabled;
+    const replacements=new Map(),created=new Set();
+    const swap=material=>{
+      if(!material?.color || material.transparent && material.opacity<.8)return material;
+      if(material.map && !material.userData.floorKind)return material;
+      if(!replacements.has(material)) {
+        const themed=material.clone();
+        if(material.userData.floorKind) {
+          if(!['grass','prison'].includes(material.userData.floorKind))
+            themed.color.set(({office:'#ffe0ea',courtyard:'#f5d6e1',path:'#ffe3e9',
+              coral:'#f3c5d7',blue:'#e4c2de'})[material.userData.floorKind]);
+        } else themed.color.copy(roseColor(material.color));
+        replacements.set(material,themed);created.add(themed);
+      }
+      return replacements.get(material);
+    };
+    for(const root of [this.worldRoot,this.jailRoot,this.tetRoot])root.traverse(node=>{
+      if(!node.isMesh)return;
+      if(enabled) {
+        node.userData.originalThemeMaterial=node.material;
+        node.material=Array.isArray(node.material)?node.material.map(swap):swap(node.material);
+      } else if(node.userData.originalThemeMaterial) {
+        node.material=node.userData.originalThemeMaterial;
+        delete node.userData.originalThemeMaterial;
+      }
+    });
+    for(const wall of this.occluders) {
+      if(enabled){wall.originalThemeMaterials=wall.materials;wall.materials=wall.materials.map(swap);}
+      else if(wall.originalThemeMaterials){wall.materials=wall.originalThemeMaterials;delete wall.originalThemeMaterials;}
+    }
+    if(!enabled){for(const material of this.pinkThemeMaterials || [])material.dispose();this.pinkThemeMaterials=null;}
+    else this.pinkThemeMaterials=created;
+    this.scene.background.set(enabled?'#eddee5':'#dce5d5');
+  }
   slab(parent,x,y,w,h,color,height=.08,elevation=-.04) {
     const node=new THREE.Mesh(unit,mat(color));node.position.set(x+w/2,elevation,y+h/2);node.scale.set(w,height,h);parent.add(node);return node;
   }

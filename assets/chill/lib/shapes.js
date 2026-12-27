@@ -1,5 +1,5 @@
-import * as THREE from '../vendor/three.module.js?v=e14f429351fdf059';
-import { RoundedBoxGeometry } from '../vendor/RoundedBoxGeometry.js?v=e14f429351fdf059';
+import * as THREE from '../vendor/three.module.js?v=03f74957bb058a72';
+import { RoundedBoxGeometry } from '../vendor/RoundedBoxGeometry.js?v=03f74957bb058a72';
 
 const materials=new Map(),geometries=new Map();
 export function material(color,options={}) {

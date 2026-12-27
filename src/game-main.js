@@ -18,6 +18,15 @@ const fmt=n=>Number(n).toLocaleString('vi-VN');
 const labels={invoice:'Soi hóa đơn',journal:'Định khoản',survival:'Sự kiện văn phòng',
   quests:'Bảng nhiệm vụ',shop:'Cửa hàng KPI',rest:'Nghỉ ngơi',game:'Bàn giải trí',quiz:'Luyện tập'};
 const config=GAME_DATA.config, data=GAME_DATA.legacy;
+const pinkToneKey='ke-toan-chill-pink-tone';
+let pinkTone=false;
+try {pinkTone=localStorage.getItem(pinkToneKey)==='true';} catch {}
+function applyPinkTone() {
+  renderer?.setPinkTone?.(pinkTone);
+  const button=$('pink-tone');button.textContent=pinkTone?'↩ Màu gốc':'🌸 Tông hồng';
+  button.setAttribute('aria-pressed',String(pinkTone));
+  button.title=pinkTone?'Trở về màu gốc':'Đổi cảnh vật và đồ vật sang tông hồng';
+}
 applyMapLayout(config,window.GAME_MAP_LAYOUT);
 const quizBank=GAME_DATA.quiz;
 config.world=withExterior(config.world,config.exterior);
@@ -587,6 +596,7 @@ $('zoom-fit').onclick=()=>renderer.zoom=0;
 $('zoom-follow').onclick=()=>renderer.zoom=1;
 $('zoom-in').onclick=()=>renderer.zoom=Math.min(2,renderer.zoom ? renderer.zoom+.25 : 1);
 $('zoom-out').onclick=()=>renderer.zoom=Math.max(.65,(renderer.zoom || 1)-.25);
+$('pink-tone').onclick=()=>{pinkTone=!pinkTone;try {localStorage.setItem(pinkToneKey,String(pinkTone));} catch {}applyPinkTone();};
 window.addEventListener('keydown',e=>{
   if($('creator').open)return;
   if(!$('sheet-view').hidden){if(e.key==='Escape')closeSheet();return;}
@@ -829,7 +839,7 @@ async function boot() {
     showLoading('Đang dựng văn phòng Jade & Honey…');
     try {
       const {ChillRenderer}=await import(config.originalAssets.entry);
-      renderer=new ChillRenderer(canvas,config,images,walls);await renderer.ready(player);
+      renderer=new ChillRenderer(canvas,config,images,walls);applyPinkTone();await renderer.ready(player);
       gameAssetsReady=true;banner.hidden=true;$('creator-loading').hidden=true;
       $('creator-submit').disabled=false;$('creator-submit').textContent=creatorEditing ? 'Lưu hồ sơ' : 'Vào văn phòng →';
       updateHUD();requestAnimationFrame(tick);return;
@@ -856,6 +866,7 @@ async function boot() {
   let completed=0;
   await Promise.all(jobs.map(async job=>{await job();completed++;showLoading('Đang chuẩn bị văn phòng… '+Math.round(completed/jobs.length*100)+'%');}));
   renderer=new OfficeRenderer(canvas,config,images,walls);
+  applyPinkTone();
   gameAssetsReady=true;banner.hidden=true;$('creator-loading').hidden=true;
   $('creator-submit').disabled=false;
   $('creator-submit').textContent=creatorEditing ? 'Lưu hồ sơ' : 'Vào văn phòng →';

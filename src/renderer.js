@@ -13,6 +13,10 @@ export class OfficeRenderer {
     this.cozyObjects=new Map((config.cozy?.objects || []).map(o=>[o.id,o]));
     this.doorways=buildDoorways(config.world?.rooms || []);this.doorOpen=new Map();this.doorTime=null;
   }
+  setPinkTone(enabled) {
+    if(this.pinkTone===enabled)return;
+    this.pinkTone=enabled;this.floor=null;
+  }
   project(x,y,z=0) { return {x:(x-y)*this.tw,y:(x+y)*this.th-z}; }
   unproject(x,y) { return {x:(x/this.tw+y/this.th)/2,y:(y/this.th-x/this.tw)/2}; }
   screenToWorld(x,y) { return this.unproject((x-this.offset.x)/this.scale,(y-this.offset.y)/this.scale); }
@@ -165,7 +169,10 @@ export class OfficeRenderer {
         (i===0 || i===8 || j===0 || j===19 ? 'clay_paving' : 'courtyard_limestone');
       for(const r of exterior.groundAreas || [])
         if(cx>=r.x && cx<r.x+r.w && cy>=r.y && cy<r.y+r.h)id=r.asset;
-      if(assets[id])c.drawImage(assets[id],p.x-60,p.y,120,60);
+      if(assets[id]) {
+        c.save();if(this.pinkTone && id!=='garden_lawn')c.filter='grayscale(.35) sepia(.55) hue-rotate(289deg) saturate(.85)';
+        c.drawImage(assets[id],p.x-60,p.y,120,60);c.restore();
+      }
     }
     const r=this.config.exterior?.prisonBounds;
     if(r)for(let x=r.x;x<r.x+r.w;x++)for(let y=r.y;y<r.y+r.h;y++) {
@@ -527,6 +534,7 @@ export class OfficeRenderer {
       if (!visible(p,asset.anchorX,asset.anchorY,asset.width-asset.anchorX,asset.height-asset.anchorY)) continue;
       draws.push({depth:item.x+item.y+(item.w+item.h)/2,draw:()=>{
         c.save();c.translate(0,-(item.elevation || 0)*44);
+        if(this.pinkTone)c.filter='grayscale(.3) sepia(.55) hue-rotate(289deg) saturate(.9)';
         if(this.drawOfficeFixture(item) || this.cozyFurniture(item)){c.restore();return;}
         const id=item.facing==='north' && this.config.assets.furniture[item.asset+'_north'] ? item.asset+'_north' : item.asset;
         const a=this.config.assets.furniture[id];
@@ -537,7 +545,8 @@ export class OfficeRenderer {
     if(!jailed)for(const item of [...(this.config.roomDecor || []),...(this.config.mapAttachments || [])]) {
       const p=this.project(item.x+item.w/2,item.y+item.h/2);
       if(visible(p,120,150,120,60))draws.push({depth:item.x+item.y+(item.w+item.h)/2+.01,
-        draw:()=>this.drawOutdoorProp({...item,custom:true},state.player)});
+        draw:()=>{c.save();if(this.pinkTone)c.filter='grayscale(.3) sepia(.55) hue-rotate(289deg) saturate(.9)';
+          this.drawOutdoorProp({...item,custom:true},state.player);c.restore();}});
     }
     for(const prop of [...(exterior?.props || []),...(state.tetDecor ? exterior?.tetProps || [] : [])]) {
       if(prop.hidden)continue;
@@ -551,7 +560,10 @@ export class OfficeRenderer {
           const gate={x:prop.x+prop.w/2-.3,y:prop.y+prop.h/2-1.9,w:.6,h:3.8};
           alpha=Math.min(alpha,proximityOpacity(gate,state.player));
         }
-        c.save();c.globalAlpha=alpha;this.drawOutdoorProp(prop,state.player);c.restore();
+        c.save();c.globalAlpha=alpha;
+        if(this.pinkTone && !['park_tree','park_tree_warm','koi_sign'].includes(prop.asset))
+          c.filter='grayscale(.3) sepia(.55) hue-rotate(289deg) saturate(.9)';
+        this.drawOutdoorProp(prop,state.player);c.restore();
       }});
     }
     if(!jailed)for (const p of state.npcs) if (visible(this.project(p.x,p.y)))
