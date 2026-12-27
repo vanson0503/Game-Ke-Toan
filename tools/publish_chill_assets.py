@@ -8,7 +8,7 @@ import shutil
 ROOT = Path(__file__).resolve().parents[1]
 LAB = ROOT / 'asset-lab'
 DEST = ROOT / 'assets' / 'chill'
-LIBRARY = ['characters', 'animations', 'rig', 'sculpt', 'shapes', 'heads', 'hair-v1', 'props', 'furniture', 'collection', 'collection-data', 'tet-collection', 'tet-data']
+LIBRARY = ['characters', 'animations', 'rig', 'sculpt', 'shapes', 'heads', 'hair-v1', 'props', 'furniture', 'collection', 'collection-data', 'tet-collection', 'tet-data', 'expansion', 'expansion-data', 'feature', 'feature-data']
 
 
 def publish():

@@ -5,15 +5,16 @@ import {mapEditorBase,mapEditorRooms,wallTransform} from '../src/map-layout.js';
 
 export async function createMapEditor(root,dataDir) {
   const read=async path=>JSON.parse(await readFile(resolve(root,path),'utf8'));
-  const [world,exterior,roomDecor,furniture,collection,tet,existing,game,characters,settings,manifest,officeBehavior]=await Promise.all(
+  const [world,exterior,roomDecor,furniture,collection,tet,expansion,features,existing,game,characters,settings,manifest,officeBehavior]=await Promise.all(
     ['config/world.json','config/exterior.json','config/room-decor.json','config/furniture.json','asset-lab/config/collection.json',
-      'asset-lab/config/tet-collection.json','config/editor-library.json','config/game.json','config/characters.json','config/chill-assets.json',
+      'asset-lab/config/tet-collection.json','asset-lab/config/expansion-collection.json','asset-lab/config/feature-collection.json','config/editor-library.json','config/game.json','config/characters.json','config/chill-assets.json',
       'assets/chill/manifest.json','config/office-behavior.json'].map(read));
-  const rows=[...collection,...tet];
+  const rows=[...collection,...tet,...expansion,...features];
   const extraTop={extra_tea_station:.72,extra_chess_table:.85,extra_puzzle_table:.8,extra_tet_calligraphy:.75};
   const extraWall={extra_wall_clock:.33,extra_tet_scroll:.66,extra_tet_couplets:1.12};
-  const assets=[...rows.map(([id,label,category,w,d,h])=>({id,label,category,w,d,h,
-    placement:extraWall[id]?'wall':h<.6 && w<=1.1?'surface':'floor',top:extraTop[id],anchor:extraWall[id]})),
+  const assets=[...rows.map(([id,label,category,w,d,h,placement,top,anchor,pink])=>({id,label,category,w,d,h,
+    placement:placement || (extraWall[id]?'wall':h<.6 && w<=1.1?'surface':'floor'),top:top ?? extraTop[id],anchor:anchor ?? extraWall[id],
+    pink:Boolean(pink) || /^studio_.+_(blush|coral|rosewood|orchid|bloom)$/.test(id)})),
     ...existing.map(([id,label,w,d,h,placement,top,anchor])=>({id,label,category:'current',w,d,h,placement,top,anchor,existing:true}))];
   const base=mapEditorBase({exterior,roomDecor,furniture,originalAssets:settings});
   const hiddenIds=new Set([

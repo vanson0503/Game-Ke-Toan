@@ -1,7 +1,7 @@
-import * as THREE from '../vendor/three.module.js?v=03f74957bb058a72';
-import {RoundedBoxGeometry} from '../vendor/RoundedBoxGeometry.js?v=03f74957bb058a72';
-import {mergeGeometries} from '../vendor/BufferGeometryUtils.js?v=03f74957bb058a72';
-import {mesh,material} from './shapes.js?v=03f74957bb058a72';
+import * as THREE from '../vendor/three.module.js?v=8fd9d6774fca3ca5';
+import {RoundedBoxGeometry} from '../vendor/RoundedBoxGeometry.js?v=8fd9d6774fca3ca5';
+import {mergeGeometries} from '../vendor/BufferGeometryUtils.js?v=8fd9d6774fca3ca5';
+import {mesh,material} from './shapes.js?v=8fd9d6774fca3ca5';
 const cache=new Map();
 const geometry=(id,make)=>{if(!cache.has(id))cache.set(id,make());return cache.get(id);};
 export function smoothSeams(g) {

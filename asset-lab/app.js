@@ -275,7 +275,7 @@ function renderProp(id,{sheet=true}={}) {
   spriteContent.add(model);const w=Math.ceil(((size.x+size.z)*Math.SQRT1_2*ppu+22)/8)*8,h=Math.ceil(((size.x+size.z)*Math.SQRT1_2*.5*ppu+size.y*.866*ppu+22)/8)*8;
   const width=sheet ? Math.max(48,w) : 192,height=sheet ? Math.max(48,h) : 160,atlas=document.createElement('canvas');atlas.width=width*(sheet ? 4 : 1);atlas.height=height;
   const ctx=atlas.getContext('2d');spriteRenderer.setSize(width,height,false);
-  frameCamera(spriteStage.camera,sheet ? height/ppu : Math.max(size.y*1.3,(size.x+size.z)*.65,1.2),width/height,[0,(bounds.min.y+bounds.max.y)/2,0]);
+  frameCamera(spriteStage.camera,sheet ? height/ppu : Math.max(size.y*1.65,(size.x+size.z)*.78,1.4),width/height,[0,(bounds.min.y+bounds.max.y)/2,0]);
   const anchor=new THREE.Vector3(0,0,0).project(spriteStage.camera);
   for(let index=0;index<(sheet ? 4 : 1);index++){model.rotation.y=index*Math.PI/2;spriteRenderer.render(spriteStage.scene,spriteStage.camera);ctx.drawImage(spriteCanvas,index*width,0);}
   return {png:atlas.toDataURL('image/png'),frame:{w:width,h:height},anchor:{x:Math.round((anchor.x*.5+.5)*width),y:Math.round((-.5*anchor.y+.5)*height)},dimensions:size.toArray()};
@@ -315,8 +315,9 @@ $('furniture-select').onchange=event=>setFurniture(event.target.value);
 $('use-furniture').onclick=()=>{if(studioPreview){const index=studioPreview.controller.freeSeat(studioPreview.prop);if(index>=0 && studioPreview.controller.mount(actor,studioPreview.prop,index))actionId=studioPreview.profile.action;updateUi();}};
 $('leave-furniture').onclick=leaveFurniture;$('swap-seat').onclick=swapSeat;$('nearby-interact').onclick=interactScene;
 for(const [id,name] of Object.entries(categories)){$('prop-category').add(new Option(name,id));}
-function listProps(){const category=$('prop-category').value;$('props').innerHTML=catalog.filter(prop=>category==='all' || prop.category===category).map(prop=>'<button class="prop-card" data-prop="'+prop.id+'" aria-pressed="false"><img loading="lazy" src="'+(prop.id.startsWith('extra_')?'collection-previews/':'output/thumbnails/')+prop.id+'.png" alt="'+prop.label+'"><span>'+prop.label+'</span></button>').join('');updateUi();}
+function listProps(){const category=$('prop-category').value,search=$('prop-search').value.trim().toLocaleLowerCase('vi');$('props').innerHTML=catalog.filter(prop=>(category==='all' || (category==='pink' ? prop.pink : category==='feature' ? prop.id.startsWith('feature_') : prop.category===category)) && (!search || prop.label.toLocaleLowerCase('vi').includes(search))).map(prop=>'<button class="prop-card" data-prop="'+prop.id+'" aria-pressed="false"><img loading="lazy" src="'+(/^(extra_|studio_|feature_)/.test(prop.id)?'collection-previews/':'output/thumbnails/')+prop.id+'.png" alt="'+prop.label+'"><span>'+prop.label+'</span></button>').join('');updateUi();}
 $('prop-category').onchange=listProps;
+$('prop-search').oninput=listProps;
 document.addEventListener('click',event=>{
   const node=event.target.closest('button');if(!node)return;
   if(node.dataset.mode)setMode(node.dataset.mode);

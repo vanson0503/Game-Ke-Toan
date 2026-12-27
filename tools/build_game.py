@@ -37,8 +37,8 @@ def build_game_page():
     config['officeBehavior'] = config.pop('office-behavior')
     config['roomDecor'] = config.pop('room-decor')
     config['collectionCatalog'] = [dict(id=i,label=l,category=c,w=w,d=d,h=h)
-        for name in ('collection','tet-collection')
-        for i,l,c,w,d,h in read_json(ROOT/'asset-lab'/'config'/f'{name}.json')]
+        for name in ('collection','tet-collection','expansion-collection','feature-collection')
+        for i,l,c,w,d,h,*_ in read_json(ROOT/'asset-lab'/'config'/f'{name}.json')]
     config['collectionCatalog'].extend(dict(id=i,label=l,w=w,d=d,h=h)
         for i,l,w,d,h,*_ in read_json(ROOT/'config'/'editor-library.json'))
     outdoor = read_json(ROOT/'config'/'outdoor-assets.json')

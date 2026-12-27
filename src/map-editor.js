@@ -28,7 +28,7 @@ function saveFeedback(message,state) {
 }
 const thumbnails=new Map();
 const colors={grass:'#98b783',path:'#d5cfb9',courtyard:'#c8c6b5',office:'#ded0b4',coral:'#c89077',blue:'#91aeb0'};
-const names={current:'Đồ hiện có',office:'Văn phòng',pantry:'Pantry',plants:'Cây cảnh',garden:'Sân vườn',festival:'Lễ hội',tet:'Tết Việt',leisure:'Giải trí',service:'Dịch vụ',decor:'Trang trí',
+const names={current:'Đồ hiện có',office:'Văn phòng',pantry:'Pantry',plants:'Cây cảnh',garden:'Sân vườn',playground:'Sân vui chơi',festival:'Lễ hội',tet:'Tết Việt',leisure:'Giải trí',service:'Dịch vụ',decor:'Trang trí',
   grass:'Cỏ',path:'Lối đi',courtyard:'Sân lát đá',coral:'Sàn màu đất',blue:'Sàn xanh'};
 const snap=n=>Math.round(n*4)/4,clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const project=(x,y,z=0)=>({x:offset.x+(x-y)*scale,y:offset.y+(x+y)*scale*.5-z*scale*Math.sqrt(1.5)});
@@ -230,10 +230,11 @@ function setMode(next) {
   if(mode==='floor')listFloors();draw();
 }
 function listAssets() {
-  const category=$('category').value;$('asset-list').replaceChildren();
-  for(const a of data.assets.filter(a=>category==='all' || a.category===category)) {
+  const category=$('category').value,search=$('asset-search').value.trim().toLocaleLowerCase('vi');$('asset-list').replaceChildren();
+  for(const a of data.assets.filter(a=>(category==='all' || (category==='pink' ? a.pink : category==='feature' ? a.id.startsWith('feature_') : a.category===category)) &&
+    (!search || a.label.toLocaleLowerCase('vi').includes(search)))) {
     const b=document.createElement('button'),img=document.createElement('img'),label=document.createElement('span');
-    img.src='/assets/chill/previews/'+a.id+'.png';img.alt='';label.textContent=a.label;b.append(img,label);
+    img.src='/assets/chill/previews/'+a.id+'.png';img.alt='';img.loading='lazy';img.decoding='async';label.textContent=a.label;b.append(img,label);
     b.setAttribute('aria-pressed',String(a.id===asset.id));b.onclick=()=>{asset=a;listAssets();updatePlacementControls();};
     $('asset-list').append(b);
   }
@@ -391,11 +392,14 @@ $('save').onclick=async()=>{status('Đang lưu…');saveFeedback('Đang lưu b�
   }finally{$('save').disabled=false;}};
 window.addEventListener('beforeunload',e=>{if(dirty){persistDraft();e.preventDefault();e.returnValue='';}});
 $('category').add(new Option('Tất cả nhóm','all'));
+$('category').add(new Option('Đồ đặc sắc','feature'));
+$('category').add(new Option('Tông hồng','pink'));
 for(const id of new Set(data.assets.map(a=>a.category)))$('category').add(new Option(names[id] || id,id));
 $('category').onchange=()=>{
-  const first=data.assets.find(a=>$('category').value==='all' || a.category===$('category').value);
+  const first=data.assets.find(a=>$('category').value==='all' || ($('category').value==='pink' ? a.pink : $('category').value==='feature' ? a.id.startsWith('feature_') : a.category===$('category').value));
   if(first)asset=first;listAssets();updatePlacementControls();
 };
+$('asset-search').oninput=listAssets;
 for(const id of data.kinds)$('floor-kind').add(new Option(names[id] || id,id));
 listAssets();inspectRoom();inspect();setMode('select');focusDefault();new ResizeObserver(draw).observe(canvas);
 status('Đã tải bản đồ hiện tại.');

@@ -23,7 +23,18 @@ try {
     await call('Page.navigate',{url:origin+'/admin'});
     await wait('!!document.querySelector("a.map-link:not([hidden])") && !document.getElementById("map-section").hidden','admin map link');
     await evaluate('document.querySelector("a.map-link").click()');
-    await wait('document.querySelectorAll("#asset-list button").length===144','map asset list');
+    await wait('document.querySelectorAll("#asset-list button").length===504','map asset list');
+    await evaluate(`document.getElementById('category').value='feature';
+      document.getElementById('category').dispatchEvent(new Event('change'));`);
+    await wait('document.querySelectorAll("#asset-list button").length===60','distinct asset list');
+    await evaluate(`document.getElementById('category').value='pink';
+      document.getElementById('category').dispatchEvent(new Event('change'));`);
+    await wait('document.querySelectorAll("#asset-list button").length===161','pink asset list');
+    await evaluate(`document.getElementById('asset-search').value='Bàn làm việc';
+      document.getElementById('asset-search').dispatchEvent(new Event('input'));`);
+    await wait('document.querySelectorAll("#asset-list button").length===5','asset search');
+    await evaluate(`document.getElementById('asset-search').value='';
+      document.getElementById('asset-search').dispatchEvent(new Event('input'));`);
     await wait('document.getElementById("scene-status").textContent==="Cảnh 2.5D của game"','live 3D scene',120000);
     const click=async point=>{
       await call('Input.dispatchMouseEvent',{type:'mouseMoved',...point});

@@ -15,7 +15,10 @@ test('map edits persist and update scenery and assigned staff seats',async()=>{
   const dir=await mkdtemp(join(tmpdir(),'chill-map-'));
   try {
     const editor=await createMapEditor(process.cwd(),dir),snapshot=editor.snapshot();
-    assert.equal(snapshot.assets.length,144);
+    assert.equal(snapshot.assets.length,504);
+    assert.equal(snapshot.assets.filter(a=>a.id.startsWith('studio_')).length,300);
+    assert.equal(snapshot.assets.filter(a=>a.id.startsWith('studio_') && a.label.includes('hồng')).length,150);
+    assert.equal(snapshot.assets.filter(a=>a.id.startsWith('feature_')).length,60);
     const objects=structuredClone(snapshot.base),asset=snapshot.assets[0];
     const chair=objects.find(o=>o.id==='furniture:reception-6');chair.x+=.25;
     objects.push({id:'new_demo',asset:asset.id,x:60,y:30,w:asset.w,h:asset.d,yaw:0,source:'new'});
