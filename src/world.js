@@ -128,6 +128,25 @@ export function routeToPoint(start,end,world,walls,furniture) {
   return [];
 }
 
+// Clicking the koi pond means walking to its bank; the water itself stays blocked.
+export function routeToPondShore(start,click,pond,world,walls,furniture) {
+  if(!pond || !Number.isFinite(click.x) || !Number.isFinite(click.y) || !insideRect(click.x,click.y,pond))return [];
+  const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
+  const candidates=[];
+  for(const shift of [0,-1,1,-2,2]) {
+    candidates.push({x:pond.x-.24,y:clamp(click.y+shift,pond.y+.6,pond.y+pond.h-.6)});
+    candidates.push({x:pond.x+pond.w+.24,y:clamp(click.y+shift,pond.y+.6,pond.y+pond.h-.6)});
+    candidates.push({x:clamp(click.x+shift,pond.x+.6,pond.x+pond.w-.6),y:pond.y+pond.h+.24});
+  }
+  candidates.sort((a,b)=>Math.hypot(a.x-click.x,a.y-click.y)-Math.hypot(b.x-click.x,b.y-click.y));
+  for(const point of candidates) {
+    if(isBlocked(point.x,point.y,world,walls,furniture))continue;
+    const route=routeToPoint(start,point,world,walls,furniture);
+    if(route.length)return route;
+  }
+  return [];
+}
+
 export function roomAt(x, y, rooms) {
   return rooms.find(r => x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h);
 }

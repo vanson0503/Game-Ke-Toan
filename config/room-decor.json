@@ -1,0 +1,27 @@
+[
+  {
+    "id": "director-lounge-rug",
+    "asset": "executive_rug",
+    "x": 2.0,
+    "y": 53.9,
+    "w": 5.2,
+    "h": 3.6
+  },
+  {
+    "id": "director-work-rug",
+    "asset": "executive_rug",
+    "x": 8.5,
+    "y": 54.25,
+    "w": 5.45,
+    "h": 3.5
+  },
+  {
+    "id": "director-wall-art",
+    "asset": "executive_wall_art",
+    "x": 1.1,
+    "y": 53.1,
+    "w": 0.1,
+    "h": 2.1,
+    "yaw": 1.57079632679
+  }
+]

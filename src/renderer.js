@@ -222,8 +222,75 @@ export class OfficeRenderer {
     return {x:Math.min(a.x,b.x)-8,y:Math.min(a.y,b.y)-100,
       w:Math.abs(a.x-b.x)+16,h:Math.abs(a.y-b.y)+108};
   }
+  drawGardenGate(prop) {
+    const x=prop.x,y=prop.y,h=prop.h,q=(v,z)=>this.project(x,y+v,z);
+    const strip=(a,b,low,high,color)=>this.polygon([q(a,low),q(b,low),q(b,high),q(a,high)],color,'#526459');
+    for(const a of [0,h-.28]) {
+      strip(a,a+.28,0,103,'#d5c4a3');strip(a-.07,a+.35,98,108,'#bf9b5f');
+    }
+    strip(0,h,95,103,'#31594a');strip(.38,h-.38,103,108,'#c5a367');
+    const sign=q(h/2,106);this.label('CÔNG VIÊN KẾ TOÁN CHILL',sign.x,sign.y,'#31594a','#fff0d5',11);
+  }
+  drawTulipBed(prop) {
+    const {x,y,w,h}=prop;
+    this.tile(x,y,w,h,'#e5d2ae','#9f8561');
+    this.tile(x+.09,y+.09,w-.18,h-.18,'#76634b');
+    for(let row=0;row<5;row++)for(let col=0;col<3;col++) {
+      const p=this.project(x+.24+col*.45,y+.29+row*.48,17+(row+col)%3*3);
+      const c=this.ctx;c.strokeStyle='#56865e';c.lineWidth=2;c.beginPath();c.moveTo(p.x,p.y+12);c.lineTo(p.x,p.y);c.stroke();
+      c.fillStyle=['#e75f71','#f2bd5e','#eaa9b9','#d96c59'][(row*3+col)%4];
+      c.beginPath();c.ellipse(p.x,p.y,4.6,7,0,0,Math.PI*2);c.fill();
+    }
+  }
+  drawTulipSign(prop) {
+    const p=this.project(prop.x+prop.w/2,prop.y+prop.h/2,52);
+    this.label('VƯỜN TULIP',p.x,p.y,'#315b4b','#fff1d6',10);
+  }
+  drawKoiPond(time) {
+    const pond=this.config.exterior?.koiPond;if(!pond)return;
+    const c=this.ctx,{x:cx,y:cy}=pond.center;
+    this.tile(pond.x,pond.y,pond.w,pond.h,'#98b783');
+    const oval=(rx,ry,height,color)=>{
+      const points=Array.from({length:64},(_,i)=>{
+        const a=i*Math.PI*2/64,edge=1+.022*Math.sin(a*5)+.013*Math.cos(a*9);
+        return this.project(cx+rx*Math.cos(a)*edge,cy+ry*Math.sin(a)*edge,height);
+      });
+      this.polygon(points,color);
+    };
+    oval(pond.outerRadius.x,pond.outerRadius.y,1,'#acae99');
+    oval(pond.outerRadius.x-.34,pond.outerRadius.y-.34,2,'#ded1b1');
+    oval(pond.waterRadius.x,pond.waterRadius.y,3,'#387c80');
+    oval(pond.waterRadius.x-.14,pond.waterRadius.y-.14,4,'#62a7a8');
+    for(let i=0;i<56;i++){
+      const a=i*Math.PI*2/56,p=this.project(cx+(pond.outerRadius.x-.09)*Math.cos(a),cy+(pond.outerRadius.y-.09)*Math.sin(a),4);
+      c.beginPath();c.ellipse(p.x,p.y,6+i%3,3,0,0,Math.PI*2);c.fillStyle=['#c9c1a7','#aeb39f','#ded1b1'][i%3];c.fill();
+    }
+    for(const [i,[u,v]] of [[-.64,-.37],[-.34,.61],[.18,-.68],[.67,.36],[.54,-.31],[-.72,.13],[.01,.70]].entries()){
+      const p=this.project(cx+u*pond.waterRadius.x,cy+v*pond.waterRadius.y,6);
+      c.beginPath();c.ellipse(p.x,p.y,10,5,0,0,Math.PI*2);c.fillStyle=i%2 ? '#4c845e' : '#649967';c.fill();
+      c.beginPath();c.arc(p.x+2,p.y-2,2.8,0,Math.PI*2);c.fillStyle='#f7e2c9';c.fill();
+    }
+    for(let i=0;i<pond.fishCount;i++){
+      const a=i*Math.PI*2/pond.fishCount+time/1000*(.16+i%4*.025);
+      const rx=2.9+i%3*1.15,ry=2.65+i%3*1.1;
+      const p=this.project(cx+rx*Math.cos(a),cy+ry*Math.sin(a),7);
+      c.save();c.translate(p.x,p.y);c.rotate(a+.7);c.fillStyle=i%3 ? '#f6e3c5' : '#e8e8da';
+      c.beginPath();c.ellipse(0,0,9,4,0,0,Math.PI*2);c.fill();
+      c.fillStyle=i%4 ? '#d9895d' : '#45554d';c.beginPath();c.ellipse(1,-1,3,2,0,0,Math.PI*2);c.fill();
+      c.beginPath();c.moveTo(-9,0);c.lineTo(-15,-4);c.lineTo(-15,4);c.closePath();c.fill();c.restore();
+    }
+  }
   drawOutdoorProp(prop,player) {
     if(prop.asset.startsWith('office_facade_')) {this.drawOfficeFacade(prop,player);return;}
+    if(prop.asset==='garden_gate') {this.drawGardenGate(prop);return;}
+    if(prop.asset==='tulip_bed') {this.drawTulipBed(prop);return;}
+    if(prop.asset==='tulip_sign') {this.drawTulipSign(prop);return;}
+    if(prop.asset==='koi_sign') {const p=this.project(prop.x+prop.w/2,prop.y+prop.h/2,55);this.label('HỒ CÁ KOI',p.x,p.y,'#315b4b','#fff1d6',10);return;}
+    if(prop.asset==='koi_lantern') {
+      const p=this.project(prop.x+prop.w/2,prop.y+prop.h/2);
+      this.polygon([{x:p.x-7,y:p.y},{x:p.x+7,y:p.y},{x:p.x+5,y:p.y-19},{x:p.x-5,y:p.y-19}],'#bcb8a5','#7a806f');
+      this.polygon([{x:p.x-10,y:p.y-19},{x:p.x+10,y:p.y-19},{x:p.x+7,y:p.y-23},{x:p.x-7,y:p.y-23}],'#717d71');return;
+    }
     if(prop.anchor==='bed') {this.drawJailBed(prop);return;}
     const a=this.config.outdoorAssets?.[prop.asset],img=this.images.outdoors?.[prop.asset];
     if(!a || !img)return;
@@ -233,6 +300,11 @@ export class OfficeRenderer {
   }
   outdoorBounds(prop) {
     if(prop.asset.startsWith('office_facade_'))return this.facadeBounds(prop);
+    if(prop.asset==='garden_gate')return this.facadeBounds(prop);
+    if(['tulip_bed','tulip_sign','koi_sign','koi_lantern'].includes(prop.asset)) {
+      const a=this.project(prop.x,prop.y),b=this.project(prop.x+prop.w,prop.y+prop.h);
+      return {x:Math.min(a.x,b.x)-30,y:Math.min(a.y,b.y)-70,w:Math.abs(a.x-b.x)+60,h:Math.abs(a.y-b.y)+100};
+    }
     const a=this.config.outdoorAssets?.[prop.asset];
     if(!a)return null;
     const p=prop.anchor==='point' ? this.project(prop.x+prop.w/2,prop.y+prop.h/2) : this.project(prop.x,prop.y);
@@ -397,6 +469,7 @@ export class OfficeRenderer {
       }
       c.clip();c.drawImage(this.floor.canvas,this.floor.x,this.floor.y);c.restore();
     } else c.drawImage(this.floor.canvas,this.floor.x,this.floor.y);
+    if(!jailed)this.drawKoiPond(time);
     const visible=(p,left=110,top=140,right=110,bottom=40)=>{
       const x=p.x*this.scale+this.offset.x,y=p.y*this.scale+this.offset.y;
       return x-left*this.scale<w && x+right*this.scale>0 &&
@@ -478,8 +551,10 @@ export class OfficeRenderer {
       }
     }
     if(!jailed)for (const r of world.rooms) {
-      const p=this.project(r.x+r.w/2,r.y+.35);
-      if (visible(p)) this.label(r.name,p.x,p.y-42);
+      const x=r.x+r.door.offset+r.door.size/2;
+      const y=r.y+(r.door.side==='south' ? r.h : 0);
+      const p=this.project(x,y,68);
+      if (visible(p)) this.label(r.name,p.x,p.y);
     }
     for(const area of exterior?.areas || []) {
       if((area.id==='jail')!==jailed)continue;

@@ -1,0 +1,7 @@
+[
+  {"id":"office","label":"Văn phòng","subtitle":"Lễ tân · kế toán · phòng họp · lưu trữ","width":14,"depth":10,"viewSize":12.8,"ground":"floor_tile","spawn":[0,3.4]},
+  {"id":"pantry","label":"Pantry","subtitle":"Ăn trưa, uống cà phê và nghỉ giữa ca","width":10,"depth":8,"viewSize":9.8,"ground":"floor_oak","spawn":[0,2.5]},
+  {"id":"courtyard","label":"Sân văn phòng","subtitle":"Sân đón khách · chỗ đỗ xe · góc nghỉ","width":14,"depth":10,"viewSize":12.8,"ground":"path_stone","spawn":[0,3.5]},
+  {"id":"park","label":"Công viên","subtitle":"Sân chơi · hồ sen · dã ngoại · trang trí Tết","width":16,"depth":12,"viewSize":14.5,"ground":"floor_grass","spawn":[0,4.4]},
+  {"id":"prison","label":"Nhà tù KPI","subtitle":"Một khu riêng, ấm áp nhưng vẫn có song sắt","width":8,"depth":7,"viewSize":8.9,"ground":"floor_tile","spawn":[1.4,1.9]}
+]

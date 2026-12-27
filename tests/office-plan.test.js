@@ -1,10 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { buildWalls, withExterior, findPath } from '../src/world.js';
+import { buildWalls, withExterior, findPath, isBlocked } from '../src/world.js';
 
 const read=async n=>JSON.parse(await readFile(new URL('../config/'+n+'.json',import.meta.url),'utf8'));
 const world=await read('world'),furniture=await read('furniture'),exterior=await read('exterior');
+const decor=await read('room-decor'),characters=await read('characters');
 
 test('office wings and central hall have clear, separate footprints',()=>{
   for(let i=0;i<world.rooms.length;i++) {
@@ -39,4 +40,32 @@ test('central hall connects the office to the courtyard',()=>{
   const extended=withExterior(world,exterior),walls=buildWalls([...world.rooms,...extended.extraRooms]);
   assert.ok(findPath(world.spawn,{x:44.5,y:9.5},extended,walls,furniture).length);
   assert.ok(findPath(world.spawn,{x:22.5,y:55.5},extended,walls,furniture).length);
+});
+
+test('every room door opens onto a clear corridor and room floor',()=>{
+  const extended=withExterior(world,exterior),walls=buildWalls([...world.rooms,...extended.extraRooms]);
+  for(const room of world.rooms) {
+    const x=room.x+room.door.offset+room.door.size/2;
+    const y=room.y+(room.door.side==='south' ? room.h : 0);
+    const outward=room.door.side==='south' ? 1 : -1;
+    const outside={x,y:y+outward*.5},inside={x,y:y-outward*.5};
+    assert.equal(isBlocked(outside.x,outside.y,extended,walls,furniture),false,room.id+' outside');
+    assert.equal(isBlocked(inside.x,inside.y,extended,walls,furniture),false,room.id+' inside');
+    assert.ok(findPath(outside,inside,extended,walls,furniture).length,room.id+' route');
+  }
+});
+
+test('director suite has separate working and visitor zones with a clear route',()=>{
+  const room=world.rooms.find(room=>room.id==='director');
+  const items=furniture.filter(item=>item.id.startsWith('director-'));
+  assert.ok(items.length>=13);
+  assert.equal(items.filter(item=>item.asset==='chair').length,4);
+  assert.equal(items.filter(item=>item.asset==='shelf').length,2);
+  assert.equal(decor.filter(item=>item.asset==='executive_rug').length,2);
+  for(const item of decor)assert.ok(item.x>=room.x && item.y>=room.y && item.x+item.w<=room.x+room.w && item.y+item.h<=room.y+room.h,item.id);
+  const extended=withExterior(world,exterior),walls=buildWalls([...world.rooms,...extended.extraRooms]);
+  const director=characters.find(person=>person.roomId==='director');
+  const door={x:room.x+room.door.offset+room.door.size/2,y:room.y+.5};
+  assert.equal(isBlocked(director.x,director.y,extended,walls,furniture),false);
+  assert.ok(findPath(door,director,extended,walls,furniture).length);
 });

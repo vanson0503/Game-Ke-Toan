@@ -84,6 +84,13 @@ test('server exchanges presence, chat and rankings and persists guest records',a
       const p=await b.wait('presence');
       if(p.players.some(v=>v.id===joinedA.id && v.x===24))break;
     }
+    a.send({type:'move',x:24,y:26,facing:'SE',moving:false,action:'water'});
+    let watering=false;
+    for(let i=0;i<30;i++) {
+      const p=await b.wait('presence');
+      if(p.players.some(v=>v.id===joinedA.id && v.action==='water')){watering=true;break;}
+    }
+    assert.equal(watering,true);
   } finally {
     a.ws.close();b.ws.close();await Promise.all([once(a.ws,'close'),once(b.ws,'close')]);
     await game.close();

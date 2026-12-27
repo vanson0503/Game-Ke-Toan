@@ -70,6 +70,7 @@ h1,h2,h3,p{margin:0}
   background-image:linear-gradient(30deg,transparent 48%,#a6c4ad33 49%,#a6c4ad33 50%,transparent 51%),linear-gradient(150deg,transparent 48%,#a6c4ad33 49%,#a6c4ad33 50%,transparent 51%);
   background-size:42px 24px}
 #office{position:absolute;inset:0;display:block;width:100%;height:100%;cursor:crosshair;touch-action:manipulation}
+.chill-labels{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .camera{position:absolute;bottom:10px;right:10px;display:flex;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 20px);gap:2px;background:#172d35ee;border:1px solid #45615e;padding:4px;border-radius:10px;box-shadow:0 3px 12px #08182040}
 .camera button{border:0;background:transparent;padding:5px 8px;font-size:11px;color:#e3ead9}
 .scene-foot{flex:none;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:6px 9px 6px 12px;background:#1b3239;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}

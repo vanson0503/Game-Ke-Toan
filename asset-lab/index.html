@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Kế toán chill · Bộ asset nguyên bản</title><link rel="stylesheet" href="styles.css">
+  <script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Kế toán chill"><span class="brand-mark">kc<span>✦</span></span><span><strong>Kế toán chill</strong><small>ORIGINAL ASSET STUDIO</small></span></a>
+    <nav class="mode-tabs" aria-label="Chế độ xem"><button data-mode="character" aria-pressed="true">Nhân vật</button><button data-mode="interaction" aria-pressed="false">Ghế & sân chơi</button><button data-mode="scene" aria-pressed="false">Bối cảnh</button><button data-mode="sprite" aria-pressed="false">Sprite 2.5D</button><button data-mode="prop" aria-pressed="false">Đồ vật</button><button data-mode="concept" aria-pressed="false">Ảnh mẫu</button></nav>
+    <span class="preview-badge"><i></i> BẢN DEMO · V3</span>
+  </header>
+  <main class="studio">
+    <aside class="library">
+      <div class="section-heading"><div><small>ĐỒNG NGHIỆP MỚI</small><h1>Chọn nhân vật</h1></div><span class="count" id="character-count">12</span></div>
+      <p class="aside-note">Một nét riêng cho mỗi người.<br>Cùng một thế giới để gặp gỡ.</p>
+      <div id="characters" class="character-grid" aria-label="Danh sách nhân vật"></div>
+      <div class="library-footer"><span class="original-icon">✧</span><p><b>Được tạo riêng cho game</b><br>Nhân vật, đồ vật và chuyển động cùng một phong cách.</p></div>
+    </aside>
+    <section class="workspace">
+      <div class="scene-toolbar"><div id="scene-tabs" class="scene-tabs" aria-label="Các khu vực"></div><div class="view-tools"><button id="rotate-left" title="Xoay góc nhìn" aria-label="Xoay góc nhìn trái">↶</button><button id="reset-view" title="Góc nhìn 2.5D">2.5D</button><button id="rotate-right" title="Xoay góc nhìn" aria-label="Xoay góc nhìn phải">↷</button><button id="zoom-in" aria-label="Phóng to">＋</button><button id="zoom-out" aria-label="Thu nhỏ">−</button></div></div>
+      <div id="interaction-toolbar" class="interaction-toolbar" hidden><label>CHỌN ĐỒ VẬT<select id="furniture-select"></select></label><div><button id="use-furniture">Ngồi / Chơi</button><button id="swap-seat">Đổi chỗ</button><button id="leave-furniture">Rời chỗ</button></div></div>
+      <div class="viewport" id="viewport">
+        <div class="stage-title"><small id="stage-kicker">VĂN PHÒNG · BỘ ASSET MỚI</small><h2 id="stage-title">Một ngày thật chill.</h2><p id="stage-subtitle">Lễ tân · kế toán · phòng họp · lưu trữ</p></div>
+        <canvas id="stage" tabindex="0" aria-label="Bản demo 2.5D tương tác"></canvas>
+        <canvas id="sprite-view" aria-label="Xem hoạt ảnh bằng sprite PNG 8 hướng" hidden></canvas>
+        <div id="sprite-progress" class="sprite-progress" role="status" hidden><span>✦</span><p id="sprite-progress-text">Đang chuẩn bị ảnh HD…</p></div>
+        <img id="concept-image" src="docs/concept-v1.png" alt="Bản mẫu hình ảnh cho bộ asset Kế toán chill" hidden>
+        <div class="scene-chip"><span class="live-dot"></span><span id="scene-status">Đang dựng thế giới…</span></div>
+        <button id="nearby-interact" class="nearby-interact" hidden>Ngồi / Chơi</button>
+        <div id="destination" class="destination" hidden>◇</div>
+        <div class="loading" id="loading"><span>✦</span><strong>Đang mở cửa văn phòng…</strong><p>Dựng bối cảnh và các đồng nghiệp mới.</p></div>
+      </div>
+      <div class="stage-foot"><span id="movement-hint"><kbd>W A S D</kbd> di chuyển theo map · Nhấp nền đất để đi đến · <kbd>E</kbd> ngồi nghỉ</span><span id="render-info">2:1 · ORTHOGRAPHIC</span></div>
+      <div class="action-panel"><div class="action-heading"><span><small>CỬ CHỈ & SINH HOẠT</small><b>Hôm nay bạn muốn làm gì?</b></span><button id="pause" aria-pressed="false">Ⅱ Tạm dừng</button></div><div id="actions" class="actions" aria-label="Các hoạt ảnh nhân vật"></div></div>
+    </section>
+    <aside class="inspector">
+      <div class="section-heading"><div><small>ĐANG XEM</small><h2 id="selected-name">Minh</h2></div><span class="online-dot"></span></div>
+      <p id="selected-role" class="role">Kế toán tổng hợp</p>
+      <div class="detail-card"><small>HÀNH ĐỘNG</small><h3 id="action-name">Đứng nghỉ</h3><p id="action-note">Thở nhẹ, chớp mắt và quan sát.</p><div class="timeline"><i id="timeline"></i></div><div class="clip-meta"><span id="clip-duration">3.2 giây / vòng</span><span>↻ lặp</span></div></div>
+      <div class="direction-panel"><small>XOAY NHÂN VẬT · 8 HƯỚNG</small><div id="directions" class="directions"></div></div>
+      <label class="speed-label">Tốc độ hoạt ảnh <b id="speed-value">1×</b><input id="speed" type="range" min="0.25" max="2" step="0.25" value="1"></label>
+      <div class="palette"><small>JADE & HONEY</small><div><i style="--color:#507d68"></i><i style="--color:#f4ead6"></i><i style="--color:#c9955f"></i><i style="--color:#c57659"></i><i style="--color:#3c5063"></i></div></div>
+      <button id="export-model" class="primary export-button">↓ Tải nhân vật GLB</button><button id="export-png" class="secondary export-button">↓ Chụp khung hình PNG</button>
+      <p id="export-status" class="export-status" role="status"></p>
+      <div class="pack-stats"><div><strong id="stat-props">—</strong><span>đồ vật riêng</span></div><div><strong id="stat-actions">22</strong><span>hành động</span></div><div><strong>8</strong><span>hướng nhìn</span></div><div><strong>5</strong><span>bối cảnh</span></div></div>
+      <p class="demo-note">Bạn đang xem bản thử của bộ asset mới. Duyệt hình ảnh và chuyển động trước khi tích hợp vào game chính.</p>
+    </aside>
+  </main>
+  <section id="prop-library" class="prop-library" hidden><div class="prop-library-head"><span><small>BỘ ĐỒ VẬT NGUYÊN BẢN</small><h2>Những món đồ làm nên văn phòng.</h2></span><select id="prop-category" aria-label="Lọc nhóm đồ vật"><option value="all">Tất cả nhóm</option></select></div><div id="props" class="prop-grid"></div></section>
+  <footer class="footer"><span>✦ Kế toán chill · Jade & Honey collection</span><span>DEMO CỤC BỘ · CHƯA ĐƯA VÀO BẢN CHÍNH</span></footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

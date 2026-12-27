@@ -13,3 +13,8 @@ assets/outdoors/tree_1.png
 assets/outdoors/tree_2.png
 assets/outdoors/tree_3.png
 assets/thirdangle-office/
+.chill-test-data/
+.chill-local-data/
+asset-lab/output/
+docs/chill-*.png
+docs/xem-truoc-hinh-phat/

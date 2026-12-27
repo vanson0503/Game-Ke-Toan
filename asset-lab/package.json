@@ -1,0 +1,17 @@
+{
+  "name": "ke-toan-chill-original-assets",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "render": "node tools/render-pack.mjs",
+    "verify": "node tools/verify-demo.mjs",
+    "verify:interactions": "node tools/verify-interactions.mjs",
+    "render:hd": "node tools/render-hd.mjs",
+    "verify:hd": "node tools/verify-sprite-hd.mjs"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  }
+}

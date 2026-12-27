@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { withExterior, buildWalls, isBlocked, findPath } from '../src/world.js';
+import { withExterior, buildWalls, isBlocked, findPath, routeToPondShore } from '../src/world.js';
 import { beginJail, restoreJail, releaseJail, jailRemaining, formatJailTime, isPrisonPosition, playersInSameArea, choosePrisonSpawn } from '../src/jail.js';
 import { OfficeLeisure } from '../src/leisure.js';
 
@@ -26,7 +26,31 @@ test('prison is walkable inside and disconnected from the office',()=>{
   assert.ok(findPath(exterior.prisonSpawn,{x:84.5,y:4.5},world,walls,furniture).length);
   assert.equal(findPath(world.spawn,exterior.prisonSpawn,world,walls,furniture).length,0);
   assert.equal(findPath(exterior.prisonSpawn,world.spawn,world,walls,furniture).length,0);
-  for(const p of [{x:79,y:8},{x:89,y:17},{x:80.5,y:8}])assert.equal(valid(p),false);
+  assert.ok(valid({x:79.5,y:12}));
+  assert.ok(findPath(world.spawn,{x:79.5,y:12},world,walls,furniture).length);
+  assert.ok(valid({x:89,y:17}));
+  assert.ok(findPath(world.spawn,{x:89,y:17},world,walls,furniture).length);
+  for(const p of [{x:105,y:8},{x:81,y:8}])assert.equal(valid(p),false);
+});
+
+test('koi garden covers the former roof while keeping the jail separate',()=>{
+  assert.deepEqual(exterior.koiPond && {x:exterior.koiPond.x,y:exterior.koiPond.y,w:exterior.koiPond.w,h:exterior.koiPond.h},exterior.prisonBounds);
+  assert.equal(exterior.koiPond.fishCount,8);
+  assert.ok(exterior.props.some(p=>p.asset==='koi_sign'));
+  assert.equal(exterior.props.filter(p=>p.asset==='koi_lantern').length,2);
+  assert.equal(findPath(world.spawn,exterior.prisonSpawn,world,walls,furniture).length,0);
+});
+
+test('clicking the koi water walks to a reachable bank beside the stones',()=>{
+  assert.equal(exterior.koiPond.outerRadius.x,8);
+  for(const click of [{x:81.5,y:8},{x:89,y:15.5},{x:96.5,y:8}]) {
+    const route=routeToPondShore(world.spawn,click,exterior.koiPond,world,walls,furniture);
+    assert.ok(route.length,JSON.stringify(click));
+    const end=route.at(-1);
+    assert.ok(valid(end));
+    assert.equal(isPrisonPosition(end,exterior),false);
+    assert.ok(Math.min(Math.abs(end.x-81),Math.abs(end.x-97),Math.abs(end.y-16))<.3);
+  }
 });
 
 test('players are shown in their current area and prison spawns avoid occupied positions',()=>{
@@ -52,7 +76,7 @@ test('five-minute sentence survives reload and returns to the original location'
 });
 
 test('invalid saved return positions fall back to the office spawn',()=>{
-  const raw={jail:{until:9999999,returnPosition:{x:79,y:8}},position:{x:89.5,y:11.5}};
+  const raw={jail:{until:9999999,returnPosition:{x:105,y:8}},position:{x:89.5,y:11.5}};
   const p={};restoreJail(p,raw,exterior,valid,world.spawn,1000);
   assert.deepEqual(p.jail.returnPosition,world.spawn);
   assert.equal(jailRemaining(p.jail,1000),300);

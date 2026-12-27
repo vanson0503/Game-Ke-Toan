@@ -33,32 +33,40 @@ def fence(axis, x, y):
 # Courtyard planting is grouped at the edges of the pedestrian routes.
 for x,y in [(47.7,3.7),(53.7,3.7),(47.7,25.7),(53.7,25.7)]:
     point('park_tree_warm',x,y,1.1)
+for x,y in [(47.7,36.5),(54.3,36.5),(47.7,51.5),(54.3,51.5)]:
+    point('park_tree_warm',x,y,1.1)
 for i,j in [(1,2),(5,2),(1,15),(5,15)]:
     tile('raised_planter_u',i,j)
 for i,j in [(2,5),(5,5),(2,14),(5,14)]:
     tile('courtyard_bench_u',i,j)
+for x,y in [(46.7,41),(54.8,41),(46.7,55),(54.8,55)]:
+    point('courtyard_bench_u',x,y,1.5)
 for x,y in [(49.3,8.1),(54.8,8.1),(49.3,21.9),(54.8,21.9)]:
     point('yard_bollard',x,y,.28)
 point('yard_bin',55.5,7.6,.55)
 point('yard_bin',55.5,22.4,.55)
 point('yard_bike_rack',46.5,28.7,1.8)
 
-# Perimeter with two entrances. The eastern extension starts south of the jail.
+# One continuous garden boundary with a broad entrance from the courtyard.
 for i in range(13):
     x=57.5+1.5*i
     fence('x',x,0)
 for j in range(40):
     y=1.5*j
-    if j<12: fence('y',76.8,y)
     if j>=12: fence('y',103.8,y)
-    if j not in (9,10,15,16): fence('y',57.5,y)
+    if j not in (18,19,20,21): fence('y',57.5,y)
 for i in range(31):
     fence('x',57.5+1.5*i,59.8)
-for i in range(18):
-    fence('x',77+1.5*i,18)
+# The pond promenade is open to the play court; the old prison fence is gone.
+# The park has one generous garden gate opposite the longer courtyard axis.
+props.append(dict(asset='garden_gate',x=57.5,y=27,w=.14,h=6,anchor='tile',block=False))
+# The play court continues around the detention building on both sides.
+for j in range(12): fence('y',103.8,1.5*j)
+for i in range(3): fence('x',77+1.5*i,0)
+for i in range(5): fence('x',97+1.5*i,0)
 
 # Groves frame a connected loop and an open fountain square.
-for k,(i,j) in enumerate([(11,5),(13,5),(12,7),(17,5),(19,6),
+for k,(i,j) in enumerate([(11,5),(13,5),(12,7),(16,2),(21,4),
                           (12,16),(14,16),(17,18),(19,18)]):
     tree(['park_tree','park_tree_warm'][k%2],i,j)
 for i,j in [(16,7),(16,13),(19,15),(13,13)]:
@@ -66,6 +74,13 @@ for i,j in [(16,7),(16,13),(19,15),(13,13)]:
 for i,j in [(11,8),(14,8),(18,8),(21,10),(11,14),(14,14),(18,16)]:
     tile('raised_planter_v',i,j)
 point('park_fountain',71.75,20.25,1.7)
+point('tulip_sign',68.7,34.1,.8,False)
+# Six planted beds form a garden with a wide cross aisle and a walkable loop.
+for x in (69.1,71.4,73.7):
+    for y in (37.2,42.2):
+        props.append(dict(asset='tulip_bed',x=x,y=y,w=1.4,h=2.6,
+                          anchor='point',block=True))
+point('courtyard_bench_v',66.1,39.8,1.5)
 
 
 def surface(asset,x,y,w,h):
@@ -74,20 +89,40 @@ def surface(asset,x,y,w,h):
 
 # A direct entrance walk, a branch to the secondary door and planted lawns.
 for x,y,w,h in [(45.5,1.5,4.5,6),(51.5,1.5,4.5,6),
-                (45.5,22.5,4.5,6),(51.5,22.5,4.5,6)]:
+                (45.5,22.5,4.5,6),(51.5,22.5,4.5,6),
+                (45.5,34.5,4.5,6),(53,34.5,4.5,6),
+                (45.5,48,4.5,6),(53,48,4.5,6)]:
     surface('garden_lawn',x,y,w,h)
-for x,y,w,h in [(44,9,13.5,3),(53,12,4.5,6),(44,18,9,3),(50,12,3,6)]:
+for x,y,w,h in [(44,9,13.5,6),(53,12,4.5,6),(44,18,9,3),(50,12,3,45),
+                (44,28.5,13.5,4.5),(53,27,4.5,6),(77,6,4,9),(98,5,5,12)]:
     surface('garden_path',x,y,w,h)
 surface('garden_plaza',48.5,12,4.5,6)
+surface('garden_plaza',48.5,28.5,4.5,4.5)
 
 # Paths join the original garden, play courts and quiet picnic lawn.
 for x,y,w,h in [(65,25.5,3,28.5),(65,46.5,36,3),(74,24,9,3),
                 (74,28.5,27,3),(89,18,3,31.5),(80,43.5,21,3)]:
     surface('garden_path',x,y,w,h)
+surface('garden_path',81,16,16,2)
+# The main entrance, fountain and tulip walkways form one connected route.
+surface('garden_path',57.5,28.5,10.5,3.5)
+surface('garden_path',64.5,16,3.5,14)
+surface('garden_plaza',68,17,7,7)
+surface('garden_lawn',68.5,34.5,7.3,11.5)
+for x,y,w,h in [(67.5,34,9,1.5),(67.5,45,9,1.5),
+                (67.5,34,1.5,12.5),(75.2,34,1.5,12.5),
+                (70.5,35.5,.9,9.5),(72.8,35.5,.9,9.5),
+                (68.5,39.8,7.3,2.4)]:
+    surface('garden_path',x,y,w,h)
+surface('garden_lawn',68.5,50,7.5,8)
 for x,y,w,h,asset in [(80,19.5,9,7.5,'garden_rubber_coral'),(92,19.5,9,7.5,'garden_rubber_blue'),
                        (80,31.5,9,7.5,'garden_rubber_blue'),(92,31.5,9,7.5,'garden_rubber_coral'),
                        (80,40.5,9,3,'garden_rubber_coral'),(92,40.5,9,3,'garden_rubber_blue')]:
     surface(asset,x,y,w,h)
+surface('garden_rubber_blue',98,4,5,8)
+surface('garden_rubber_coral',98,12,5,5)
+surface('garden_rubber_coral',67,4,5,7)
+surface('garden_rubber_blue',71,12,5,5)
 
 for key,asset,title,x,y,w,h in [
     ('slide','play_slide','Cầu trượt',85.25,23.25,4,5),
@@ -101,16 +136,37 @@ for key,asset,title,x,y,w,h in [
     props.append(item)
     stations.append(dict(id=key,title=title,x=item['x'],y=item['y'],w=w,h=h))
 
+# Smaller play spots make use of the upper court without narrowing its exits.
+for key,asset,title,x,y,size in [
+    ('sandbox','play_sandbox','Bãi cát phía trên',100.5,7.5,3.2),
+    ('roundabout','play_roundabout','Mâm xoay phía trên',100.5,14.5,2.8)]:
+    point(asset,x,y,size)
+    stations.append(dict(id=key,title=title,x=x-size/2,y=y-size/2,w=size,h=size))
+point('play_picnic',78.25,8,2.4)
+for key,asset,title,x,y,w,h in [
+    ('slide','play_slide','Cầu trượt phía bắc',69.5,7.5,4,5),
+    ('swing','play_swing','Xích đu phía bắc',73.3,14,4,2.5)]:
+    item=dict(asset=asset,x=x-w/2,y=y-h/2,w=w,h=h,anchor='point',block=True)
+    props.append(item)
+    stations.append(dict(id=key,title=title,x=item['x'],y=item['y'],w=w,h=h))
+point('park_tree_warm',98.1,2.7,.9)
+point('raised_planter_v',102.7,11.5,1)
+point('play_picnic',66,14,2.2)
+point('koi_sign',79.1,12.7,.8,False)
+point('courtyard_bench_v',78.9,16.2,1.5)
+point('raised_planter_v',79.6,4.7,1.0)
+for x in (83.4,94.8): point('koi_lantern',x,17,.55)
+point('park_tree_warm',98.2,17.1,1.0)
+
 # A separate shaded picnic lawn beyond the play courts.
 for x,y in [(70.25,51.75),(82.25,53.25),(94.25,53.25)]: point('play_picnic',x,y,2.4)
 point('play_pavilion',87.5,54.5,4.1)
-for k,(x,y) in enumerate([(60.5,34),(61,43),(61,54),(73,34),(73,41),(75,54),
+for k,(x,y) in enumerate([(60.5,34),(61,43),(61,54),(73,34),(60.5,38),(75,54),
                            (79,57),(99,57),(102,50),(102,35),(102,25)]):
     point(['park_tree','park_tree_warm'][k%2],x,y,1.1)
 
 # Seasonal objects can be hidden in settings without changing navigation.
-point('tet_gate',57.65,15,.1,False,tet_props)
-for asset,x,y in [('tet_mai',58.5,12),('tet_dao',58.5,18),
+for asset,x,y in [('tet_mai',58.5,26),('tet_dao',58.5,34),
                   ('tet_kumquat',69,18),('tet_mai',62.5,3)]:
     point(asset,x,y,.1,False,tet_props)
 for x in (61.5,68,71):
@@ -120,10 +176,10 @@ point('tet_table',63.5,22,.1,False,tet_props)
 # Glazed entrance modules replace the previous repeated storefront doorways.
 for j in range(40):
     y=1.5*j
-    if y in (10.5,19.5): continue
-    entry=y in (9,18)
+    if y in (10.5,12,13.5): continue
+    entry=y==9
     props.append(dict(asset='office_facade_entry' if entry else 'office_facade_wall',
-                      x=44,y=y,w=.15,h=3 if entry else 1.5,anchor='tile',block=not entry))
+                      x=44,y=y,w=.15,h=6 if entry else 1.5,anchor='tile',block=not entry))
 
 for x in (82.5,87.5,92.5):
     props.append(dict(asset='bed',x=x,y=2,w=1.2,h=2.2,anchor='bed',block=True))
@@ -134,16 +190,28 @@ extra=[dict(id='jail-shell',name='Nhà tù KPI',x=81,y=0,w=16,h=16,wall='#64747d
 for i,x in enumerate((82,87,92)):
     extra.append(dict(id='jail-cell-'+str(i),name='Buồng '+str(i+1),x=x,y=1,w=4,h=5,
                       wall='#718089',door=dict(side='south',offset=1,size=2)))
-campus=[dict(x=44,y=0,w=13.5,h=30),dict(x=57.5,y=0,w=19.5,h=60),dict(x=77,y=18,w=27,h=42)]
+campus=[dict(x=44,y=0,w=13.5,h=60),dict(x=57.5,y=0,w=19.5,h=60),
+        dict(x=77,y=0,w=4,h=60),dict(x=81,y=16,w=16,h=2),
+        dict(x=81,y=18,w=23,h=42),dict(x=97,y=0,w=7,h=18)]
 layout=dict(officeBounds=dict(x=0,y=0,w=44,h=60),campusBounds=dict(x=44,y=0,w=60,h=60),campusAreas=campus,
             prisonBounds=dict(x=81,y=0,w=16,h=16),prisonSpawn=dict(x=89.5,y=11.5),
+            koiPond=dict(x=81,y=0,w=16,h=16,center=dict(x=89,y=8),outerRadius=dict(x=8,y=8),
+                         waterRadius=dict(x=7.2,y=7.2),fishCount=8),
             jailSeconds=300,walkableAreas=[dict(x=0,y=0,w=44,h=60),*campus,dict(x=81,y=0,w=16,h=16)],
-            areas=[dict(id='courtyard',name='Sân văn phòng',x=44,y=0,w=13.5,h=30,
-                        labelAt=dict(x=50.5,y=12),destination=dict(x=52.5,y=15.5),color='#c8b49a'),
+            areas=[dict(id='courtyard',name='Sân văn phòng',x=44,y=0,w=13.5,h=60,
+                        labelAt=dict(x=50.5,y=30),destination=dict(x=52.5,y=30.5),color='#c8b49a'),
                    dict(id='park',name='Công viên',x=57.5,y=0,w=19.5,h=60,
-                        labelAt=dict(x=68,y=10.5),destination=dict(x=67.5,y=15.5),color='#86ad73'),
+                        labelAt=dict(x=65,y=19),destination=dict(x=65.5,y=29.5),color='#86ad73'),
+                   dict(id='koi-shore',name='Hồ cá koi',x=77,y=0,w=4,h=18,
+                        labelAt=dict(x=89,y=8),destination=dict(x=79.5,y=12.5),color='#9bbca7'),
+                   dict(id='koi-pond',name='Hồ cá koi',x=81,y=0,w=16,h=16,
+                        labelAt=dict(x=89,y=8),destination=dict(x=84.5,y=17),color='#71afb0'),
+                   dict(id='tulip-garden',name='Vườn hoa tulip',x=68.5,y=34,w=8.5,h=12.5,
+                        labelAt=dict(x=72.5,y=34.7),destination=dict(x=71,y=40.8),color='#b7a0a9'),
                    dict(id='playground',name='Sân vui chơi',x=77,y=18,w=27,h=26,
                         labelAt=dict(x=101.5,y=30.5),destination=dict(x=90.5,y=30.5),color='#78a5a7'),
+                   dict(id='upper-playground',name='Sân vui chơi phía trên',x=97,y=0,w=7,h=18,
+                        labelAt=dict(x=100.5,y=2),destination=dict(x=100.5,y=11),color='#78a5a7'),
                    dict(id='picnic',name='Vườn dã ngoại',x=77,y=44,w=27,h=16,
                         labelAt=dict(x=100,y=48.5),destination=dict(x=90.5,y=48.5),color='#a1b57b'),
                    dict(id='jail',name='Nhà tù KPI',x=81,y=0,w=16,h=16,

@@ -1,0 +1,14 @@
+[
+  {"id":"minh","name":"Minh","role":"Kế toán tổng hợp","skin":"#e9b58f","hair":"#3c2f2b","style":"swept","shirt":"#eee7d5","pants":"#4e6058","accent":"#507d68","glasses":false},
+  {"id":"ha","name":"Hà","role":"Kế toán thanh toán","skin":"#f1c3a0","hair":"#50362b","style":"bun","shirt":"#c57659","pants":"#526253","accent":"#e6b75f","glasses":true},
+  {"id":"long","name":"Long","role":"Kế toán thuế","skin":"#dfad85","hair":"#302d30","style":"curly","shirt":"#3c5063","pants":"#ac977c","accent":"#d0b477","glasses":true},
+  {"id":"trang","name":"Trang","role":"Kế toán công nợ","skin":"#edbf9d","hair":"#493229","style":"ponytail","shirt":"#f4ead6","pants":"#50735f","accent":"#e6b75f","glasses":false},
+  {"id":"duc","name":"Đức","role":"Trưởng phòng","skin":"#deb08b","hair":"#3e312d","style":"short","shirt":"#6d8054","pants":"#3d4849","accent":"#e6b75f","glasses":false},
+  {"id":"mai","name":"Mai","role":"Chuyên viên tài chính","skin":"#f0c2a2","hair":"#4c3026","style":"bob","shirt":"#9eb6b0","pants":"#435469","accent":"#c57659","glasses":false},
+  {"id":"linh","name":"Linh","role":"Lễ tân","skin":"#edbd9b","hair":"#30282b","style":"long","shirt":"#c88b83","pants":"#405c53","accent":"#f1dfbc","glasses":false},
+  {"id":"nam","name":"Nam","role":"Nhân sự","skin":"#c99571","hair":"#2e2925","style":"sidepart","shirt":"#d9c39a","pants":"#586655","accent":"#507d68","glasses":true},
+  {"id":"an","name":"An","role":"Kiểm toán nội bộ","skin":"#e7b18f","hair":"#5b3c2e","style":"curly","shirt":"#839ca5","pants":"#3b454e","accent":"#dfb77e","glasses":false},
+  {"id":"vy","name":"Vy","role":"Kế toán kho","skin":"#e5b496","hair":"#3b2e29","style":"bun","shirt":"#b79c70","pants":"#4d665c","accent":"#c57659","glasses":false},
+  {"id":"bao","name":"Bảo","role":"Hỗ trợ văn phòng","skin":"#d1a17f","hair":"#282b28","style":"short","shirt":"#6e8a7d","pants":"#495264","accent":"#e6b75f","glasses":true},
+  {"id":"nhi","name":"Nhi","role":"Kế toán dự án","skin":"#efbf9c","hair":"#6a4730","style":"bob","shirt":"#d1aaa0","pants":"#586b6c","accent":"#507d68","glasses":true}
+]

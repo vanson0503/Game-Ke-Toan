@@ -1,0 +1,163 @@
+[
+  {
+    "id": "idle",
+    "label": "Đứng nghỉ",
+    "duration": 3.2,
+    "loop": true,
+    "note": "Thở nhẹ, chớp mắt, quan sát xung quanh."
+  },
+  {
+    "id": "walk",
+    "label": "Đi bộ",
+    "duration": 0.9,
+    "loop": true,
+    "note": "Tay và chân chuyển động đối nhịp, có nhấc bàn chân."
+  },
+  {
+    "id": "run",
+    "label": "Chạy",
+    "duration": 0.58,
+    "loop": true,
+    "note": "Bước dài, nghiêng người về trước, khuỷu tay co."
+  },
+  {
+    "id": "sit",
+    "label": "Ngồi nghỉ",
+    "duration": 3.2,
+    "loop": true,
+    "note": "Hạ hông đúng độ cao ghế, gập đầu gối, hai chân chạm sàn."
+  },
+  {
+    "id": "typing",
+    "label": "Gõ máy tính",
+    "duration": 1.2,
+    "loop": true,
+    "note": "Ngồi làm việc, gõ luân phiên hai bàn tay."
+  },
+  {
+    "id": "eat",
+    "label": "Ăn trưa",
+    "duration": 3.2,
+    "loop": true,
+    "note": "Tay trái cầm bát, tay phải đưa đũa lên miệng."
+  },
+  {
+    "id": "drink",
+    "label": "Uống cà phê",
+    "duration": 3.2,
+    "loop": true,
+    "note": "Nâng cốc, uống một ngụm rồi hạ tay."
+  },
+  {
+    "id": "wave",
+    "label": "Vẫy chào",
+    "duration": 2,
+    "loop": true,
+    "note": "Đưa tay lên cao và lắc cổ tay chào đồng nghiệp."
+  },
+  {
+    "id": "cheer",
+    "label": "Ăn mừng",
+    "duration": 1.6,
+    "loop": true,
+    "note": "Nhún chân, nâng hai tay, vui khi hoàn thành nghiệp vụ."
+  },
+  {
+    "id": "think",
+    "label": "Suy nghĩ",
+    "duration": 3,
+    "loop": true,
+    "note": "Tay chạm cằm, nghiêng đầu khi gặp câu hỏi khó."
+  },
+  {
+    "id": "sweep",
+    "label": "Quét rác",
+    "duration": 2.4,
+    "loop": true,
+    "note": "Cầm chổi hai tay, đưa chổi qua lại sát mặt đất."
+  },
+  {
+    "id": "water",
+    "label": "Tưới hoa",
+    "duration": 2.4,
+    "loop": true,
+    "note": "Cầm bình tưới, nghiêng vòi và chăm sóc luống hoa."
+  },
+  {
+    "id": "carry",
+    "label": "Mang hồ sơ",
+    "duration": 1.1,
+    "loop": true,
+    "note": "Giữ chồng hồ sơ trước ngực trong khi đi bộ."
+  },
+  {
+    "id": "phone",
+    "label": "Nghe điện thoại",
+    "duration": 3,
+    "loop": true,
+    "note": "Đưa điện thoại sát tai và cử động tay còn lại."
+  },
+  {
+    "id": "sleep",
+    "label": "Ngủ gật",
+    "duration": 3.6,
+    "loop": true,
+    "note": "Ngồi cúi đầu, thở chậm, có nhịp giật mình tỉnh dậy."
+  },
+  {
+    "id": "sit_office",
+    "note": "Tay tựa tay ghế, chân chống sàn; xoay cùng đệm ghế.",
+    "label": "Ngồi ghế xoay",
+    "duration": 4.2,
+    "loop": true
+  },
+  {
+    "id": "sit_dining",
+    "note": "Ngồi thẳng, hai tay trên đùi, hai chân đặt trước ghế.",
+    "label": "Ngồi ghế ăn",
+    "duration": 3.2,
+    "loop": true
+  },
+  {
+    "id": "sit_stool",
+    "note": "Không tựa lưng, chân kê lên thanh ngang của ghế.",
+    "label": "Ngồi ghế đẩu",
+    "duration": 3.4,
+    "loop": true
+  },
+  {
+    "id": "sit_bench",
+    "note": "Ngồi thư giãn trên băng ghế, một tay chống cạnh ghế.",
+    "label": "Ngồi ghế công viên",
+    "duration": 3.8,
+    "loop": true
+  },
+  {
+    "id": "sit_sofa",
+    "note": "Tựa lưng vào đệm và kê tay lên thành sofa.",
+    "label": "Ngồi sofa",
+    "duration": 4.0,
+    "loop": true
+  },
+  {
+    "id": "sit_picnic",
+    "note": "Ngồi đúng băng ghế, hướng mặt vào bàn.",
+    "label": "Ngồi bàn dã ngoại",
+    "duration": 3.3,
+    "loop": true
+  },
+  {
+    "id": "swing",
+    "note": "Hai tay nắm dây, chân co duỗi; người và ghế đung đưa cùng nhịp.",
+    "label": "Chơi xích đu",
+    "duration": 3.2,
+    "loop": true
+  },
+  {
+    "id": "seesaw",
+    "note": "Ngồi đối diện bạn chơi, tay bám tay cầm; hai đầu lên xuống ngược chiều.",
+    "label": "Chơi bập bênh",
+    "duration": 2.8,
+    "loop": true
+  }
+]

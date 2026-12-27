@@ -1,0 +1,53 @@
+{
+  "revision": 4,
+  "logicalFrame": {
+    "w": 96,
+    "h": 144
+  },
+  "logicalAnchor": {
+    "x": 48,
+    "y": 124
+  },
+  "pixelsPerUnit": 50.911688,
+  "targetFps": 24,
+  "columns": 4,
+  "framesPerPage": 12,
+  "minScale": 3,
+  "maxScale": 8,
+  "maxDecodedPages": 2,
+  "cachedClips": 2,
+  "indexUrl": "output/sprites-hd/index.json",
+  "prebuild": [
+    {
+      "character": "minh",
+      "actions": [
+        "idle",
+        "walk"
+      ],
+      "directions": [
+        "S",
+        "SW"
+      ],
+      "scales": [
+        4,
+        5
+      ]
+    },
+    {
+      "character": "ha",
+      "actions": [
+        "idle",
+        "walk"
+      ],
+      "directions": [
+        "S",
+        "SW"
+      ],
+      "scales": [
+        4,
+        5
+      ]
+    }
+  ],
+  "hairStyle": "V1"
+}

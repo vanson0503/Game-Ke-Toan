@@ -1,0 +1,709 @@
+{
+  "name": "Kế toán chill · Jade & Honey",
+  "hairStyle": "V1",
+  "revision": "d4f4e9bcdcdd42fc",
+  "entry": "/assets/chill/renderer.js?v=d4f4e9bcdcdd42fc",
+  "characters": [
+    {
+      "id": "minh",
+      "name": "Minh",
+      "role": "Kế toán tổng hợp",
+      "skin": "#e9b58f",
+      "hair": "#3c2f2b",
+      "style": "swept",
+      "shirt": "#eee7d5",
+      "pants": "#4e6058",
+      "accent": "#507d68",
+      "glasses": false
+    },
+    {
+      "id": "ha",
+      "name": "Hà",
+      "role": "Kế toán thanh toán",
+      "skin": "#f1c3a0",
+      "hair": "#50362b",
+      "style": "bun",
+      "shirt": "#c57659",
+      "pants": "#526253",
+      "accent": "#e6b75f",
+      "glasses": true
+    },
+    {
+      "id": "long",
+      "name": "Long",
+      "role": "Kế toán thuế",
+      "skin": "#dfad85",
+      "hair": "#302d30",
+      "style": "curly",
+      "shirt": "#3c5063",
+      "pants": "#ac977c",
+      "accent": "#d0b477",
+      "glasses": true
+    },
+    {
+      "id": "trang",
+      "name": "Trang",
+      "role": "Kế toán công nợ",
+      "skin": "#edbf9d",
+      "hair": "#493229",
+      "style": "ponytail",
+      "shirt": "#f4ead6",
+      "pants": "#50735f",
+      "accent": "#e6b75f",
+      "glasses": false
+    },
+    {
+      "id": "duc",
+      "name": "Đức",
+      "role": "Trưởng phòng",
+      "skin": "#deb08b",
+      "hair": "#3e312d",
+      "style": "short",
+      "shirt": "#6d8054",
+      "pants": "#3d4849",
+      "accent": "#e6b75f",
+      "glasses": false
+    },
+    {
+      "id": "mai",
+      "name": "Mai",
+      "role": "Chuyên viên tài chính",
+      "skin": "#f0c2a2",
+      "hair": "#4c3026",
+      "style": "bob",
+      "shirt": "#9eb6b0",
+      "pants": "#435469",
+      "accent": "#c57659",
+      "glasses": false
+    },
+    {
+      "id": "linh",
+      "name": "Linh",
+      "role": "Lễ tân",
+      "skin": "#edbd9b",
+      "hair": "#30282b",
+      "style": "long",
+      "shirt": "#c88b83",
+      "pants": "#405c53",
+      "accent": "#f1dfbc",
+      "glasses": false
+    },
+    {
+      "id": "nam",
+      "name": "Nam",
+      "role": "Nhân sự",
+      "skin": "#c99571",
+      "hair": "#2e2925",
+      "style": "sidepart",
+      "shirt": "#d9c39a",
+      "pants": "#586655",
+      "accent": "#507d68",
+      "glasses": true
+    },
+    {
+      "id": "an",
+      "name": "An",
+      "role": "Kiểm toán nội bộ",
+      "skin": "#e7b18f",
+      "hair": "#5b3c2e",
+      "style": "curly",
+      "shirt": "#839ca5",
+      "pants": "#3b454e",
+      "accent": "#dfb77e",
+      "glasses": false
+    },
+    {
+      "id": "vy",
+      "name": "Vy",
+      "role": "Kế toán kho",
+      "skin": "#e5b496",
+      "hair": "#3b2e29",
+      "style": "bun",
+      "shirt": "#b79c70",
+      "pants": "#4d665c",
+      "accent": "#c57659",
+      "glasses": false
+    },
+    {
+      "id": "bao",
+      "name": "Bảo",
+      "role": "Hỗ trợ văn phòng",
+      "skin": "#d1a17f",
+      "hair": "#282b28",
+      "style": "short",
+      "shirt": "#6e8a7d",
+      "pants": "#495264",
+      "accent": "#e6b75f",
+      "glasses": true
+    },
+    {
+      "id": "nhi",
+      "name": "Nhi",
+      "role": "Kế toán dự án",
+      "skin": "#efbf9c",
+      "hair": "#6a4730",
+      "style": "bob",
+      "shirt": "#d1aaa0",
+      "pants": "#586b6c",
+      "accent": "#507d68",
+      "glasses": true
+    }
+  ],
+  "actions": [
+    {
+      "id": "idle",
+      "label": "Đứng nghỉ",
+      "duration": 3.2,
+      "loop": true,
+      "note": "Thở nhẹ, chớp mắt, quan sát xung quanh."
+    },
+    {
+      "id": "walk",
+      "label": "Đi bộ",
+      "duration": 0.9,
+      "loop": true,
+      "note": "Tay và chân chuyển động đối nhịp, có nhấc bàn chân."
+    },
+    {
+      "id": "run",
+      "label": "Chạy",
+      "duration": 0.58,
+      "loop": true,
+      "note": "Bước dài, nghiêng người về trước, khuỷu tay co."
+    },
+    {
+      "id": "sit",
+      "label": "Ngồi nghỉ",
+      "duration": 3.2,
+      "loop": true,
+      "note": "Hạ hông đúng độ cao ghế, gập đầu gối, hai chân chạm sàn."
+    },
+    {
+      "id": "typing",
+      "label": "Gõ máy tính",
+      "duration": 1.2,
+      "loop": true,
+      "note": "Ngồi làm việc, gõ luân phiên hai bàn tay."
+    },
+    {
+      "id": "eat",
+      "label": "Ăn trưa",
+      "duration": 3.2,
+      "loop": true,
+      "note": "Tay trái cầm bát, tay phải đưa đũa lên miệng."
+    },
+    {
+      "id": "drink",
+      "label": "Uống cà phê",
+      "duration": 3.2,
+      "loop": true,
+      "note": "Nâng cốc, uống một ngụm rồi hạ tay."
+    },
+    {
+      "id": "wave",
+      "label": "Vẫy chào",
+      "duration": 2,
+      "loop": true,
+      "note": "Đưa tay lên cao và lắc cổ tay chào đồng nghiệp."
+    },
+    {
+      "id": "cheer",
+      "label": "Ăn mừng",
+      "duration": 1.6,
+      "loop": true,
+      "note": "Nhún chân, nâng hai tay, vui khi hoàn thành nghiệp vụ."
+    },
+    {
+      "id": "think",
+      "label": "Suy nghĩ",
+      "duration": 3,
+      "loop": true,
+      "note": "Tay chạm cằm, nghiêng đầu khi gặp câu hỏi khó."
+    },
+    {
+      "id": "sweep",
+      "label": "Quét rác",
+      "duration": 2.4,
+      "loop": true,
+      "note": "Cầm chổi hai tay, đưa chổi qua lại sát mặt đất."
+    },
+    {
+      "id": "water",
+      "label": "Tưới hoa",
+      "duration": 2.4,
+      "loop": true,
+      "note": "Cầm bình tưới, nghiêng vòi và chăm sóc luống hoa."
+    },
+    {
+      "id": "carry",
+      "label": "Mang hồ sơ",
+      "duration": 1.1,
+      "loop": true,
+      "note": "Giữ chồng hồ sơ trước ngực trong khi đi bộ."
+    },
+    {
+      "id": "phone",
+      "label": "Nghe điện thoại",
+      "duration": 3,
+      "loop": true,
+      "note": "Đưa điện thoại sát tai và cử động tay còn lại."
+    },
+    {
+      "id": "sleep",
+      "label": "Ngủ gật",
+      "duration": 3.6,
+      "loop": true,
+      "note": "Ngồi cúi đầu, thở chậm, có nhịp giật mình tỉnh dậy."
+    },
+    {
+      "id": "sit_office",
+      "note": "Tay tựa tay ghế, chân chống sàn; xoay cùng đệm ghế.",
+      "label": "Ngồi ghế xoay",
+      "duration": 4.2,
+      "loop": true
+    },
+    {
+      "id": "sit_dining",
+      "note": "Ngồi thẳng, hai tay trên đùi, hai chân đặt trước ghế.",
+      "label": "Ngồi ghế ăn",
+      "duration": 3.2,
+      "loop": true
+    },
+    {
+      "id": "sit_stool",
+      "note": "Không tựa lưng, chân kê lên thanh ngang của ghế.",
+      "label": "Ngồi ghế đẩu",
+      "duration": 3.4,
+      "loop": true
+    },
+    {
+      "id": "sit_bench",
+      "note": "Ngồi thư giãn trên băng ghế, một tay chống cạnh ghế.",
+      "label": "Ngồi ghế công viên",
+      "duration": 3.8,
+      "loop": true
+    },
+    {
+      "id": "sit_sofa",
+      "note": "Tựa lưng vào đệm và kê tay lên thành sofa.",
+      "label": "Ngồi sofa",
+      "duration": 4.0,
+      "loop": true
+    },
+    {
+      "id": "sit_picnic",
+      "note": "Ngồi đúng băng ghế, hướng mặt vào bàn.",
+      "label": "Ngồi bàn dã ngoại",
+      "duration": 3.3,
+      "loop": true
+    },
+    {
+      "id": "swing",
+      "note": "Hai tay nắm dây, chân co duỗi; người và ghế đung đưa cùng nhịp.",
+      "label": "Chơi xích đu",
+      "duration": 3.2,
+      "loop": true
+    },
+    {
+      "id": "seesaw",
+      "note": "Ngồi đối diện bạn chơi, tay bám tay cầm; hai đầu lên xuống ngược chiều.",
+      "label": "Chơi bập bênh",
+      "duration": 2.8,
+      "loop": true
+    }
+  ],
+  "interactions": [
+    {
+      "id": "executive_chair",
+      "label": "Ghế quản lý bọc da",
+      "action": "sit_office",
+      "height": 0.545,
+      "duration": 4.2,
+      "motion": "swivel",
+      "viewSize": 3.7,
+      "seats": [
+        {
+          "parent": "chairSwivel",
+          "position": [
+            0,
+            0.545,
+            0.02
+          ],
+          "yaw": 0
+        }
+      ],
+      "exit": [
+        1.1,
+        0,
+        0.4
+      ]
+    },
+    {
+      "id": "conference_chair",
+      "label": "Ghế phòng họp bọc nệm",
+      "action": "sit_office",
+      "height": 0.545,
+      "duration": 3.5,
+      "viewSize": 3.7,
+      "seats": [
+        {
+          "position": [
+            0,
+            0.545,
+            0.02
+          ],
+          "yaw": 0
+        }
+      ],
+      "exit": [
+        1.1,
+        0,
+        0.4
+      ]
+    },
+    {
+      "id": "lounge_chair",
+      "label": "Ghế tiếp khách bọc nệm",
+      "action": "sit_dining",
+      "height": 0.545,
+      "duration": 3.4,
+      "viewSize": 3.7,
+      "seats": [
+        {
+          "position": [
+            0,
+            0.545,
+            0.02
+          ],
+          "yaw": 0
+        }
+      ],
+      "exit": [
+        1.1,
+        0,
+        0.4
+      ]
+    },
+    {
+      "id": "lounge_sofa",
+      "label": "Sofa tiếp khách · 2 chỗ",
+      "action": "sit_sofa",
+      "height": 0.585,
+      "duration": 4,
+      "viewSize": 4.1,
+      "seats": [
+        {
+          "position": [
+            -0.44,
+            0.585,
+            0.05
+          ],
+          "yaw": 0
+        },
+        {
+          "position": [
+            0.44,
+            0.585,
+            0.05
+          ],
+          "yaw": 0
+        }
+      ],
+      "exit": [
+        0,
+        0,
+        1.02
+      ]
+    },
+    {
+      "id": "office_chair",
+      "label": "Ghế xoay văn phòng",
+      "action": "sit_office",
+      "height": 0.495,
+      "duration": 4.2,
+      "motion": "swivel",
+      "viewSize": 3.7,
+      "seats": [
+        {
+          "parent": "chairSwivel",
+          "position": [
+            0,
+            0.495,
+            0.02
+          ],
+          "yaw": 0
+        }
+      ],
+      "exit": [
+        1.1,
+        0,
+        0.4
+      ],
+      "note": "Hông đặt trên đệm, tay tựa tay ghế, ghế và người xoay cùng nhau."
+    },
+    {
+      "id": "visitor_chair",
+      "label": "Ghế gỗ / ghế ăn",
+      "action": "sit_dining",
+      "height": 0.495,
+      "duration": 3.2,
+      "viewSize": 3.7,
+      "seats": [
+        {
+          "position": [
+            0,
+            0.495,
+            0.02
+          ],
+          "yaw": 0
+        }
+      ],
+      "exit": [
+        1.1,
+        0,
+        0.4
+      ],
+      "note": "Ngồi thẳng, hai tay trên đùi, hai chân chống sàn."
+    },
+    {
+      "id": "stool",
+      "label": "Ghế đẩu pantry",
+      "action": "sit_stool",
+      "height": 0.485,
+      "duration": 3.4,
+      "footrest": 0.18,
+      "viewSize": 3.7,
+      "seats": [
+        {
+          "position": [
+            0,
+            0.485,
+            0
+          ],
+          "yaw": 0
+        }
+      ],
+      "exit": [
+        0,
+        0,
+        0.75
+      ],
+      "note": "Không tựa lưng; chân kê lên thanh ngang, hai tay đặt trên đùi."
+    },
+    {
+      "id": "bench",
+      "label": "Ghế công viên · 3 chỗ",
+      "action": "sit_bench",
+      "height": 0.4675,
+      "duration": 3.8,
+      "viewSize": 4.1,
+      "seats": [
+        {
+          "position": [
+            -0.48,
+            0.4675,
+            0.02
+          ],
+          "yaw": 0
+        },
+        {
+          "position": [
+            0,
+            0.4675,
+            0.02
+          ],
+          "yaw": 0
+        },
+        {
+          "position": [
+            0.48,
+            0.4675,
+            0.02
+          ],
+          "yaw": 0
+        }
+      ],
+      "exit": [
+        0,
+        0,
+        0.85
+      ],
+      "note": "Chọn từng chỗ trên băng ghế; ngồi thư giãn, một tay chống cạnh ghế."
+    },
+    {
+      "id": "sofa",
+      "label": "Sofa tiếp khách · 2 chỗ",
+      "action": "sit_sofa",
+      "height": 0.56,
+      "duration": 4,
+      "viewSize": 4.1,
+      "seats": [
+        {
+          "position": [
+            -0.42,
+            0.56,
+            0.05
+          ],
+          "yaw": 0
+        },
+        {
+          "position": [
+            0.42,
+            0.56,
+            0.05
+          ],
+          "yaw": 0
+        }
+      ],
+      "exit": [
+        0,
+        0,
+        1.02
+      ],
+      "note": "Tựa lưng vào đệm, thả lỏng vai, tay kê lên thành sofa."
+    },
+    {
+      "id": "picnic_table",
+      "label": "Bàn dã ngoại · 4 chỗ",
+      "action": "sit_picnic",
+      "height": 0.48,
+      "duration": 3.3,
+      "viewSize": 4.5,
+      "seats": [
+        {
+          "position": [
+            -0.44,
+            0.48,
+            0.7
+          ],
+          "yaw": 3.141592653589793
+        },
+        {
+          "position": [
+            0.44,
+            0.48,
+            0.7
+          ],
+          "yaw": 3.141592653589793
+        },
+        {
+          "position": [
+            -0.44,
+            0.48,
+            -0.7
+          ],
+          "yaw": 0
+        },
+        {
+          "position": [
+            0.44,
+            0.48,
+            -0.7
+          ],
+          "yaw": 0
+        }
+      ],
+      "exit": [
+        1.3,
+        0,
+        0
+      ],
+      "note": "Ngồi đúng hai băng ghế, quay mặt vào bàn; không ngồi trên mặt bàn."
+    },
+    {
+      "id": "prison_stool",
+      "label": "Ghế phòng giam",
+      "action": "sit_stool",
+      "height": 0.47,
+      "duration": 3.4,
+      "footrest": 0.17,
+      "viewSize": 3.7,
+      "seats": [
+        {
+          "position": [
+            0,
+            0.47,
+            0
+          ],
+          "yaw": 0
+        }
+      ],
+      "exit": [
+        0,
+        0,
+        0.75
+      ],
+      "note": "Tư thế ghế không lưng tựa, điểm ngồi theo mặt ghế kim loại/gỗ."
+    },
+    {
+      "id": "swings",
+      "label": "Xích đu · 2 người",
+      "action": "swing",
+      "height": 0.5775,
+      "duration": 3.2,
+      "motion": "swing",
+      "viewSize": 5.3,
+      "seats": [
+        {
+          "parent": "swingL",
+          "position": [
+            0,
+            -2.0725,
+            0
+          ],
+          "yaw": 0
+        },
+        {
+          "parent": "swingR",
+          "position": [
+            0,
+            -2.0725,
+            0
+          ],
+          "yaw": 0
+        }
+      ],
+      "exit": [
+        0,
+        0,
+        1.35
+      ],
+      "note": "Tay nắm hai dây; ghế và người cùng đung đưa; chân co duỗi theo nhịp."
+    },
+    {
+      "id": "seesaw",
+      "label": "Bập bênh · 2 người",
+      "action": "seesaw",
+      "height": 0.6925,
+      "duration": 2.8,
+      "motion": "seesaw",
+      "viewSize": 5.0,
+      "seats": [
+        {
+          "parent": "beamPivot",
+          "position": [
+            -0.93,
+            0.1025,
+            0
+          ],
+          "yaw": 1.5707963267948966
+        },
+        {
+          "parent": "beamPivot",
+          "position": [
+            0.93,
+            0.1025,
+            0
+          ],
+          "yaw": -1.5707963267948966
+        }
+      ],
+      "exit": [
+        0,
+        0,
+        0.95
+      ],
+      "note": "Hai người nhìn vào nhau, tay bám tay cầm; hai đầu lên xuống ngược chiều."
+    }
+  ]
+}

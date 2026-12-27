@@ -1,0 +1,336 @@
+[
+  {
+    "id": "executive_chair",
+    "label": "Ghế quản lý bọc da",
+    "action": "sit_office",
+    "height": 0.545,
+    "duration": 4.2,
+    "motion": "swivel",
+    "viewSize": 3.7,
+    "seats": [{"parent":"chairSwivel","position":[0,0.545,0.02],"yaw":0}],
+    "exit": [1.1,0,0.4]
+  },
+  {
+    "id": "conference_chair",
+    "label": "Ghế phòng họp bọc nệm",
+    "action": "sit_office",
+    "height": 0.545,
+    "duration": 3.5,
+    "viewSize": 3.7,
+    "seats": [{"position":[0,0.545,0.02],"yaw":0}],
+    "exit": [1.1,0,0.4]
+  },
+  {
+    "id": "lounge_chair",
+    "label": "Ghế tiếp khách bọc nệm",
+    "action": "sit_dining",
+    "height": 0.545,
+    "duration": 3.4,
+    "viewSize": 3.7,
+    "seats": [{"position":[0,0.545,0.02],"yaw":0}],
+    "exit": [1.1,0,0.4]
+  },
+  {
+    "id": "lounge_sofa",
+    "label": "Sofa tiếp khách · 2 chỗ",
+    "action": "sit_sofa",
+    "height": 0.585,
+    "duration": 4,
+    "viewSize": 4.1,
+    "seats": [
+      {"position":[-0.44,0.585,0.05],"yaw":0},
+      {"position":[0.44,0.585,0.05],"yaw":0}
+    ],
+    "exit": [0,0,1.02]
+  },
+  {
+    "id": "office_chair",
+    "label": "Ghế xoay văn phòng",
+    "action": "sit_office",
+    "height": 0.495,
+    "duration": 4.2,
+    "motion": "swivel",
+    "viewSize": 3.7,
+    "seats": [
+      {
+        "parent": "chairSwivel",
+        "position": [
+          0,
+          0.495,
+          0.02
+        ],
+        "yaw": 0
+      }
+    ],
+    "exit": [
+      1.1,
+      0,
+      0.4
+    ],
+    "note": "Hông đặt trên đệm, tay tựa tay ghế, ghế và người xoay cùng nhau."
+  },
+  {
+    "id": "visitor_chair",
+    "label": "Ghế gỗ / ghế ăn",
+    "action": "sit_dining",
+    "height": 0.495,
+    "duration": 3.2,
+    "viewSize": 3.7,
+    "seats": [
+      {
+        "position": [
+          0,
+          0.495,
+          0.02
+        ],
+        "yaw": 0
+      }
+    ],
+    "exit": [
+      1.1,
+      0,
+      0.4
+    ],
+    "note": "Ngồi thẳng, hai tay trên đùi, hai chân chống sàn."
+  },
+  {
+    "id": "stool",
+    "label": "Ghế đẩu pantry",
+    "action": "sit_stool",
+    "height": 0.485,
+    "duration": 3.4,
+    "footrest": 0.18,
+    "viewSize": 3.7,
+    "seats": [
+      {
+        "position": [
+          0,
+          0.485,
+          0
+        ],
+        "yaw": 0
+      }
+    ],
+    "exit": [
+      0,
+      0,
+      0.75
+    ],
+    "note": "Không tựa lưng; chân kê lên thanh ngang, hai tay đặt trên đùi."
+  },
+  {
+    "id": "bench",
+    "label": "Ghế công viên · 3 chỗ",
+    "action": "sit_bench",
+    "height": 0.4675,
+    "duration": 3.8,
+    "viewSize": 4.1,
+    "seats": [
+      {
+        "position": [
+          -0.48,
+          0.4675,
+          0.02
+        ],
+        "yaw": 0
+      },
+      {
+        "position": [
+          0,
+          0.4675,
+          0.02
+        ],
+        "yaw": 0
+      },
+      {
+        "position": [
+          0.48,
+          0.4675,
+          0.02
+        ],
+        "yaw": 0
+      }
+    ],
+    "exit": [
+      0,
+      0,
+      0.85
+    ],
+    "note": "Chọn từng chỗ trên băng ghế; ngồi thư giãn, một tay chống cạnh ghế."
+  },
+  {
+    "id": "sofa",
+    "label": "Sofa tiếp khách · 2 chỗ",
+    "action": "sit_sofa",
+    "height": 0.56,
+    "duration": 4,
+    "viewSize": 4.1,
+    "seats": [
+      {
+        "position": [
+          -0.42,
+          0.56,
+          0.05
+        ],
+        "yaw": 0
+      },
+      {
+        "position": [
+          0.42,
+          0.56,
+          0.05
+        ],
+        "yaw": 0
+      }
+    ],
+    "exit": [
+      0,
+      0,
+      1.02
+    ],
+    "note": "Tựa lưng vào đệm, thả lỏng vai, tay kê lên thành sofa."
+  },
+  {
+    "id": "picnic_table",
+    "label": "Bàn dã ngoại · 4 chỗ",
+    "action": "sit_picnic",
+    "height": 0.48,
+    "duration": 3.3,
+    "viewSize": 4.5,
+    "seats": [
+      {
+        "position": [
+          -0.44,
+          0.48,
+          0.7
+        ],
+        "yaw": 3.141592653589793
+      },
+      {
+        "position": [
+          0.44,
+          0.48,
+          0.7
+        ],
+        "yaw": 3.141592653589793
+      },
+      {
+        "position": [
+          -0.44,
+          0.48,
+          -0.7
+        ],
+        "yaw": 0
+      },
+      {
+        "position": [
+          0.44,
+          0.48,
+          -0.7
+        ],
+        "yaw": 0
+      }
+    ],
+    "exit": [
+      1.3,
+      0,
+      0
+    ],
+    "note": "Ngồi đúng hai băng ghế, quay mặt vào bàn; không ngồi trên mặt bàn."
+  },
+  {
+    "id": "prison_stool",
+    "label": "Ghế phòng giam",
+    "action": "sit_stool",
+    "height": 0.47,
+    "duration": 3.4,
+    "footrest": 0.17,
+    "viewSize": 3.7,
+    "seats": [
+      {
+        "position": [
+          0,
+          0.47,
+          0
+        ],
+        "yaw": 0
+      }
+    ],
+    "exit": [
+      0,
+      0,
+      0.75
+    ],
+    "note": "Tư thế ghế không lưng tựa, điểm ngồi theo mặt ghế kim loại/gỗ."
+  },
+  {
+    "id": "swings",
+    "label": "Xích đu · 2 người",
+    "action": "swing",
+    "height": 0.5775,
+    "duration": 3.2,
+    "motion": "swing",
+    "viewSize": 5.3,
+    "seats": [
+      {
+        "parent": "swingL",
+        "position": [
+          0,
+          -2.0725,
+          0
+        ],
+        "yaw": 0
+      },
+      {
+        "parent": "swingR",
+        "position": [
+          0,
+          -2.0725,
+          0
+        ],
+        "yaw": 0
+      }
+    ],
+    "exit": [
+      0,
+      0,
+      1.35
+    ],
+    "note": "Tay nắm hai dây; ghế và người cùng đung đưa; chân co duỗi theo nhịp."
+  },
+  {
+    "id": "seesaw",
+    "label": "Bập bênh · 2 người",
+    "action": "seesaw",
+    "height": 0.6925,
+    "duration": 2.8,
+    "motion": "seesaw",
+    "viewSize": 5.0,
+    "seats": [
+      {
+        "parent": "beamPivot",
+        "position": [
+          -0.93,
+          0.1025,
+          0
+        ],
+        "yaw": 1.5707963267948966
+      },
+      {
+        "parent": "beamPivot",
+        "position": [
+          0.93,
+          0.1025,
+          0
+        ],
+        "yaw": -1.5707963267948966
+      }
+    ],
+    "exit": [
+      0,
+      0,
+      0.95
+    ],
+    "note": "Hai người nhìn vào nhau, tay bám tay cầm; hai đầu lên xuống ngược chiều."
+  }
+]

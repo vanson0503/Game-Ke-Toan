@@ -99,7 +99,8 @@
   setInterval(()=>{
     input.disabled=!joined;
     if(!joined || !renderer)return;
-    const current=JSON.stringify({type:'move',x:player.x,y:player.y,facing:player.facing,moving});
+    const current=JSON.stringify({type:'move',x:player.x,y:player.y,facing:player.facing,moving,
+      interaction:renderer.getFurnitureState?.() || null,action:renderer.getActionState?.() || null});
     if(current!==lastMove && send(JSON.parse(current)))lastMove=current;
   },150);
   connect();

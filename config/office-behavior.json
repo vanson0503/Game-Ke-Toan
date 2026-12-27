@@ -1,0 +1,8 @@
+{
+  "workSecondsMin": 42,
+  "workSecondsMax": 68,
+  "breakSecondsMin": 9,
+  "breakSecondsMax": 16,
+  "wanderRadius": 0.75,
+  "seatReach": 1.4
+}

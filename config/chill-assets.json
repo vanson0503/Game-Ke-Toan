@@ -1,0 +1,32 @@
+{
+  "enabled": true,
+  "name": "Jade & Honey",
+  "hairStyle": "V1",
+  "avatarAliases": {"son": "long", "lan": "trang"},
+  "pixelRatio": 1.5,
+  "maxVisibleActors": 24,
+  "furniture": {
+    "counter": "reception_desk", "desk": "workstation", "executive": "workstation",
+    "sofa": "sofa", "roundtable": "coffee_table", "kiosk": "cabinet",
+    "plant": "tall_plant", "printer": "printer", "cabinet": "cabinet",
+    "chair": "office_chair", "scanner": "printer", "shelf": "archive_shelf",
+    "board": "whiteboard", "conference": "meeting_table", "crate": "locker",
+    "pallet": "cabinet", "display": "vending_machine", "fridge": "refrigerator",
+    "coffee": "pantry_counter", "game_table": "pantry_table"
+  },
+  "outdoors": {
+    "park_tree_warm": "tree_flower", "park_tree": "tree_deciduous",
+    "raised_planter_u": "planter_flowers", "raised_planter_v": "planter_flowers",
+    "tulip_bed": "tulip_bed", "tulip_sign": "tulip_sign",
+    "koi_sign": "koi_sign", "koi_lantern": "koi_lantern",
+    "courtyard_bench_u": "bench", "courtyard_bench_v": "bench",
+    "yard_bollard": "street_lamp", "yard_bin": "bin", "yard_bike_rack": "bike_rack",
+    "park_fence_x": "fence", "park_fence_y": "fence", "park_fountain": "fountain",
+    "garden_gate": "gate",
+    "play_slide": "slide", "play_swing": "swings", "play_sandbox": "sandbox",
+    "play_climbing": "climbing_frame", "play_seesaw": "seesaw", "play_roundabout": "roundabout",
+    "play_picnic": "picnic_table", "play_pavilion": "pergola", "bed": "prison_bed",
+    "tet_mai": "tet_apricot", "tet_dao": "tet_peach", "tet_kumquat": "tet_kumquat",
+    "tet_lantern": "tet_lantern", "tet_table": "picnic_table", "tet_gate": "gate"
+  }
+}

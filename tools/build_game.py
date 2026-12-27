@@ -30,10 +30,12 @@ def build_game_page():
             return fallback
         raise FileNotFoundError(f'Missing asset {path}. Restore the asset or use the packaged game.')
 
-    names = ['game','world','characters','furniture','assets','events','penalties','leisure','cozy-style','exterior','playground-games']
+    names = ['game','world','characters','furniture','room-decor','assets','events','penalties','leisure','cozy-style','exterior','playground-games','office-behavior']
     config = {name:read_json(ROOT/'config'/f'{name}.json') for name in names}
     config['cozyStyle'] = config.pop('cozy-style')
     config['playgroundGames'] = config.pop('playground-games')
+    config['officeBehavior'] = config.pop('office-behavior')
+    config['roomDecor'] = config.pop('room-decor')
     outdoor = read_json(ROOT/'config'/'outdoor-assets.json')
     for key,asset in outdoor.items():
         asset['src'] = image_data(asset['src'],packaged_config.get('outdoorAssets',{}).get(key,{}).get('src'))
@@ -67,11 +69,20 @@ def build_game_page():
             fallback=packaged_config.get('sprites',{}).get(key,{}).get('clips',{}).get(clip_name,{}).get('src')
             clip['src']=image_data(clip['src'],fallback)
     config['sprites']=sprites
+    original=read_json(ROOT/'config'/'chill-assets.json')
+    manifest=read_json(ROOT/'assets'/'chill'/'manifest.json')
+    config['originalAssets']={**original, **{k:manifest[k] for k in ('entry','characters','actions','interactions')}}
+    for key in config['assets']['characters']:
+        avatar=key.removesuffix('_north')
+        avatar=original['avatarAliases'].get(avatar,avatar)
+        portrait=ROOT/'assets'/'chill'/'portraits'/f'{avatar}.png'
+        if portrait.exists():
+            config['assets']['characters'][key]['src']=image_data(portrait.relative_to(ROOT))
     legacy = {p.stem:read_json(p) for p in (ROOT/'data'/'legacy').glob('*.json')}
     quiz_dir = ROOT/'data'/'quiz'
     quiz = {'questions': read_json(quiz_dir/'questions.json'), 'sources': read_json(quiz_dir/'sources.json')}
     payload = json.dumps({'config':config,'legacy':legacy,'quiz':quiz}, ensure_ascii=False, separators=(',',':')).replace('<','\\u003c')
-    modules = ['world.js','jail.js','visibility.js','character-sprites.js','renderer.js','gameplay.js','challenges.js','leisure.js','movement-input.js','quiz.js','pantry-games.js','playground-games.js','game-main.js']
+    modules = ['world.js','garden-care.js','jail.js','visibility.js','character-sprites.js','renderer.js','gameplay.js','challenges.js','leisure.js','movement-input.js','quiz.js','pantry-games.js','playground-games.js','game-main.js']
     parts = ['const GAME_DATA = '+payload+';']
     for name in modules:
         source = (ROOT/'src'/name).read_text(encoding='utf-8')

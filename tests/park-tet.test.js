@@ -33,12 +33,25 @@ test('park art has valid PNG dimensions and all seasonal props are available',as
   }
 });
 
-test('park fence blocks crossing while both entrances remain usable',async()=>{
+test('park fence blocks crossing while its wide gate remains usable',async()=>{
   const world=withExterior(await read('world'),exterior),furniture=await read('furniture');
   const walls=buildWalls([...world.rooms,...world.extraRooms]);
   assert.ok(isBlocked(57.57,4,world,walls,furniture));
-  for(const y of [15.5,24.5]) {
+  for(const y of [28.5,30,31.5]) {
     assert.equal(isBlocked(57.57,y,world,walls,furniture),false);
     assert.ok(findPath({x:56.5,y},{x:60.5,y},world,walls,furniture).length);
   }
+  assert.ok(isBlocked(57.57,24.5,world,walls,furniture));
+});
+
+test('tulip garden has six planted beds and a clear route from the park gate',async()=>{
+  const world=withExterior(await read('world'),exterior),furniture=await read('furniture');
+  const walls=buildWalls([...world.rooms,...world.extraRooms]);
+  const garden=exterior.areas.find(area=>area.id==='tulip-garden');
+  const beds=exterior.props.filter(prop=>prop.asset==='tulip_bed');
+  assert.equal(beds.length,6);
+  assert.ok(exterior.props.some(prop=>prop.asset==='tulip_sign'));
+  assert.equal(isBlocked(garden.destination.x,garden.destination.y,world,walls,furniture),false);
+  assert.ok(findPath({x:58.5,y:30.5},garden.destination,world,walls,furniture).length);
+  for(const bed of beds)assert.ok(isBlocked(bed.x+bed.w/2,bed.y+bed.h/2,world,walls,furniture));
 });

@@ -25,6 +25,8 @@
     { "x": 61.5, "y": 15.5, "activity": "garden" },
     { "x": 67.5, "y": 15.5, "activity": "walk" },
     { "x": 73.5, "y": 20.5, "activity": "garden" },
+    { "x": 71, "y": 40.8, "activity": "garden" },
+    { "x": 79.5, "y": 12.5, "activity": "garden" },
     { "x": 90.5, "y": 30.5, "activity": "play" },
     { "x": 90.5, "y": 45.5, "activity": "play" },
     { "x": 90.5, "y": 48.5, "activity": "garden" }

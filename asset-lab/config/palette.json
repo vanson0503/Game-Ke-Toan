@@ -1,0 +1,36 @@
+{
+  "name": "Chill Studio · Jade & Honey",
+  "colors": {
+    "jade": "#507d68",
+    "jadeLight": "#a1bda0",
+    "jadeDark": "#2f5149",
+    "cream": "#f4ead6",
+    "paper": "#fff6e6",
+    "oak": "#c9955f",
+    "oakLight": "#dfb77e",
+    "terracotta": "#c57659",
+    "navy": "#3c5063",
+    "ink": "#35443e",
+    "metal": "#83918a",
+    "sand": "#dec99d",
+    "grass": "#96b57d",
+    "leaf": "#5f8d60",
+    "leafLight": "#8fb16b",
+    "stone": "#bdc3b2",
+    "water": "#73b4b8",
+    "yellow": "#e6b75f",
+    "rose": "#cf9388"
+  },
+  "camera": {
+    "elevationDegrees": 30,
+    "azimuthDegrees": 45,
+    "projection": "orthographic",
+    "tileRatio": "2:1"
+  },
+  "scale": {
+    "unit": "metre",
+    "characterHeight": 2.06,
+    "deskHeight": 0.88,
+    "chairSeatHeight": 0.44
+  }
+}

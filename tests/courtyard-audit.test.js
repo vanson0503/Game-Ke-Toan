@@ -9,7 +9,9 @@ const extended=withExterior(world,exterior),walls=buildWalls([...world.rooms,...
 
 test('glazed entrances connect the hall to the courtyard and park',()=>{
   const doors=exterior.props.filter(p=>p.asset==='office_facade_entry');
-  assert.equal(doors.length,2);
+  assert.equal(doors.length,1);
+  assert.equal(doors[0].h,6);
+  assert.equal(exterior.areas.find(a=>a.id==='courtyard').h,exterior.officeBounds.h);
   for(const d of doors) {
     const dest={x:45.5,y:d.y+d.h/2};
     assert.equal(isBlocked(44.05,dest.y,extended,walls,furniture),false);
@@ -17,6 +19,8 @@ test('glazed entrances connect the hall to the courtyard and park',()=>{
   }
   assert.ok(findPath({x:45.5,y:10.5},exterior.areas.find(a=>a.id==='park').destination,extended,walls,furniture).length);
   assert.ok(isBlocked(44.05,5,extended,walls,furniture));
+  assert.ok(isBlocked(44.05,45,extended,walls,furniture));
+  assert.ok(findPath({x:43,y:12},{x:53,y:53},extended,walls,furniture).length);
 });
 
 test('custom courtyard and office fixtures are embedded locally',async()=>{

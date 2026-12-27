@@ -109,7 +109,8 @@ export async function createGameServer({dataFile=resolve(defaultDataDir,'game.js
       .sort((a,b)=>b.xp-a.xp || a.name.localeCompare(b.name,'vi') || a.id.localeCompare(b.id)).slice(0,50);
   };
   const presence=()=>[...live.values()].filter(p=>p.record && p.position).map(p=>({
-    id:p.record.id,name:p.record.name,avatar:p.record.progress.avatar, ...p.position,facing:p.facing,moving:p.moving
+    id:p.record.id,name:p.record.name,avatar:p.record.progress.avatar, ...p.position,facing:p.facing,moving:p.moving,
+    interaction:p.interaction || null,action:p.action || null
   }));
   const publishPresence=()=>broadcast('presence',{players:presence()});
   const disconnectAccount=(id,code,reason)=>{
@@ -158,6 +159,13 @@ export async function createGameServer({dataFile=resolve(defaultDataDir,'game.js
     const url=new URL(req.url || '/',`http://${req.headers.host || 'localhost'}`);
     const path=url.pathname;
     try {
+      if(req.method==='GET' && /^\/assets\/chill\/(?:lib\/|vendor\/|portraits\/)?[a-zA-Z0-9_.-]+$/.test(path)) {
+        const file=resolve(root,'.'+path);
+        const ext=path.split('.').at(-1),types={js:'application/javascript; charset=utf-8',png:'image/png',txt:'text/plain; charset=utf-8',json:'application/json; charset=utf-8'};
+        if(!types[ext]){res.writeHead(404);res.end();return;}
+        let body;try{body=await readFile(file);}catch(error){if(error.code!=='ENOENT')throw error;res.writeHead(404);res.end();return;}
+        res.writeHead(200,{'Content-Type':types[ext],'Cache-Control':url.searchParams.has('v') ? 'public, max-age=31536000, immutable' : 'no-cache'});res.end(body);return;
+      }
       if(req.method==='GET' && /^\/game-data\.[a-f0-9]{20}\.js$/.test(path)) {
         await getGamePage();
         const bundle=bundles.get(path);
@@ -302,6 +310,10 @@ export async function createGameServer({dataFile=resolve(defaultDataDir,'game.js
       } else if(client.record && m.type==='move') {
         if(!Number.isFinite(m.x) || !Number.isFinite(m.y) || m.x<0 || m.x>104 || m.y<0 || m.y>60)return;
         client.position={x:m.x,y:m.y};client.facing=String(m.facing || 'south').slice(0,8);client.moving=!!m.moving;
+        client.action=!client.moving && m.action==='water' ? 'water' : null;
+        const i=m.interaction;
+        client.interaction=!client.moving && i && typeof i.id==='string' && i.id.length<=80 && Number.isInteger(i.index) && i.index>=0 && i.index<4
+          ? {id:i.id,index:i.index,action:String(i.action || '').slice(0,24)} : null;
         publishPresence();
       } else if(client.record && m.type==='chat') {
         const text=String(m.text || '').trim().slice(0,300);if(!text)return;
