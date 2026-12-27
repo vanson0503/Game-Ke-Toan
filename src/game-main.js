@@ -6,6 +6,8 @@ import { OfficeRenderer } from './renderer.js';
 import { newProfile, rankFor, recordResult, unlockedBadges, claimQuest, rewardSnapshot, describeRewards, calendarDate } from './gameplay.js';
 import { OfficeChallenges } from './challenges.js';
 import { OfficeLeisure } from './leisure.js';
+import { OfficeMeetings } from './office-meetings.js';
+import { hearNpcStory, restoreNpcStories } from './npc-stories.js';
 import { PantryGames } from './pantry-games.js';
 import { PlaygroundGames } from './playground-games.js';
 import { MovementInput, movementKey, mapMovement } from './movement-input.js';
@@ -39,6 +41,7 @@ const walls=buildWalls([...config.world.rooms,...config.world.extraRooms]);
 const blocked=(x,y)=>isBlocked(x,y,config.world,walls,config.furniture);
 const validPosition=p=>!!p && Number.isFinite(p.x) && Number.isFinite(p.y) && !blocked(p.x,p.y);
 const leisure=new OfficeLeisure(config.leisure,config.world,walls,config.furniture);
+const meetings=new OfficeMeetings(config.officeMeetings,config.world,walls,config.furniture,config.npcStories);
 let profile=newProfile(config);
 function restore(raw) {
   if (!raw || typeof raw!=='object' || !Number.isFinite(raw.xp)) throw new Error('Bản lưu không hợp lệ.');
@@ -49,6 +52,7 @@ function restore(raw) {
   }
   for (const k of ['owned','claimed','badges']) if (Array.isArray(raw[k])) base[k]=raw[k].filter(v=>typeof v==='string');
   if(Array.isArray(raw.quizSeen))base.quizSeen=[...new Set(raw.quizSeen.filter(id=>typeof id==='string' && /^Q\d{4}$/.test(id)))].slice(0,1000);
+  base.npcStories=restoreNpcStories(raw.npcStories,config.npcStories);
   if (Array.isArray(raw.notes)) base.notes=raw.notes.slice(0,100).filter(n=>n && typeof n.lesson==='string');
   if (raw.history && typeof raw.history==='object') {
     for (const k of ['invoice','journal','survival']) if(Array.isArray(raw.history[k])) base.history[k]=raw.history[k].filter(Number.isInteger).slice(-4);
@@ -115,6 +119,7 @@ function makePeople() {
     workMode:c.workSeat ? 'working' : null,
     workRemaining:schedule.workSecondsMin+Math.random()*(schedule.workSecondsMax-schedule.workSecondsMin),
     wait:3+Math.random()*8}));
+  meetings.reset();meetings.update(0,Date.now(),performance.now(),npcs,player);
 }
 makePeople();
 // Used by the multiplayer page to import a public server save through the same restore path.
@@ -331,6 +336,17 @@ function action(kind) {
     });
   }
 }
+function openNpcStory(person) {
+  const chapter=hearNpcStory(profile,config.npcStories,person.id);
+  if(!chapter)return;
+  if(chapter.newChapter)save();
+  const hint=chapter.complete ? 'Bạn đã nghe trọn câu chuyện này.' :
+    chapter.newChapter ? 'Hãy quay lại vào một ngày làm việc khác để nghe tiếp.' : 'Hôm nay bạn đã nghe phần này rồi.';
+  return show('NPC · '+person.name,'CÂU CHUYỆN · '+chapter.chapter+'/'+chapter.total,
+    '<h3>'+escapeText(chapter.title)+'</h3><div class="box">'+escapeText(chapter.text)+'</div><p class="muted">'+hint+'</p>'+
+    (person.activity ? '<div class="actions"><button class="primary" data-story-work>'+escapeText(labels[person.activity])+'</button></div>' : ''),
+    e=>{if(e.target.closest('[data-story-work]'))action(person.activity);});
+}
 function interact() {
   if(renderer?.getFurnitureState?.() || nearest?.furniture)return openFurniture();
   if(profile.jail)return toast('Bạn có thể đi lại trong nhà tù khi chờ hết giờ.');
@@ -363,14 +379,26 @@ function interact() {
   }
   if(nearest.person) {
     const p=nearest.person;
+    if(p.meeting) {
+      const line=p.meeting.phase==='sit' ? config.npcStories[p.id]?.meetingLine || p.meeting.summary :
+        p.meeting.phase==='back' ? 'Buổi họp vừa xong, mình về bàn làm việc đây.' : 'Mình đang đến phòng họp, lát nữa gặp nhé!';
+      return show('NPC · '+p.name,p.meeting.phase==='sit' ? 'ĐANG HỌP · '+p.meeting.title : 'LỊCH PHÒNG HỌP',
+        '<div class="box">'+escapeText(line)+'</div><p>'+escapeText(p.meeting.summary)+'</p>');
+    }
     if(p.trip?.phase==='rest') {
       const activity=config.leisure.activities[p.trip.spot.activity];
       return show('NPC · '+p.name,activity.label,'<div class="box">'+escapeText(p.bubble || activity.bubbles[0])+
         '</div><p>Đồng nghiệp đang nghỉ. Bạn có thể quay lại trò chuyện sau.</p>');
     }
     if(p.trip)return show('NPC · '+p.name,'ĐANG ĐI NGHỈ','<div class="box">Mình đi nghỉ một chút nhé!</div>');
-    return show('NPC · '+p.name,p.role,'<div class="box">'+escapeText(p.dialogue)+'</div><div class="actions"><button class="primary" data-work>'+
-      escapeText(labels[p.activity])+'</button></div>',e=>{if(e.target.closest('[data-work]')) action(p.activity);});
+    const story=config.npcStories[p.id],heard=profile.npcStories?.[p.id]?.chapter || 0;
+    return show('NPC · '+p.name,p.role,'<div class="box">'+escapeText(p.dialogue)+'</div>'+
+      (story ? '<p>📖 '+escapeText(story.title)+' · '+heard+'/'+story.chapters.length+'</p>' : '')+
+      '<div class="actions"><button class="primary" data-work>'+escapeText(labels[p.activity])+'</button>'+
+      (story ? '<button data-story>Nghe chuyện</button>' : '')+'</div>',e=>{
+        if(e.target.closest('[data-work]'))action(p.activity);
+        if(e.target.closest('[data-story]'))openNpcStory(p);
+      });
   }
   action(nearest.kind);
 }
@@ -392,6 +420,22 @@ $('penalty-open').onclick=()=>challenges.penalty();
 function questCount(q) {return ({invoice:profile.invoiceCorrect,journal:profile.journalCorrect,survival:profile.survival})[q.type] || 0;}
 function menu(name) {
   if(profile.jail && name!=='map' && name!=='settings')return toast('Hoạt động này tạm dừng trong nhà tù KPI.');
+  if(name==='meeting') {
+    const state=meetings.status(Date.now()),nextCycle=Math.floor(Date.now()/(config.officeMeetings.cycleSeconds*1000))+1;
+    const next=config.officeMeetings.topics[nextCycle%config.officeMeetings.topics.length];
+    const details=state.phase==='quiet' ? '<p>Cuộc họp tiếp theo: <strong>'+escapeText(next.title)+'</strong> sau khoảng '+
+      Math.ceil(state.remaining/60)+' phút.</p>' : '<p>'+escapeText(state.summary)+'</p><div class="box">'+
+      state.seated+'/'+state.invited+' đồng nghiệp đã vào chỗ · '+state.remaining+' giây còn lại.</div>';
+    return show(state.title || 'Lịch phòng họp','ĐỒNG NGHIỆP & CÔNG VIỆC',details+
+      '<div class="actions"><button class="primary" data-go-meeting>Đi đến phòng họp</button></div>',e=>{
+        if(!e.target.closest('[data-go-meeting]'))return;
+        const room=config.world.rooms.find(r=>r.id==='meeting');
+        const dest={x:room.x+room.door.offset+room.door.size/2,y:room.door.side==='south'?room.y+room.h-.5:room.y+.5};
+        const route=routeToPoint(player,dest,config.world,walls,config.furniture);
+        if(!route.length)return toast('Chưa tìm được đường đến phòng họp.');
+        close();startRoute(route);renderer.zoom=1;toast('Đang đi đến phòng họp.');
+      });
+  }
   if(name==='quiz') {
     const seen=new Set(profile.quizSeen || []);
     const html='<p>Chọn chủ đề và độ khó. Mỗi lượt có 4 đáp án và giải thích sau khi chốt.</p>'+
@@ -673,7 +717,7 @@ function drawMini() {
     mc.beginPath();mc.arc(mx(s.x+s.w/2),my(s.y+s.h/2),3,0,Math.PI*2);
     mc.fillStyle='#b34f32';mc.fill();
   }
-  if(!profile.jail)for(const p of npcs){mc.beginPath();mc.arc(mx(p.x),my(p.y),3,0,Math.PI*2);mc.fillStyle=p.trip ? '#267f72' : '#9b653d';mc.fill();}
+  if(!profile.jail)for(const p of npcs){mc.beginPath();mc.arc(mx(p.x),my(p.y),3,0,Math.PI*2);mc.fillStyle=p.meeting ? '#8a5ab7' : p.trip ? '#267f72' : '#9b653d';mc.fill();}
   for(const p of playersInSameArea(window.remotePlayers,!!profile.jail,config.exterior)) {
     mc.beginPath();mc.arc(mx(p.x),my(p.y),4,0,Math.PI*2);mc.fillStyle='#315db4';mc.fill();
   }
@@ -700,7 +744,7 @@ function findNearest() {
   const flower=nearestFlowerBed(player,config.exterior.props,config.game.interactionDistance);
   if(flower && flower.distance<dist){dist=flower.distance;best={flower};}
   const seat=renderer?.nearbyFurniture?.(player,1.25);
-  if(seat && seat.distance<dist)best={furniture:seat};
+  if(seat && seat.distance<dist && !best?.person?.meeting)best={furniture:seat};
   return best;
 }
 let nearKey='',miniAt=0,leisureAt=0;
@@ -709,6 +753,10 @@ function defaultMovementHint(){return touchLayout() ? 'Chạm vào sàn để di
 $('movement-hint').textContent=defaultMovementHint();
 window.addEventListener('resize',()=>{if(!path.length)$('movement-hint').textContent=defaultMovementHint();});
 function updateLeisurePanel() {
+  const meeting=meetings.status(Date.now());
+  $('meeting-status').textContent=meeting.phase==='quiet' ? 'Cuộc họp tiếp theo sau khoảng '+Math.ceil(meeting.remaining/60)+' phút.' :
+    meeting.title+' · '+(meeting.phase==='gather' ? 'Đồng nghiệp đang đến' : 'Đang thảo luận')+
+    ' · '+meeting.seated+'/'+meeting.invited+' người đã vào chỗ.';
   const visitors=leisure.visitors(npcs),resting=visitors.filter(v=>v.phase==='rest');
   const arriving=visitors.filter(v=>v.phase==='out');
   $('pantry-status').textContent=resting.length ? resting.map(v=>'NPC · '+v.name+' · '+v.activity).join(' / ')+
@@ -725,11 +773,11 @@ function updateNear() {
   }
   nearest=findNearest();
   const area=config.exterior.areas.findLast(a=>insideRect(player.x,player.y,a));
-  const key=nearest ? (nearest.furniture ? 'seat-'+(nearest.furniture.key || 'active') : nearest.person ? nearest.person.id : nearest.station ? 'play-'+nearest.station.id : nearest.flower ? 'flower-'+nearest.flower.index : nearest.kind) : (area?.id || 'hall');
+  const key=nearest ? (nearest.furniture ? 'seat-'+(nearest.furniture.key || 'active') : nearest.person ? nearest.person.id+':'+(nearest.person.meeting?.phase || '') : nearest.station ? 'play-'+nearest.station.id : nearest.flower ? 'flower-'+nearest.flower.index : nearest.kind) : (area?.id || 'hall');
   if(key===nearKey)return;
   nearKey=key;
   $('near-title').textContent=nearest ? (nearest.furniture ? nearest.furniture.label : nearest.person ? 'NPC · '+nearest.person.name : nearest.station ? nearest.station.title : nearest.flower ? (nearest.flower.prop.asset==='tulip_bed' ? 'Luống hoa tulip' : 'Bồn hoa') : labels[nearest.kind]) : (area?.name || 'Hành lang');
-  $('near-text').textContent=nearest ? (nearest.person ? nearest.person.role+' · Nhấn E để trò chuyện.' : 'Nhấn E để mở hoạt động.') :
+  $('near-text').textContent=nearest ? (nearest.person ? (nearest.person.meeting ? 'Đang tham gia cuộc họp · Nhấn E để xem nội dung.' : nearest.person.role+' · Nhấn E để trò chuyện.') : 'Nhấn E để mở hoạt động.') :
     (area ? 'Bạn có thể dạo quanh và gặp đồng nghiệp tại đây.' : 'Di chuyển đến gần đồng nghiệp hoặc bàn làm việc.');
   $('interact').disabled=!nearest && !profile.penalty;
   document.querySelector('.side-interact').disabled=!nearest && !profile.penalty;
@@ -774,10 +822,14 @@ function tick(time) {
         if(!moving && dt>0)path=[];
       }
     }
+    const previousMeeting=meetings.active?.cycle;
+    meetings.update(dt,Date.now(),time,npcs,player);
+    if(meetings.active && meetings.active.cycle!==previousMeeting && !profile.jail)
+      toast('Phòng họp đang đón đồng nghiệp. Mở Lịch phòng họp để xem chủ đề.');
     leisure.update(dt,player,npcs);
     for(const p of npcs) {
       if(p.bubbleUntil && time>p.bubbleUntil)p.bubble=null;
-      if(p.trip)continue;
+      if(p.trip || p.meeting)continue;
       if(p.workSeat && !p.stationary) {
         p.workRemaining-=dt;
         if(p.workRemaining<=0) {
@@ -819,7 +871,7 @@ function tick(time) {
     ambient-=dt;
     if(ambient<=0) {
       ambient=8+Math.random()*8;
-      const nearby=npcs.filter(p=>!p.trip && Math.hypot(p.x-player.x,p.y-player.y)<5);
+      const nearby=npcs.filter(p=>!p.trip && !p.meeting && Math.hypot(p.x-player.x,p.y-player.y)<5);
       if(nearby.length) {
         const p=nearby[Math.floor(Math.random()*nearby.length)];
         const lines=p.id==='visitor' ? ['Mình đang chờ đến lượt.', 'Quầy lễ tân ở đây dễ tìm quá.'] : ambientLines;

@@ -30,11 +30,13 @@ def build_game_page():
             return fallback
         raise FileNotFoundError(f'Missing asset {path}. Restore the asset or use the packaged game.')
 
-    names = ['game','world','characters','furniture','room-decor','assets','events','penalties','leisure','cozy-style','exterior','playground-games','office-behavior']
+    names = ['game','world','characters','furniture','room-decor','assets','events','penalties','leisure','cozy-style','exterior','playground-games','office-behavior','office-meetings','npc-stories']
     config = {name:read_json(ROOT/'config'/f'{name}.json') for name in names}
     config['cozyStyle'] = config.pop('cozy-style')
     config['playgroundGames'] = config.pop('playground-games')
     config['officeBehavior'] = config.pop('office-behavior')
+    config['officeMeetings'] = config.pop('office-meetings')
+    config['npcStories'] = config.pop('npc-stories')
     config['roomDecor'] = config.pop('room-decor')
     config['collectionCatalog'] = [dict(id=i,label=l,category=c,w=w,d=d,h=h)
         for name in ('collection','tet-collection','expansion-collection','feature-collection')
@@ -87,7 +89,7 @@ def build_game_page():
     quiz_dir = ROOT/'data'/'quiz'
     quiz = {'questions': read_json(quiz_dir/'questions.json'), 'sources': read_json(quiz_dir/'sources.json')}
     payload = json.dumps({'config':config,'legacy':legacy,'quiz':quiz}, ensure_ascii=False, separators=(',',':')).replace('<','\\u003c')
-    modules = ['world.js','map-layout.js','garden-care.js','jail.js','visibility.js','character-sprites.js','renderer.js','gameplay.js','challenges.js','leisure.js','movement-input.js','quiz.js','pantry-games.js','playground-games.js','game-main.js']
+    modules = ['world.js','map-layout.js','garden-care.js','jail.js','visibility.js','character-sprites.js','renderer.js','gameplay.js','challenges.js','leisure.js','npc-stories.js','office-meetings.js','movement-input.js','quiz.js','pantry-games.js','playground-games.js','game-main.js']
     parts = ['const GAME_DATA = '+payload+';']
     for name in modules:
         source = (ROOT/'src'/name).read_text(encoding='utf-8')

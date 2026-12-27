@@ -8,7 +8,7 @@ export function newProfile(config) {
   return {...config.game.initial, day:1, turn:0, month:0, years:0, streak:0, bestStreak:0,
     invoiceCorrect:0, invoiceStreak:0, mstCaught:0, journalCorrect:0, survival:0, missStreak:0,
     owned:[], claimed:[], badges:[], penalty:null, jail:null, history:{}, notes:[], timed:false, restedDay:0,
-    protectedDay:0, leisureGameDay:0, playgroundDay:0, quizSeen:[], position:{...config.world.spawn}, avatar:config.game.defaultAvatar, displayName:'', created:false, clickToMove:true, clickMoveVersion:1, tetDecor:true};
+    protectedDay:0, leisureGameDay:0, playgroundDay:0, quizSeen:[], npcStories:{}, position:{...config.world.spawn}, avatar:config.game.defaultAvatar, displayName:'', created:false, clickToMove:true, clickMoveVersion:1, tetDecor:true};
 }
 
 // day is the cumulative workday counter used by daily rewards and cooldowns.

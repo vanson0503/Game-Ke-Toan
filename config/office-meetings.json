@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "cycleSeconds": 180,
+  "gatherSeconds": 48,
+  "discussionSeconds": 36,
+  "speed": 1.65,
+  "speechSeconds": 6,
+  "topics": [
+    {"id":"invoice-review","title":"Hồ sơ hóa đơn cuối ca","summary":"Nhóm đối chiếu chứng từ, xác minh phần còn thiếu và chốt người xử lý.","participants":[["an","meeting-11"],["hung","meeting-7"],["linh","meeting-6"],["ha","meeting-8"],["quynh","meeting-9"]]},
+    {"id":"customer-commitment","title":"Lời hẹn với khách","summary":"Các phòng thống nhất hồ sơ cần có trước khi hẹn ngày phản hồi cho khách.","participants":[["an","meeting-11"],["son","meeting-1"],["ha","meeting-8"],["bao","meeting-7"],["mai","meeting-9"]]},
+    {"id":"team-rhythm","title":"Nhịp làm việc của nhóm","summary":"Cả nhóm sắp xếp việc ưu tiên, giờ nghỉ và cách hỗ trợ đồng nghiệp mới.","participants":[["an","meeting-11"],["nam","meeting-2"],["mai","meeting-9"],["tram","meeting-6"],["vy","meeting-7"]]},
+    {"id":"monthly-check","title":"Rà soát trước chốt sổ","summary":"Nhóm kiểm tra sổ, hồ sơ thuế và các điểm cần xác minh trước khi chốt.","participants":[["an","meeting-11"],["hung","meeting-7"],["lan","meeting-8"],["phuc","meeting-6"],["khoa","meeting-9"]]}
+  ]
+}

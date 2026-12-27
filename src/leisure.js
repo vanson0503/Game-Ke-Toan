@@ -84,7 +84,7 @@ export class OfficeLeisure {
   }
   update(dt,player,people) {
     if(!this.settings.enabled)return;
-    for(const p of people)if(p.trip)this.advance(p,dt,player,people);
+    for(const p of people)if(p.trip && !p.meeting)this.advance(p,dt,player,people);
     this.clock-=dt;
     if(this.clock>0)return;
     this.clock=this.between(this.settings.intervalMin,this.settings.intervalMax);
@@ -92,7 +92,7 @@ export class OfficeLeisure {
     if(visitors.length>=this.settings.maxVisitors)return;
     const free=this.settings.spots.filter(s=>!visitors.some(p=>p.trip.spot===s) &&
       Math.hypot(s.x-player.x,s.y-player.y)>.7);
-    const candidates=people.filter(p=>!p.trip && this.settings.eligible.includes(p.id));
+    const candidates=people.filter(p=>!p.trip && !p.meeting && this.settings.eligible.includes(p.id));
     if(!free.length || !candidates.length)return;
     const person=this.pick(candidates),spot=this.pick(free);
     this.startTrip(person,spot);

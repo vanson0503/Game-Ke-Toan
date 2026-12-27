@@ -32,6 +32,14 @@ export function gameRecord(profile={}) {
     result.position={x:profile.position.x,y:profile.position.y};
   for(const key of ['owned','claimed','badges','quizSeen'])if(Array.isArray(profile[key]))
     result[key]=profile[key].filter(v=>typeof v==='string').slice(0,1000);
+  if(profile.npcStories && typeof profile.npcStories==='object' && !Array.isArray(profile.npcStories)){
+    result.npcStories={};
+    for(const [id,state] of Object.entries(profile.npcStories).slice(0,30)){
+      if(!/^[a-z]{2,16}$/.test(id) || !state || typeof state!=='object')continue;
+      if(!Number.isInteger(state.chapter) || !Number.isInteger(state.lastDay))continue;
+      result.npcStories[id]={chapter:Math.max(0,Math.min(8,state.chapter)),lastDay:Math.max(0,Math.min(100000,state.lastDay))};
+    }
+  }
   if(Array.isArray(profile.notes))result.notes=profile.notes.slice(0,100).filter(n=>n && typeof n.lesson==='string')
     .map(n=>({day:n.day,date:typeof n.date==='string' ? n.date.slice(0,64) : undefined,correct:!!n.correct,
       kind:String(n.kind || '').slice(0,32),lesson:n.lesson.slice(0,1000)}));
