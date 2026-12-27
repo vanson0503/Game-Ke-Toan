@@ -10,6 +10,7 @@ import { WebSocketServer, WebSocket } from 'ws';
 import { createAdminRenderer } from './admin-report.js';
 import { createAuthService, sessionCookie } from './auth.js';
 import { createMapEditor } from './map-editor.js';
+import { recentChat } from './chat-history.js';
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const defaultDataDir=resolve(process.env.GAME_DATA_DIR || resolve(root,'server-data'));
@@ -89,7 +90,8 @@ export async function createGameServer({dataFile=resolve(defaultDataDir,'game.js
   try {stored=JSON.parse(await readFile(dataFile,'utf8'));}catch(error){if(error.code!=='ENOENT')throw error;}
   const players=Array.isArray(stored.players) ? stored.players : [];
   let pinkTone=stored.appearance?.pinkTone===true;
-  const chat=Array.isArray(stored.chat) ? stored.chat.slice(-100) : [];
+  const chat=Array.isArray(stored.chat) ? recentChat(stored.chat) : [];
+  const pruneChat=()=>{const recent=recentChat(chat);chat.splice(0,chat.length,...recent);};
   const activity=Array.isArray(stored.activity) ? stored.activity.slice(-1000) : [];
   const live=new Map();
   const logActivity=(type,record,detail={})=>{
@@ -98,6 +100,7 @@ export async function createGameServer({dataFile=resolve(defaultDataDir,'game.js
   };
   let timer=null,writing=Promise.resolve();
   const currentState=()=>{
+    pruneChat();
     const online=[...live.values()].filter(c=>c.record).map(c=>c.record.id);
     return {players,chat,activity,appearance:{pinkTone},online:{count:online.length,playerIds:online,at:new Date().toISOString()}};
   };
@@ -320,7 +323,7 @@ export async function createGameServer({dataFile=resolve(defaultDataDir,'game.js
     const user=auth.userForRequest(req);
     if(!user || user.role!=='user'){ws.close(1008,'Login required');return;}
     const client={userId:user.id,record:null,position:null,facing:'south',moving:false};live.set(ws,client);
-    send(ws,'welcome',{chat,ranking:ranking(),pinkTone,developer:user.developer});
+    pruneChat();send(ws,'welcome',{chat,serverNow:Date.now(),ranking:ranking(),pinkTone,developer:user.developer});
     ws.on('message',bytes=>{
       if(client.revoked)return;
       let m;try{m=JSON.parse(bytes.toString());}catch{return;}
@@ -366,7 +369,7 @@ export async function createGameServer({dataFile=resolve(defaultDataDir,'game.js
       } else if(client.record && m.type==='chat') {
         const text=String(m.text || '').trim().slice(0,300);if(!text)return;
         const message={playerId:client.record.id,name:client.record.name,text,at:new Date().toISOString()};
-        chat.push(message);if(chat.length>100)chat.shift();logActivity('chat',client.record,{text});schedule();broadcast('chat',{message});
+        pruneChat();chat.push(message);logActivity('chat',client.record,{text});schedule();broadcast('chat',{message});
       }
     });
     ws.on('close',()=>{live.delete(ws);if(client.record){logActivity('leave',client.record);schedule();}publishPresence();});

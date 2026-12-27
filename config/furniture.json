@@ -942,5 +942,23 @@
     "w": 1,
     "h": 1,
     "facing": "north"
+  },
+  {
+    "id": "sales-8",
+    "asset": "chair",
+    "x": 11.8,
+    "y": 13.7,
+    "w": 1,
+    "h": 1
+  },
+  {
+    "id": "sales-9",
+    "asset": "desk",
+    "x": 11.1,
+    "y": 12.4,
+    "w": 2.4,
+    "h": 1.2,
+    "facing": "north",
+    "interaction": "invoice"
   }
 ]

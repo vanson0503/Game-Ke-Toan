@@ -12,7 +12,7 @@
   document.getElementById('logout-player').onclick=async()=>{await fetch('/api/auth/logout',{method:'POST'});location.assign('/auth');};
   const status=$('multi-status'),rank=$('multi-rank'),log=$('multi-chat'),form=$('multi-form'),input=$('multi-text');
   const setStatus=(message,visible=false)=>{status.textContent=message;status.hidden=!visible;};
-  let socket=null,joined=null,joining=false,retry=null,saveTimer=null,lastMove='',pending=profile,revision=0;
+  let socket=null,joined=null,joining=false,retry=null,saveTimer=null,lastMove='',pending=profile,revision=0,serverOffset=0;
   const chatBubbles=new Map();
   const bubbleDuration=Math.max(1,Number(config.game.chatBubbleSeconds) || 5)*1000;
   window.getChatBubble=id=>{
@@ -32,11 +32,19 @@
     if(!rows.length){const li=document.createElement('li');li.textContent='Chưa có người chơi.';rank.append(li);}
   }
   function addChat(message) {
+    const at=Date.parse(message.at);
+    if(!Number.isFinite(at) || Date.now()+serverOffset-at>=600000)return;
     const line=document.createElement('p'),name=document.createElement('strong');
+    line.dataset.at=String(at);
     name.textContent=message.name+' · ';line.append(name,document.createTextNode(message.text));log.append(line);
-    while(log.children.length>100)log.firstElementChild.remove();
     log.scrollTop=log.scrollHeight;
   }
+  function expireChat() {
+    const cutoff=Date.now()+serverOffset-600000;
+    for(const line of [...log.children])if(Number(line.dataset.at)<=cutoff)line.remove();
+  }
+  setInterval(expireChat,1000);
+  document.addEventListener('visibilitychange',expireChat);
   function join() {
     if(!pending.created || joined || joining || socket?.readyState!==WebSocket.OPEN)return;
     joining=send({type:'join',name:pending.displayName,profile:pending});
@@ -58,7 +66,8 @@
         const reload=document.createElement('button');reload.textContent='Tải bản đồ mới';
         reload.onclick=()=>location.reload();status.append(document.createTextNode(' '),reload);
       }
-      if(m.type==='welcome'){log.replaceChildren();m.chat.forEach(addChat);drawRank(m.ranking);
+      if(m.type==='welcome'){serverOffset=Number.isFinite(m.serverNow) ? m.serverNow-Date.now() : 0;
+        log.replaceChildren();m.chat.forEach(addChat);drawRank(m.ranking);
         window.applyWorldPinkTone?.(m.pinkTone);window.setDeveloperTools?.(m.developer);}
       if(m.type==='world-theme')window.applyWorldPinkTone?.(m.pinkTone);
       if(m.type==='developer-updated')window.setDeveloperTools?.(m.developer);

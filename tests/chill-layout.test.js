@@ -45,7 +45,7 @@ test('office chairs face their assigned tables',async()=>{
     const {yaw,dx,dy}=target;
     assert.ok(Math.sin(yaw)*dx+Math.cos(yaw)*dy>0,chair.id);count++;
   }
-  assert.equal(count,34);
+  assert.equal(count,35);
   assert.equal(chairTarget(items.find(item=>item.id==='director-6'),items)?.item.id,'director-0');
   assert.equal(chairTarget(items.find(item=>item.id==='director-8'),items)?.item.id,'director-2');
 });
@@ -66,7 +66,7 @@ test('work seats and doorway plaques follow the office layout',async()=>{
   }
   assert.equal(people.find(person=>person.id==='visitor').playable,false);
   const counts=rooms.rooms.map(room=>people.filter(person=>person.roomId===room.id && person.employee).length);
-  assert.deepEqual([...new Set(counts)].sort(),[1,2,3]);
+  assert.deepEqual([...new Set(counts)].sort(),[0,1,2,4]);
   const archive=rooms.rooms.find(room=>room.id==='archive');
   const archiveChair=items.find(item=>item.id==='archive-7');
   const archiveWorker=people.find(person=>person.roomId==='archive');
