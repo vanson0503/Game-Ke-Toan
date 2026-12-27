@@ -56,5 +56,8 @@ export function restoreJail(profile,raw,exterior,valid,fallback,now=Date.now()) 
     returnPosition:p && !isPrisonPosition(p,exterior) && valid(p) ? {...p} : {...fallback}};
   profile.penalty=null;
   if(!jailRemaining(profile.jail,now)) {releaseJail(profile,exterior,valid,fallback);return;}
-  profile.position=isPrisonPosition(raw.position,exterior) && valid(raw.position) ? {...raw.position} : {...exterior.prisonSpawn};
+  // Older saves placed the prison beneath the pond at x=81.
+  let position=raw.position;
+  if(position && insideRect(position.x,position.y,{x:81,y:0,w:16,h:16}))position={x:position.x+exterior.prisonBounds.x-81,y:position.y};
+  profile.position=isPrisonPosition(position,exterior) && valid(position) ? {...position} : {...exterior.prisonSpawn};
 }

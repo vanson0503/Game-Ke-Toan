@@ -1,8 +1,8 @@
-import * as THREE from '../vendor/three.module.js?v=d4f4e9bcdcdd42fc';
-import {curve,material,mesh,ring,rod} from './shapes.js?v=d4f4e9bcdcdd42fc';
-import {smoothBall,faceGeometry} from './sculpt.js?v=d4f4e9bcdcdd42fc';
-import {RIG} from './rig.js?v=d4f4e9bcdcdd42fc';
-import {createClassicHair} from './hair-v1.js?v=d4f4e9bcdcdd42fc';
+import * as THREE from '../vendor/three.module.js?v=e14f429351fdf059';
+import {curve,material,mesh,ring,rod} from './shapes.js?v=e14f429351fdf059';
+import {smoothBall,faceGeometry} from './sculpt.js?v=e14f429351fdf059';
+import {RIG} from './rig.js?v=e14f429351fdf059';
+import {createClassicHair} from './hair-v1.js?v=e14f429351fdf059';
 
 export function faceSurface(x,y) {
   const v=(y-.355)/.408,cheek=.84+.16*Math.exp(-(((v+.20)*1.6)**2));

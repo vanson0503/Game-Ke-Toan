@@ -1,6 +1,6 @@
-import * as THREE from '../vendor/three.module.js?v=d4f4e9bcdcdd42fc';
-import {pose} from './animations.js?v=d4f4e9bcdcdd42fc';
-import {RIG} from './rig.js?v=d4f4e9bcdcdd42fc';
+import * as THREE from '../vendor/three.module.js?v=e14f429351fdf059';
+import {pose} from './animations.js?v=e14f429351fdf059';
+import {RIG} from './rig.js?v=e14f429351fdf059';
 
 let profiles=[];
 export function configureFurniture(values){profiles=values;}

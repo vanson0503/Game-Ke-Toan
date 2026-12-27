@@ -8,7 +8,7 @@ import shutil
 ROOT = Path(__file__).resolve().parents[1]
 LAB = ROOT / 'asset-lab'
 DEST = ROOT / 'assets' / 'chill'
-LIBRARY = ['characters', 'animations', 'rig', 'sculpt', 'shapes', 'heads', 'hair-v1', 'props', 'furniture']
+LIBRARY = ['characters', 'animations', 'rig', 'sculpt', 'shapes', 'heads', 'hair-v1', 'props', 'furniture', 'collection', 'collection-data', 'tet-collection', 'tet-data']
 
 
 def publish():
@@ -36,6 +36,9 @@ def publish():
         for path in (LAB / 'output/portraits').glob('*.png'):
             shutil.copyfile(path, DEST / 'portraits' / path.name)
     DEST.mkdir(parents=True, exist_ok=True)
+    (DEST / 'previews').mkdir(exist_ok=True)
+    for preview in (LAB / 'collection-previews').glob('*.png'):
+        shutil.copyfile(preview, DEST / 'previews' / preview.name)
     shutil.copyfile(ROOT / 'src/chill-renderer.js', DEST / 'renderer.js')
     for name in ['chill-floor', 'chill-layout']:
         shutil.copyfile(ROOT / f'src/{name}.js', DEST / f'{name}.js')

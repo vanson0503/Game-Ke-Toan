@@ -1,8 +1,8 @@
-import * as THREE from '../vendor/three.module.js?v=d4f4e9bcdcdd42fc';
-import {box,cylinder,curve,group,material,mesh,ring,rod} from './shapes.js?v=d4f4e9bcdcdd42fc';
-import {smoothBall,softBox,capsule,faceGeometry,garment,hairCap,hairLock,mergeRigidMeshes,softLimb} from './sculpt.js?v=d4f4e9bcdcdd42fc';
-import {RIG} from './rig.js?v=d4f4e9bcdcdd42fc';
-import {createHead} from './heads.js?v=d4f4e9bcdcdd42fc';
+import * as THREE from '../vendor/three.module.js?v=e14f429351fdf059';
+import {box,cylinder,curve,group,material,mesh,ring,rod} from './shapes.js?v=e14f429351fdf059';
+import {smoothBall,softBox,capsule,faceGeometry,garment,hairCap,hairLock,mergeRigidMeshes,softLimb} from './sculpt.js?v=e14f429351fdf059';
+import {RIG} from './rig.js?v=e14f429351fdf059';
+import {createHead} from './heads.js?v=e14f429351fdf059';
 const tint=(color,amount)=>new THREE.Color(color).lerp(new THREE.Color(amount>0 ? '#f0ce9c' : '#201c1c'),Math.abs(amount)).getStyle();
 function collar(parent,sign,color) {
   const shape=new THREE.Shape();shape.moveTo(sign*.015,.50);shape.quadraticCurveTo(sign*.12,.51,sign*.17,.43);shape.lineTo(sign*.083,.36);shape.quadraticCurveTo(sign*.045,.41,sign*.015,.50);

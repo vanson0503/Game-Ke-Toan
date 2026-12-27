@@ -1,6 +1,6 @@
-import * as THREE from '../vendor/three.module.js?v=d4f4e9bcdcdd42fc';
-import {RIG} from './rig.js?v=d4f4e9bcdcdd42fc';
-import {updateSkinnedLimbs} from './sculpt.js?v=d4f4e9bcdcdd42fc';
+import * as THREE from '../vendor/three.module.js?v=e14f429351fdf059';
+import {RIG} from './rig.js?v=e14f429351fdf059';
+import {updateSkinnedLimbs} from './sculpt.js?v=e14f429351fdf059';
 const TAU=Math.PI*2,down=new THREE.Vector3(0,-1,0);
 const props=['mug','bowl','sticks','broom','waterCan','folder','phoneProp'];
 export const seatedActions=new Set(['sit','typing','eat','sleep','sit_office','sit_dining','sit_stool','sit_bench','sit_sofa','sit_picnic','swing','seesaw']);

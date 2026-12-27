@@ -109,6 +109,7 @@
   $('logout').onclick=async()=>{try{await fetch('/api/auth/logout',{method:'POST'});}finally{location.assign('/auth');}};
   $('import-area').hidden=live;
   $('accounts-section').hidden=!window.ADMIN_ONLINE;
+  $('map-section').hidden=!window.ADMIN_ONLINE;
   $('account-search').oninput=renderAccounts;
   $('password-cancel').onclick=()=>{selectedAccount=null;$('password-form').reset();$('password-dialog').close();};
   $('password-dialog').addEventListener('close',()=>{selectedAccount=null;$('password-form').reset();$('password-error').textContent='';});

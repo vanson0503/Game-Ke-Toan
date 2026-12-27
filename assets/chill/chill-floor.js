@@ -5,9 +5,9 @@ export function floorRegions(config) {
   return [
     {...office,kind:'office'},
     ...e.campusAreas.map(r=>({...r,kind:'grass'})),
-    {...office,kind:'office'},
-    ...e.campusAreas.filter(r=>r.x<office.w+14).map(r=>({...r,kind:'courtyard'})),
     ...e.groundAreas.map(r=>({...r,kind:({garden_lawn:'grass',garden_path:'path',garden_plaza:'courtyard',garden_rubber_coral:'coral',garden_rubber_blue:'blue'})[r.asset] || 'path'})),
+    ...(config.mapLayout?.floors || []).map(r=>({...r,kind:r.kind})),
+    {...e.koiPond,kind:'grass'},
     {...prison,kind:'prison'}
   ];
 }

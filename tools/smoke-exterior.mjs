@@ -14,10 +14,10 @@ await withBrowser(async({call,evaluate,wait,screenshot,errors,sleep})=>{
     await sleep(500);
     await screenshot(`docs/chill-${name}-preview.png`);
   }
-  await evaluate('player.x=80;player.y=10;renderer.zoom=1.25;goTo({x:81.4,y:8})');
-  await wait('player.x>80.5 && player.x<81 && Math.abs(player.y-8)<.3','koi shoreline walk',15000);
+  await evaluate('player.x=80;player.y=10;renderer.zoom=1.25;goTo({x:82.2,y:8})');
+  await wait('path.length===0 && player.x>80.8 && pondWaterDistance(player.x,player.y,config.exterior.koiPond)<.85','koi shoreline walk',15000);
   await screenshot('docs/chill-koi-shore.png');
-  await evaluate("profile.jail={until:Date.now()+300000,returnPosition:{x:79.4,y:12.5}};player.x=89.5;player.y=11.5;renderer.zoom=1");
+  await evaluate("profile.jail={until:Date.now()+300000,returnPosition:{x:79.4,y:12.5}};Object.assign(player,config.exterior.prisonSpawn);renderer.zoom=1");
   await sleep(300);
   assert.deepEqual(await evaluate('({world:renderer.worldRoot.visible,jail:renderer.jailRoot.visible})'),{world:false,jail:true});
   console.log(JSON.stringify({stats:await evaluate('renderer.stats()'),errors},null,2));

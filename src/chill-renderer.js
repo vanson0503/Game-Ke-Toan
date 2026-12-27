@@ -20,11 +20,27 @@ const nextPaint=()=>new Promise(resolve=>requestAnimationFrame(resolve));
 
 function floorMaterial(kind) {
   const colors={office:['#ded0b4','#c5b79e','#e8dcc6'],courtyard:['#c8c6b5','#adae9e','#d3d1c1'],
-    grass:['#96b780','#8caf78','#a0bd8b'],path:['#d5cfb9','#bbb7a6','#ddd7c3'],
+    grass:['#83a86f','#72965d','#94b87d'],path:['#d5cfb9','#bbb7a6','#ddd7c3'],
     coral:['#c89077','#b97f69','#d29982'],blue:['#91aeb0','#809d9f','#9bb9ba'],prison:['#aeb3a7','#989f94','#b8bdb1']};
   const [base,seam,light]=colors[kind],canvas=document.createElement('canvas');canvas.width=canvas.height=256;
   const c=canvas.getContext('2d');c.fillStyle=base;c.fillRect(0,0,256,256);
-  if(kind==='grass' || kind==='coral' || kind==='blue') {
+  if(kind==='grass') {
+    // Seeded scatter keeps the lawn natural and stable between frames.
+    let seed=9173;const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
+    for(let i=0;i<75;i++) {
+      const x=20+random()*216,y=20+random()*216,r=5+random()*15;
+      const tint=c.createRadialGradient(x,y,0,x,y,r);tint.addColorStop(0,i%2 ? seam+'55' : light+'55');
+      tint.addColorStop(1,i%2 ? seam+'00' : light+'00');c.fillStyle=tint;c.fillRect(x-r,y-r,2*r,2*r);
+    }
+    c.globalAlpha=.55;
+    for(let i=0;i<1100;i++) {
+      const x=3+random()*250,y=5+random()*248,s=.5+random()*.7;
+      c.strokeStyle=i%3 ? seam : light;c.lineWidth=.65;c.beginPath();
+      c.moveTo(x-1.4*s,y-2.3*s);c.quadraticCurveTo(x,y-1.3*s,x,y);
+      c.moveTo(x+1.7*s,y-3*s);c.quadraticCurveTo(x+.2*s,y-1.4*s,x,y);c.stroke();
+    }
+    c.globalAlpha=1;
+  } else if(kind==='coral' || kind==='blue') {
     for(let i=0;i<650;i++){const x=(i*73+19)%256,y=(i*151+37)%256;c.fillStyle=i%2 ? seam : light;c.fillRect(x,y,kind==='grass' ? 2 : 1,2);}
   } else {
     for(let row=0;row<4;row++)for(let col=-1;col<4;col++) {
@@ -227,6 +243,7 @@ export class ChillRenderer {
       const mesh=new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({color,roughness:.42,side:THREE.DoubleSide,...options}));
       mesh.position.set(cx,height,cz);this.worldRoot.add(mesh);return mesh;
     };
+    surface(outerX+.58,outerZ+.58,'#c9bea4',.012);
     surface(outerX,outerZ,'#b8ae92',.015);
     surface(outerX-.32,outerZ-.32,'#ded1b1',.025);
     surface(waterX,waterZ,'#367c80',.037);
@@ -235,7 +252,7 @@ export class ChillRenderer {
     for(let i=0;i<70;i++){
       const a=i*Math.PI*2/70,edge=1+.022*Math.sin(a*5)+.013*Math.cos(a*9);
       const rock=new THREE.Mesh(rockShape,mat(rockColors[i%rockColors.length]));
-      rock.position.set(cx+(outerX-.04)*Math.cos(a)*edge,.055,cz+(outerZ-.04)*Math.sin(a)*edge);
+      rock.position.set(cx+(waterX+.22)*Math.cos(a)*edge,.055,cz+(waterZ+.22)*Math.sin(a)*edge);
       rock.rotation.y=a*3;rock.scale.set(.34+(i%4)*.055,.10+(i%3)*.02,.28+(i%5)*.035);
       this.staticGroup.add(rock);
     }
@@ -277,7 +294,7 @@ export class ChillRenderer {
     }
   }
   prop(parent,source,id,key,{yaw=0,scale=1,seat=false}={}) {
-    const node=this.template(id);node.position.set(source.x+source.w/2,0,source.y+source.h/2);node.rotation.y=yaw;node.scale.setScalar(scale);
+    const node=this.template(id);node.position.set(source.x+source.w/2,source.elevation || 0,source.y+source.h/2);node.rotation.y=yaw;node.scale.setScalar(scale);
     const target=seat ? parent : this.staticGroup;target.add(node);
     if(seat && node.userData.interactionProfile) {
       node.userData.gameId=key;this.seats.set(key,{prop:node,source,id,key,label:furnitureProfile(id).label});this.controller.props.push(node);
@@ -288,7 +305,6 @@ export class ChillRenderer {
     const config=this.config,exterior=config.exterior;
     const cells=partitionFloor(floorRegions(config));
     buildFloorSurface(this.worldRoot,cells.filter(c=>c.kind!=='prison'));
-    buildFloorSurface(this.worldRoot,[{...exterior.prisonBounds,kind:'grass'}]);
     buildFloorSurface(this.jailRoot,cells.filter(c=>c.kind==='prison'));
     this.staticGroup=new THREE.Group();
     for(const item of config.roomDecor || []) {
@@ -318,6 +334,7 @@ export class ChillRenderer {
           .sort((a,b)=>Math.hypot(a.x+a.w/2-item.x-item.w/2,a.y+a.h/2-item.y-item.h/2)-Math.hypot(b.x+b.w/2-item.x-item.w/2,b.y+b.h/2-item.y-item.h/2))[0];
         if(chair)yaw=Math.atan2(chair.x+chair.w/2-item.x-item.w/2,chair.y+chair.h/2-item.y-item.h/2);
       }
+      yaw=item.editorAbsoluteYaw ?? (yaw+(item.editorYaw || 0));
       const interactive=!!furnitureProfile(id);
       const node=this.prop(this.worldRoot,item,id,item.id,{yaw,seat:interactive});
       if(item.asset==='conference'){node.scale.x=item.w/2.5;node.scale.z=item.h/1.1;}
@@ -327,36 +344,43 @@ export class ChillRenderer {
         if(source){node.scale.x=item.w/source[0];node.scale.z=item.h/source[1];}
       }
       if(['desk','executive','counter'].includes(item.asset)) {
-        const computer=this.template('computer');computer.position.set(0,item.asset==='counter' ? 1.08 : id==='executive_desk' ? .96 : .93,0);node.add(computer);
-        if(item.asset==='counter')computer.rotation.y=Math.PI;
-        if(item.id==='shop-1') {
-          const second=this.template('computer');second.position.set(.56,1.08,0);
-          second.rotation.y=Math.PI;node.add(second);
-        }
-        const documents=this.template('documents');documents.position.set(-.50,item.asset==='counter' ? 1.08 : .93,.1);node.add(documents);
-        if(item.asset==='counter') {node.scale.x=2.5;computer.scale.x=.4;documents.scale.x=.4;}
-        else if(id==='executive_desk') {
-          documents.position.y=.96;
-          for(const [asset,x,z] of [['desk_lamp',-1.30,-.34],['pen_cup',1.19,-.25],['calculator',1.10,.27]]) {
-            const detail=this.template(asset);detail.position.set(x,.96,z);node.add(detail);
+        if(!config.mapAttachments) {
+          const computer=this.template('computer');computer.position.set(0,item.asset==='counter' ? 1.08 : id==='executive_desk' ? .96 : .93,0);node.add(computer);
+          if(item.asset==='counter')computer.rotation.y=Math.PI;
+          if(item.id==='shop-1') {
+            const second=this.template('computer');second.position.set(.56,1.08,0);
+            second.rotation.y=Math.PI;node.add(second);
           }
-        } else node.scale.x=1.35;
+          const documents=this.template('documents');documents.position.set(-.50,item.asset==='counter' ? 1.08 : .93,.1);node.add(documents);
+          if(item.asset==='counter') {computer.scale.x=.4;documents.scale.x=.4;}
+          else if(id==='executive_desk') {
+            documents.position.y=.96;
+            for(const [asset,x,z] of [['desk_lamp',-1.30,-.34],['pen_cup',1.19,-.25],['calculator',1.10,.27]]) {
+              const detail=this.template(asset);detail.position.set(x,.96,z);node.add(detail);
+            }
+          }
+        }
+        if(item.asset==='counter')node.scale.x=2.5;
+        else if(id!=='executive_desk')node.scale.x=1.35;
       }
-      if(item.asset==='printer' || item.asset==='scanner') {
+      if((item.asset==='printer' || item.asset==='scanner') && !item.elevation) {
         node.position.y=.86;const pedestal=this.template('cabinet');pedestal.position.copy(node.position);pedestal.position.y=0;this.staticGroup.add(pedestal);
       }
-      if(item.asset==='coffee') {
+      if(item.asset==='coffee' && !config.mapAttachments) {
         const machine=this.template('coffee_machine');machine.position.set(-.25,.87,0);node.add(machine);
         const mug=this.template('mug');mug.position.set(.40,.87,.1);node.add(mug);
       }
     }
+    for(const item of config.mapAttachments || [])
+      this.prop(this.worldRoot,item,item.asset,item.id,{yaw:item.yaw || 0});
     // Replace every outdoor object; original footprints remain the pathfinding source.
     for(const [index,item] of exterior.props.entries()) {
+      if(item.hidden)continue;
       if(item.asset.startsWith('office_facade_') || item.asset.startsWith('park_fence_') || item.asset==='garden_gate')continue;
-      const id=this.settings.outdoors[item.asset];if(!id)throw Error('Unmapped outdoor asset '+item.asset);
+      const id=item.custom ? item.asset : this.settings.outdoors[item.asset];if(!id)throw Error('Unmapped outdoor asset '+item.asset);
       const jail=prison(item,config),parent=jail ? this.jailRoot : this.worldRoot;
       if(jail)continue;
-      const yaw=/_v$|fence_y$/.test(item.asset) ? Math.PI/2 : 0;
+      const yaw=item.yaw ?? (/_v$|fence_y$/.test(item.asset) ? Math.PI/2 : 0);
       this.prop(parent,item,id,'outdoor-'+index,{yaw,scale:id.startsWith('tree_') ? 1.25 : 1,seat:!!furnitureProfile(id)});
     }
     instanceStatic(this.worldRoot,this.staticGroup);
@@ -369,6 +393,7 @@ export class ChillRenderer {
     this.buildJail(walls);
     this.staticGroup=new THREE.Group();
     for(const [index,item] of exterior.tetProps.entries()) {
+      if(item.hidden)continue;
       const id=this.settings.outdoors[item.asset];this.prop(this.tetRoot,item,id,'tet-'+index);
     }
     instanceStatic(this.tetRoot,this.staticGroup);
@@ -405,6 +430,18 @@ export class ChillRenderer {
           beam(run.start,length,.30,.15,jail ? '#91a09c' : director ? '#d9c49f' : '#e8dfcc');
           beam(run.start,length,.09,.34,jail ? '#637a7c' : director ? '#ad8355' : '#d3af75',.19);
           beam(run.start,length,.085,.045,jail ? '#677b7d' : '#81917a',.18);
+          // Cutaway walls need a solid backing where the editor mounts artwork.
+          const mounted=(this.config.mapLayout?.objects || []).filter(o=>o.mount?.type==='wall' &&
+            o.mount.room===first.roomId && o.mount.side===first.side);
+          const spans=mounted.map(o=>{
+            const room=this.config.world.rooms.find(r=>r.id===first.roomId);
+            const center=(horizontal?room.x:room.y)+o.mount.along,half=Math.max(o.w,o.h)/2+.14;
+            return [Math.max(run.start,center-half),Math.min(run.end,center+half)];
+          }).filter(([a,b])=>b>a);
+          for(const [a,b] of spans) {
+            beam(a,b-a,2.04,1.40,director ? '#d9c49f' : '#e8dfcc');
+            beam(a,b-a,.09,2.42,director ? '#ad8355' : '#d3af75',.19);
+          }
         } else {
           const panel=jail ? '#879590' : director ? '#d9c49f' : '#eee8d9';
           beam(run.start,length,.84,.42,panel);
@@ -469,12 +506,12 @@ export class ChillRenderer {
     for(const [index,item] of this.config.exterior.props.entries())if(prison(item,this.config)) {
       const id=this.settings.outdoors[item.asset];this.prop(this.jailRoot,item,id,'outdoor-'+index,{yaw:0,seat:!!furnitureProfile(id)});
     }
-    for(const [index,x] of [84,89,94].entries()) {
+    for(const [index,x] of [bounds.x+3,bounds.x+8,bounds.x+13].entries()) {
       this.prop(this.jailRoot,{x:x-.5,y:3.8,w:1,h:1},'prison_stool','jail-stool-'+index,{seat:true});
       this.prop(this.jailRoot,{x:x+.7,y:1.5,w:1,h:1},'prison_toilet','jail-toilet-'+index);
     }
-    this.prop(this.jailRoot,{x:95,y:12,w:1,h:1},'prison_sink','jail-sink');
-    this.prop(this.jailRoot,{x:94,y:13,w:1,h:1},'broom','jail-broom');
+    this.prop(this.jailRoot,{x:bounds.x+14,y:12,w:1,h:1},'prison_sink','jail-sink');
+    this.prop(this.jailRoot,{x:bounds.x+13,y:13,w:1,h:1},'broom','jail-broom');
     instanceStatic(this.jailRoot,this.staticGroup);
     this.buildWalls(walls.filter(w=>w.roomId?.startsWith('jail-')),this.jailRoot);
     this.buildDoors(this.config.exterior.extraRooms,this.jailRoot);

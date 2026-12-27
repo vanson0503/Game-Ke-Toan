@@ -1,0 +1,35 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chỉnh bản đồ · Kế toán chill</title><link rel="stylesheet" href="/admin/map/editor.css"></head>
+<body><header><div><small>QUẢN TRỊ · KẾ TOÁN CHILL</small><h1>Chỉnh bản đồ</h1></div>
+<nav><a href="/admin">← Quản trị</a><button id="undo">Hoàn tác</button><button id="reset">Về bố cục gốc</button><button id="save" class="primary">Lưu bản đồ</button></nav>
+<p id="save-feedback" role="status" aria-live="polite" hidden></p></header>
+<main><section class="canvas-wrap"><canvas id="scene" aria-hidden="true"></canvas><canvas id="map" tabindex="0" aria-label="Bản đồ 2.5D"></canvas>
+<p id="scene-status" role="status">Đang dựng cảnh 2.5D…</p>
+<div class="canvas-tools"><button id="zoom-out">−</button><button id="fit">Toàn cảnh</button><button id="zoom-in">＋</button></div></section>
+<aside><div class="tabs"><button data-mode="select" aria-pressed="true">Chọn</button><button data-mode="add">Đặt đồ</button><button data-mode="floor">Sơn sàn</button><button data-mode="rooms">Phòng & cửa</button></div>
+<p id="hint">Chọn đồ trên bản đồ rồi kéo để di chuyển. Dùng chuột phải hoặc Shift để kéo bản đồ, cuộn để phóng to.</p>
+<section id="placement-section"><h2>Vị trí đặt</h2>
+<label><select id="placement"><option value="auto">Tự động</option><option value="floor">Trên sàn</option>
+<option value="surface">Trên mặt bàn / kệ</option><option value="wall">Gắn tường</option></select></label>
+<label id="wall-height-label" hidden>Cao tâm tường <input id="wall-height" type="number" min=".4" max="2.3" step=".05" value="1.55"></label>
+<p>Chọn kiểu đặt rồi kéo đồ hoặc nhấp vào vị trí trên cảnh.</p></section>
+<section id="selection"><h2>Đồ đang chọn</h2><p id="selected-name">Chưa chọn</p>
+<label>X <input id="pos-x" type="number" step=".25"></label><label>Y <input id="pos-y" type="number" step=".25"></label>
+<div id="new-options" hidden><label>Độ cao <input id="elevation" type="number" min="0" max="3" step=".05"></label>
+<label><input id="blocks" type="checkbox"> Chặn đường đi</label></div>
+<div class="actions"><button id="relocate">Đặt vào vị trí</button><button id="rotate">Xoay 90°</button><button id="duplicate">Nhân bản</button><button id="remove">Xóa</button></div></section>
+<section id="asset-section" hidden><h2>Thư viện đồ vật</h2><label>Nhóm <select id="category"></select></label>
+<div id="asset-list"></div></section>
+<section id="floor-section" hidden><h2>Vật liệu sàn</h2><select id="floor-kind"></select>
+<p>Kéo trên bản đồ để tô một vùng hình chữ nhật. Sàn chỉ đổi hình hiển thị.</p><div id="floor-list"></div></section>
+<section id="room-section" hidden><h2>Phòng hiện tại</h2>
+<label>Phòng <select id="room-select"></select></label>
+<label>Tên <input id="room-name" maxlength="40"></label>
+<label>X <input id="room-x" type="number" step="1"></label>
+<label>Y <input id="room-y" type="number" step="1"></label>
+<label>Phía cửa <select id="door-side"><option value="north">Bắc</option><option value="south">Nam</option></select></label>
+<label>Vị trí cửa <input id="door-offset" type="number" step="1"></label>
+<button id="apply-room">Áp dụng cho phòng</button>
+<p>Di chuyển phòng sẽ di chuyển đồ và nhân viên trong phòng. Kích thước phòng được giữ nguyên.</p></section>
+<p id="status" role="status">Đang tải bản đồ…</p></aside></main>
+<script type="module" src="/admin/map/editor.js"></script></body></html>

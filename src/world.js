@@ -27,6 +27,7 @@ export function buildDoorways(rooms) {
 
 export function withExterior(world,exterior) {
   return {...world,walkableAreas:exterior.walkableAreas,extraRooms:exterior.extraRooms,
+    pond:exterior.koiPond,jailBounds:exterior.prisonBounds,
     obstacles:exterior.props.filter(p=>p.block).map(outdoorFootprint)};
 }
 
@@ -57,15 +58,26 @@ export function distanceToRect(x, y, rect) {
     y - Math.max(rect.y, Math.min(y, rect.y + rect.h)));
 }
 
+// Match the irregular outline used to draw the water.
+export function pondEdge(angle) {return 1+.022*Math.sin(angle*5)+.013*Math.cos(angle*9);}
+export const pondRimWidth=.58;
+export function pondWaterDistance(x,y,pond) {
+  if(!pond)return Infinity;
+  const dx=(x-pond.center.x)/pond.waterRadius.x,dy=(y-pond.center.y)/pond.waterRadius.y;
+  return (Math.hypot(dx,dy)-pondEdge(Math.atan2(dy,dx)))*Math.min(pond.waterRadius.x,pond.waterRadius.y);
+}
+
 export function isBlocked(x, y, world, walls, furniture, radius = 0.19) {
-  if (x < radius || y < radius || x > world.width - radius || y > world.height - radius) return true;
+  const right=Math.max(world.width,world.jailBounds ? world.jailBounds.x+world.jailBounds.w : 0);
+  if (x < radius || y < radius || x > right - radius || y > world.height - radius) return true;
   if(world.walkableAreas && !world.walkableAreas.some(r=>insideRect(x,y,r)))return true;
+  if(pondWaterDistance(x,y,world.pond)<pondRimWidth+radius)return true;
   for (const wall of walls) {
     const px = Math.max(wall.x, Math.min(x, wall.x2));
     const py = Math.max(wall.y, Math.min(y, wall.y2));
     if (Math.hypot(x - px, y - py) < radius) return true;
   }
-  return furniture.some(item => distanceToRect(x, y, item) < radius) ||
+  return furniture.some(item => !item.passable && distanceToRect(x, y, item) < radius) ||
     (world.obstacles || []).some(item=>distanceToRect(x,y,item)<radius);
 }
 
@@ -131,14 +143,17 @@ export function routeToPoint(start,end,world,walls,furniture) {
 // Clicking the koi pond means walking to its bank; the water itself stays blocked.
 export function routeToPondShore(start,click,pond,world,walls,furniture) {
   if(!pond || !Number.isFinite(click.x) || !Number.isFinite(click.y) || !insideRect(click.x,click.y,pond))return [];
-  const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
+  const {center,waterRadius}=pond;
+  let angle=Math.atan2((click.y-center.y)/waterRadius.y,(click.x-center.x)/waterRadius.x);
+  if(Math.hypot(click.x-center.x,click.y-center.y)<.3)
+    angle=Math.atan2((start.y-center.y)/waterRadius.y,(start.x-center.x)/waterRadius.x);
   const candidates=[];
-  for(const shift of [0,-1,1,-2,2]) {
-    candidates.push({x:pond.x-.24,y:clamp(click.y+shift,pond.y+.6,pond.y+pond.h-.6)});
-    candidates.push({x:pond.x+pond.w+.24,y:clamp(click.y+shift,pond.y+.6,pond.y+pond.h-.6)});
-    candidates.push({x:clamp(click.x+shift,pond.x+.6,pond.x+pond.w-.6),y:pond.y+pond.h+.24});
+  for(let i=0;i<=12;i++)for(const sign of i ? [-1,1] : [1]) {
+    const a=angle+sign*i*Math.PI/12,edge=pondEdge(a);
+    const margin=(pondRimWidth+.25)/Math.min(waterRadius.x,waterRadius.y);
+    candidates.push({x:center.x+waterRadius.x*(edge+margin)*Math.cos(a),
+      y:center.y+waterRadius.y*(edge+margin)*Math.sin(a)});
   }
-  candidates.sort((a,b)=>Math.hypot(a.x-click.x,a.y-click.y)-Math.hypot(b.x-click.x,b.y-click.y));
   for(const point of candidates) {
     if(isBlocked(point.x,point.y,world,walls,furniture))continue;
     const route=routeToPoint(start,point,world,walls,furniture);

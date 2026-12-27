@@ -1,5 +1,6 @@
-import { buildWalls, distanceToRect, isBlocked, findPath, routeToPoint, routeToPondShore, roomAt, withExterior, insideRect } from './world.js';
+import { buildWalls, distanceToRect, isBlocked, findPath, routeToPoint, routeToPondShore, pondWaterDistance, pondRimWidth, roomAt, withExterior, insideRect } from './world.js';
 import {nearestFlowerBed} from './garden-care.js';
+import {applyMapLayout} from './map-layout.js';
 import { beginJail, restoreJail, releaseJail, jailRemaining, formatJailTime, isPrisonPosition, playersInSameArea, choosePrisonSpawn } from './jail.js';
 import { OfficeRenderer } from './renderer.js';
 import { newProfile, rankFor, recordResult, unlockedBadges, claimQuest, rewardSnapshot, describeRewards, calendarDate } from './gameplay.js';
@@ -17,6 +18,7 @@ const fmt=n=>Number(n).toLocaleString('vi-VN');
 const labels={invoice:'Soi hóa đơn',journal:'Định khoản',survival:'Sự kiện văn phòng',
   quests:'Bảng nhiệm vụ',shop:'Cửa hàng KPI',rest:'Nghỉ ngơi',game:'Bàn giải trí',quiz:'Luyện tập'};
 const config=GAME_DATA.config, data=GAME_DATA.legacy;
+applyMapLayout(config,window.GAME_MAP_LAYOUT);
 const quizBank=GAME_DATA.quiz;
 config.world=withExterior(config.world,config.exterior);
 const walls=buildWalls([...config.world.rooms,...config.world.extraRooms]);
@@ -559,7 +561,7 @@ $('click-move').onclick=()=>{
   save();
 };
 function goTo(dest) {
-  if(!profile.jail && insideRect(dest.x,dest.y,config.exterior.koiPond)) {
+  if(!profile.jail && pondWaterDistance(dest.x,dest.y,config.exterior.koiPond)<pondRimWidth+.19 && insideRect(dest.x,dest.y,config.exterior.koiPond)) {
     const shore=routeToPondShore(player,dest,config.exterior.koiPond,config.world,walls,config.furniture);
     if(shore.length){startRoute(shore);canvas.focus({preventScroll:true});return;}
   }

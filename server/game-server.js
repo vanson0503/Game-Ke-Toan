@@ -9,6 +9,7 @@ import { networkInterfaces } from 'node:os';
 import { WebSocketServer, WebSocket } from 'ws';
 import { createAdminRenderer } from './admin-report.js';
 import { createAuthService, sessionCookie } from './auth.js';
+import { createMapEditor } from './map-editor.js';
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const defaultDataDir=resolve(process.env.GAME_DATA_DIR || resolve(root,'server-data'));
@@ -74,6 +75,7 @@ function redirectPath(value,fallback='/') {
 export async function createGameServer({dataFile=resolve(defaultDataDir,'game.json'),pageFile=resolve(root,'multiplayer.html'),
   accountFile=resolve(dirname(dataFile),'accounts.sqlite')}={}) {
   const renderAdmin=await createAdminRenderer();
+  const mapEditor=await createMapEditor(root,dirname(dataFile));
   const auth=await createAuthService({accountFile});
   let stored={players:[],chat:[]};
   try {stored=JSON.parse(await readFile(dataFile,'utf8'));}catch(error){if(error.code!=='ENOENT')throw error;}
@@ -159,7 +161,7 @@ export async function createGameServer({dataFile=resolve(defaultDataDir,'game.js
     const url=new URL(req.url || '/',`http://${req.headers.host || 'localhost'}`);
     const path=url.pathname;
     try {
-      if(req.method==='GET' && /^\/assets\/chill\/(?:lib\/|vendor\/|portraits\/)?[a-zA-Z0-9_.-]+$/.test(path)) {
+      if(req.method==='GET' && /^\/assets\/chill\/(?:lib\/|vendor\/|portraits\/|previews\/)?[a-zA-Z0-9_.-]+$/.test(path)) {
         const file=resolve(root,'.'+path);
         const ext=path.split('.').at(-1),types={js:'application/javascript; charset=utf-8',png:'image/png',txt:'text/plain; charset=utf-8',json:'application/json; charset=utf-8'};
         if(!types[ext]){res.writeHead(404);res.end();return;}
@@ -211,6 +213,26 @@ export async function createGameServer({dataFile=resolve(defaultDataDir,'game.js
           onlineAccounts:[...live.values()].filter(client=>client.record && !client.revoked).map(client=>client.userId)},{online:true});
         res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});res.end(report);return;
       }
+      if(path==='/admin/map' || path==='/admin/map/' || path==='/admin/map/editor.js' || path==='/admin/map/editor.css' ||
+        path==='/admin/map/layout.js' || path==='/admin/map/world.js' || path==='/admin/map/scene.js' || path==='/api/admin/map') {
+        const user=auth.userForRequest(req);
+        if(!user || user.role!=='admin'){sendJson(res,403,{ok:false,error:'Bạn không có quyền quản trị.'});return;}
+        if(path==='/api/admin/map') {
+          if(req.method==='GET'){sendJson(res,200,mapEditor.snapshot());return;}
+          if(req.method==='PUT'){
+            const layout=await mapEditor.save(await readJsonBody(req));
+            broadcast('map-updated',{updatedAt:layout.updatedAt});sendJson(res,200,{ok:true,layout});return;
+          }
+        } else if(req.method==='GET') {
+          const name=path.endsWith('/layout.js') ? 'map-layout.js' : path.endsWith('/world.js') ? 'world.js' :
+            path.endsWith('/scene.js') ? 'map-scene-preview.js' :
+            path.endsWith('.js') ? 'map-editor.js' : path.endsWith('.css') ? 'map-editor.css' : 'map-editor.html';
+          const type=name.endsWith('.js') ? 'text/javascript' : name.endsWith('.css') ? 'text/css' : 'text/html';
+          res.writeHead(200,{'Content-Type':type+'; charset=utf-8','Cache-Control':'no-store'});
+          res.end(await readFile(resolve(root,'src',name)));return;
+        }
+        res.writeHead(405);res.end();return;
+      }
       const accountAction=path.match(/^\/api\/admin\/accounts\/([^/]+)\/(lock|password)$/);
       if(accountAction && req.method==='POST') {
         const user=auth.userForRequest(req);
@@ -255,14 +277,17 @@ export async function createGameServer({dataFile=resolve(defaultDataDir,'game.js
       const saved=players.find(p=>p.accountId===user.id);
       const bootstrap=JSON.stringify({user,profile:saved ? {...saved.progress,displayName:saved.name,created:true} : null})
         .replace(/</g,'\\u003c');
-      const html=(await getGamePage()).html.replace('</head>',()=>'<script>window.GAME_ACCOUNT='+bootstrap+';</script></head>');
+      const map=JSON.stringify(mapEditor.current()).replace(/</g,'\\u003c');
+      const html=(await getGamePage()).html.replace('</head>',()=>'<script>window.GAME_ACCOUNT='+bootstrap+';window.GAME_MAP_LAYOUT='+map+';</script></head>');
       const raw=Buffer.from(html,'utf8'),compressed=acceptsGzip(req),body=compressed ? await gzip(raw,{level:6}) : raw;
       const headers={'Content-Type':'text/html; charset=utf-8','Content-Length':body.length,'Cache-Control':'no-store','Vary':'Accept-Encoding'};
       if(compressed)headers['Content-Encoding']='gzip';
       res.writeHead(200,headers);res.end(body);
     } catch(error) {
       const status=Number(error.status) || 500;
-      if(path.startsWith('/api/'))sendJson(res,status,{ok:false,error:status===500 ? 'Máy chủ gặp lỗi.' : error.message});
+      if(status===500)console.error('Request failed:',path,error);
+      if(path.startsWith('/api/'))sendJson(res,status,{ok:false,error:status===500 ? error.publicMessage || 'Máy chủ gặp lỗi.' : error.message,
+        ...(error.objectId ? {objectId:error.objectId} : {}),...(error.roomId ? {roomId:error.roomId} : {})});
       else if(status===500){res.writeHead(500);res.end('Hãy chạy npm run build:multiplayer trước.');}
       else {res.writeHead(status);res.end(error.message);}
     }
@@ -308,7 +333,7 @@ export async function createGameServer({dataFile=resolve(defaultDataDir,'game.js
         }
         client.record.updatedAt=new Date().toISOString();schedule();broadcast('ranking',{ranking:ranking()});
       } else if(client.record && m.type==='move') {
-        if(!Number.isFinite(m.x) || !Number.isFinite(m.y) || m.x<0 || m.x>104 || m.y<0 || m.y>60)return;
+        if(!Number.isFinite(m.x) || !Number.isFinite(m.y) || m.x<0 || m.x>136 || m.y<0 || m.y>60)return;
         client.position={x:m.x,y:m.y};client.facing=String(m.facing || 'south').slice(0,8);client.moving=!!m.moving;
         client.action=!client.moving && m.action==='water' ? 'water' : null;
         const i=m.interaction;

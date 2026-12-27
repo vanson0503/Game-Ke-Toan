@@ -1,7 +1,10 @@
-import * as THREE from '../vendor/three.module.js?v=d4f4e9bcdcdd42fc';
-import {ball,box,cube,cylinder,curve,group,label,material,mesh,ring,rod} from './shapes.js?v=d4f4e9bcdcdd42fc';
-import {attachSockets} from './furniture.js?v=d4f4e9bcdcdd42fc';
-import {mergeRigidMeshes,softBox} from './sculpt.js?v=d4f4e9bcdcdd42fc';
+import * as THREE from '../vendor/three.module.js?v=e14f429351fdf059';
+import {ball,box,cube,cylinder,curve,group,label,material,mesh,ring,rod} from './shapes.js?v=e14f429351fdf059';
+import {attachSockets} from './furniture.js?v=e14f429351fdf059';
+import {mergeRigidMeshes,softBox} from './sculpt.js?v=e14f429351fdf059';
+import {collectionCatalog,createCollectionProp} from './collection.js?v=e14f429351fdf059';
+import {tetCatalog} from './tet-data.js?v=e14f429351fdf059';
+import {createTetProp} from './tet-collection.js?v=e14f429351fdf059';
 
 const C={jade:'#507d68',dark:'#38554b',cream:'#f2e7d1',paper:'#fff5df',oak:'#c9955f',light:'#dfb77e',terra:'#c57659',navy:'#3c5063',metal:'#829189',grass:'#96b57d',leaf:'#5f8d60',lime:'#8fb16b',stone:'#bdc3b2',water:'#73b4b8',yellow:'#e6b75f'};
 const legs=(g,w,d,height,color=C.oak)=>{for(const x of [-w/2,w/2])for(const z of [-d/2,d/2])box(g,.085,height,.085,color,x,height/2,z);};
@@ -129,9 +132,11 @@ export const catalog=[
   ['swings','Xích đu','playground'],['slide','Cầu trượt','playground'],['sandbox','Bãi cát','playground'],['climbing_frame','Khung leo','playground'],['seesaw','Bập bênh','playground'],['roundabout','Mâm xoay','playground'],['pergola','Giàn nghỉ','garden'],['pond','Hồ sen','garden'],
   ['tet_lantern','Đèn lồng Tết','tet'],['tet_apricot','Mai vàng','tet'],['tet_peach','Đào hồng','tet'],['tet_kumquat','Quất cảnh','tet'],
   ['prison_bed','Giường tầng','prison'],['prison_bars','Song sắt','prison'],['prison_toilet','Bồn vệ sinh','prison'],['prison_sink','Chậu rửa','prison'],['prison_door','Cửa nhà tù','prison'],['prison_stool','Ghế phòng giam','prison'],['broom','Chổi công ích','prison'],['dustpan','Hót rác','prison'],['book','Sổ kế toán','decor'],['traffic_cone','Cọc cảnh báo','garden'],['backpack','Túi đi làm','decor']
-].map(([id,label,category])=>({id,label,category}));
+].map(([id,label,category])=>({id,label,category})).concat(collectionCatalog,tetCatalog);
 
 export function createProp(id) {
+  if(id.startsWith('extra_tet_'))return createTetProp(id);
+  if(id.startsWith('extra_'))return createCollectionProp(id);
   const g=group(null,'Prop_'+id);
   switch(id) {
     case 'floor_oak':box(g,1,.10,1,C.light,0,-.05,0);for(let i=0;i<4;i++)cube(g,.012,.004,.97,'#c19c69',-.36+i*.24,.003,0);break;

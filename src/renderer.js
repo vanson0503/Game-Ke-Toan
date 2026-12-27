@@ -161,12 +161,7 @@ export class OfficeRenderer {
       const x=44+i*1.5,y=j*1.5,p=this.project(x,y);
       const cx=x+.75,cy=y+.75;
       if(!exterior.campusAreas.some(r=>cx>=r.x && cx<r.x+r.w && cy>=r.y && cy<r.y+r.h))continue;
-      const ring=i>=10 && i<=20 && j>=3 && j<=17 && (i===10 || i===20 || j===3 || j===17);
-      const plaza=i>=17 && i<=19 && j>=11 && j<=14;
-      const southEntry=i===9 && j>=15 && j<=17;
-      const original=i<22 && j<20;
-      const path=original && (j===9 || j===10 || (i>=9 && i<15 && j>=8 && j<=11) || ring || southEntry);
-      let id=i>=9 ? (path ? 'garden_path' : original && (plaza || i===15) ? 'garden_plaza' : 'garden_lawn') :
+      let id=cx>=44 ? 'garden_lawn' :
         (i===0 || i===8 || j===0 || j===19 ? 'clay_paving' : 'courtyard_limestone');
       for(const r of exterior.groundAreas || [])
         if(cx>=r.x && cx<r.x+r.w && cy>=r.y && cy<r.y+r.h)id=r.asset;
@@ -262,7 +257,7 @@ export class OfficeRenderer {
     oval(pond.waterRadius.x,pond.waterRadius.y,3,'#387c80');
     oval(pond.waterRadius.x-.14,pond.waterRadius.y-.14,4,'#62a7a8');
     for(let i=0;i<56;i++){
-      const a=i*Math.PI*2/56,p=this.project(cx+(pond.outerRadius.x-.09)*Math.cos(a),cy+(pond.outerRadius.y-.09)*Math.sin(a),4);
+      const a=i*Math.PI*2/56,edge=1+.022*Math.sin(a*5)+.013*Math.cos(a*9),p=this.project(cx+(pond.waterRadius.x+.22)*Math.cos(a)*edge,cy+(pond.waterRadius.y+.22)*Math.sin(a)*edge,4);
       c.beginPath();c.ellipse(p.x,p.y,6+i%3,3,0,0,Math.PI*2);c.fillStyle=['#c9c1a7','#aeb39f','#ded1b1'][i%3];c.fill();
     }
     for(const [i,[u,v]] of [[-.64,-.37],[-.34,.61],[.18,-.68],[.67,.36],[.54,-.31],[-.72,.13],[.01,.70]].entries()){
@@ -281,6 +276,17 @@ export class OfficeRenderer {
     }
   }
   drawOutdoorProp(prop,player) {
+    if(prop.custom) {
+      const p=this.project(prop.x+prop.w/2,prop.y+prop.h/2,(prop.elevation || 0)*44);
+      this.collectionImages ||= new Map();
+      if(!this.collectionImages.has(prop.asset)){
+        const image=new Image();image.src='/assets/chill/previews/'+prop.asset+'.png';this.collectionImages.set(prop.asset,image);
+      }
+      const image=this.collectionImages.get(prop.asset),spec=this.config.collectionCatalog.find(s=>s.id===prop.asset);
+      const width=Math.max(28,(prop.w+prop.h)*this.tw*1.15),height=Math.max(24,(prop.w+prop.h)*this.th+(spec?.h || 1)*44);
+      if(image.complete && image.naturalWidth)this.ctx.drawImage(image,p.x-width/2,p.y-height*.82,width,height);
+      return;
+    }
     if(prop.asset.startsWith('office_facade_')) {this.drawOfficeFacade(prop,player);return;}
     if(prop.asset==='garden_gate') {this.drawGardenGate(prop);return;}
     if(prop.asset==='tulip_bed') {this.drawTulipBed(prop);return;}
@@ -299,6 +305,7 @@ export class OfficeRenderer {
     c.drawImage(img,Math.round(p.x-a.anchorX),Math.round(p.y-a.anchorY));c.imageSmoothingEnabled=smoothing;
   }
   outdoorBounds(prop) {
+    if(prop.custom){const p=this.project(prop.x+prop.w/2,prop.y+prop.h/2);return {x:p.x-60,y:p.y-90,w:120,h:110};}
     if(prop.asset.startsWith('office_facade_'))return this.facadeBounds(prop);
     if(prop.asset==='garden_gate')return this.facadeBounds(prop);
     if(['tulip_bed','tulip_sign','koi_sign','koi_lantern'].includes(prop.asset)) {
@@ -372,10 +379,10 @@ export class OfficeRenderer {
     this.polygon([at,bt,this.project(w.x2+dx,w.y2+dy,w.height),this.project(w.x+dx,w.y+dy,w.height)],'#d7e1dd');
   }
   cacheFloor() {
-    const world=this.config.world, minX=-world.height*this.tw, maxX=world.width*this.tw;
+    const world=this.config.world, minX=-world.height*this.tw, right=Math.max(world.width,this.config.exterior?.prisonBounds.x+this.config.exterior?.prisonBounds.w || 0), maxX=right*this.tw;
     const floor=document.createElement('canvas'), pad=36;
     floor.width=Math.ceil(maxX-minX+pad*2);
-    floor.height=Math.ceil((world.width+world.height)*this.th+pad*2);
+    floor.height=Math.ceil((right+world.height)*this.th+pad*2);
     const original=this.ctx; this.ctx=floor.getContext('2d');
     const c=this.ctx; c.translate(-minX+pad,pad);
     const office=this.config.exterior?.officeBounds || {w:world.width,h:world.height};
@@ -406,6 +413,10 @@ export class OfficeRenderer {
       }
     }
     if(this.config.exterior)this.drawOutdoorFloor();
+    for(const r of this.config.mapLayout?.floors || []) {
+      const colors={grass:'#98b783',path:'#d5cfb9',courtyard:'#c8c6b5',office:'#ded0b4',coral:'#c89077',blue:'#91aeb0'};
+      if(colors[r.kind])this.tile(r.x,r.y,r.w,r.h,colors[r.kind]);
+    }
     if(this.config.cozyStyle?.enabled) {
       for(const r of world.rooms.filter(r=>['reception','meeting','director','hr'].includes(r.id)))
         this.drawCozy('rug-office-warmgrey-2x3','sw',r.x+3,r.y+1.5);
@@ -515,14 +526,21 @@ export class OfficeRenderer {
       const asset=this.config.assets.furniture[item.asset];
       if (!visible(p,asset.anchorX,asset.anchorY,asset.width-asset.anchorX,asset.height-asset.anchorY)) continue;
       draws.push({depth:item.x+item.y+(item.w+item.h)/2,draw:()=>{
-        if(this.drawOfficeFixture(item))return;
-        if(this.cozyFurniture(item))return;
+        c.save();c.translate(0,-(item.elevation || 0)*44);
+        if(this.drawOfficeFixture(item) || this.cozyFurniture(item)){c.restore();return;}
         const id=item.facing==='north' && this.config.assets.furniture[item.asset+'_north'] ? item.asset+'_north' : item.asset;
         const a=this.config.assets.furniture[id];
         c.drawImage(this.images.furniture[id],p.x-a.anchorX,p.y-a.anchorY,a.width,a.height);
+        c.restore();
       }});
     }
+    if(!jailed)for(const item of [...(this.config.roomDecor || []),...(this.config.mapAttachments || [])]) {
+      const p=this.project(item.x+item.w/2,item.y+item.h/2);
+      if(visible(p,120,150,120,60))draws.push({depth:item.x+item.y+(item.w+item.h)/2+.01,
+        draw:()=>this.drawOutdoorProp({...item,custom:true},state.player)});
+    }
     for(const prop of [...(exterior?.props || []),...(state.tetDecor ? exterior?.tetProps || [] : [])]) {
+      if(prop.hidden)continue;
       if(isPrisonPosition(prop,exterior)!==jailed)continue;
       const p=this.project(prop.x+prop.w/2,prop.y+prop.h/2);
       const depth=prop.x+prop.y+(prop.w+prop.h)/2+(prop.layer || 0)*.01;

@@ -36,6 +36,11 @@ def build_game_page():
     config['playgroundGames'] = config.pop('playground-games')
     config['officeBehavior'] = config.pop('office-behavior')
     config['roomDecor'] = config.pop('room-decor')
+    config['collectionCatalog'] = [dict(id=i,label=l,category=c,w=w,d=d,h=h)
+        for name in ('collection','tet-collection')
+        for i,l,c,w,d,h in read_json(ROOT/'asset-lab'/'config'/f'{name}.json')]
+    config['collectionCatalog'].extend(dict(id=i,label=l,w=w,d=d,h=h)
+        for i,l,w,d,h,*_ in read_json(ROOT/'config'/'editor-library.json'))
     outdoor = read_json(ROOT/'config'/'outdoor-assets.json')
     for key,asset in outdoor.items():
         asset['src'] = image_data(asset['src'],packaged_config.get('outdoorAssets',{}).get(key,{}).get('src'))
@@ -82,7 +87,7 @@ def build_game_page():
     quiz_dir = ROOT/'data'/'quiz'
     quiz = {'questions': read_json(quiz_dir/'questions.json'), 'sources': read_json(quiz_dir/'sources.json')}
     payload = json.dumps({'config':config,'legacy':legacy,'quiz':quiz}, ensure_ascii=False, separators=(',',':')).replace('<','\\u003c')
-    modules = ['world.js','garden-care.js','jail.js','visibility.js','character-sprites.js','renderer.js','gameplay.js','challenges.js','leisure.js','movement-input.js','quiz.js','pantry-games.js','playground-games.js','game-main.js']
+    modules = ['world.js','map-layout.js','garden-care.js','jail.js','visibility.js','character-sprites.js','renderer.js','gameplay.js','challenges.js','leisure.js','movement-input.js','quiz.js','pantry-games.js','playground-games.js','game-main.js']
     parts = ['const GAME_DATA = '+payload+';']
     for name in modules:
         source = (ROOT/'src'/name).read_text(encoding='utf-8')

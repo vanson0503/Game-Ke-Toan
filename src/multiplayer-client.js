@@ -53,6 +53,11 @@
     socket.onopen=()=>{setStatus('Đã kết nối.');join();};
     socket.onmessage=e=>{
       let m;try{m=JSON.parse(e.data);}catch{return;}
+      if(m.type==='map-updated') {
+        setStatus('Bản đồ vừa được cập nhật. Tải lại trang để xem thay đổi.',true);
+        const reload=document.createElement('button');reload.textContent='Tải bản đồ mới';
+        reload.onclick=()=>location.reload();status.append(document.createTextNode(' '),reload);
+      }
       if(m.type==='welcome'){log.replaceChildren();m.chat.forEach(addChat);drawRank(m.ranking);}
       if(m.type==='joined') {
         joined=m.id;joining=false;revision=m.revision;lastMove='';setStatus('Đang chơi · '+m.profile.displayName);

@@ -14,9 +14,28 @@ test('company floor has no overlapping surfaces and covers the office and prison
       Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y)<1e-6,'overlapping floor');
   }
   const area=kind=>cells.filter(c=>c.kind===kind).reduce((sum,c)=>sum+c.w*c.h,0);
-  assert.equal(area('office'),exterior.officeBounds.w*exterior.officeBounds.h);
-  assert.equal(area('prison'),exterior.prisonBounds.w*exterior.prisonBounds.h);
+  assert.ok(Math.abs(area('office')-exterior.officeBounds.w*exterior.officeBounds.h)<1e-6);
+  assert.ok(Math.abs(area('prison')-exterior.prisonBounds.w*exterior.prisonBounds.h)<1e-6);
   assert.ok(area('grass')>0 && area('path')>0);
+});
+
+test('landscaping keeps entrance walks clear and places grass between them',async()=>{
+  const exterior=await read('exterior'),regions=floorRegions({exterior});
+  const kind=(x,y)=>regions.findLast(r=>x>=r.x && x<r.x+r.w && y>=r.y && y<r.y+r.h)?.kind;
+  for(const y of [10,30])for(const x of [44.5,48,51,55.5])
+    assert.ok(['path','courtyard'].includes(kind(x,y)),`crosswalk ${x},${y}`);
+  for(const y of [21.5,41,55])for(const x of [48,51,55.5])
+    assert.ok(['path','courtyard'].includes(kind(x,y)),`bench path ${x},${y}`);
+  for(const y of [4,25,37,50]) {
+    assert.equal(kind(47,y),'grass');assert.equal(kind(54,y),'grass');
+    assert.ok(['path','courtyard'].includes(kind(51,y)),`promenade ${y}`);
+  }
+  for(const [x,y] of [[59,10],[62,40],[64,48],[78,33],[103.5,38],[79,55]])
+    assert.equal(kind(x,y),'grass',`park lawn ${x},${y}`);
+  for(const station of exterior.playStations) {
+    const x=station.x+station.w/2,y=station.y+station.h/2;
+    assert.ok(['coral','blue'].includes(kind(x,y)),station.title);
+  }
 });
 
 test('office chairs face their assigned tables',async()=>{
